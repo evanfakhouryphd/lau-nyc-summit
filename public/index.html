@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>LAU SUMMIT New York: Team Hub</title>
+<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer browses a searchable guest list, a startup pipeline, and the program schedule and benchmark documents across five tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#006751;--deep:#13322B;--forest:#004C45;--teal:#00AB8E;--mint:#00C389;--leaf:#78BE20;--lime:#C5E86C;--ink:#3A3E3F;--mute:#6B7374;--line:#DFE6E3;--bg:#F3F7F5;--card:#fff;--tint:#E6F4EF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:500 15px/1.6 Raleway,"PT Sans",Arial,sans-serif;font-feature-settings:"lnum" 1,"pnum" 1;color:var(--ink);background:var(--bg)}
+h1,h2,h3,h4,h5{font-family:Raleway,"PT Sans",Arial,sans-serif;font-weight:800;line-height:1.15;margin:0;letter-spacing:-.01em}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.logo{display:block;height:68px;width:auto;align-self:flex-start;flex:none}
+/* gate */
+#gate{min-height:100vh;display:flex;flex-direction:column;background:var(--green);color:#fff;position:relative;overflow:hidden}
+#gate:before{content:"";position:absolute;right:-18vw;top:-30vh;width:80vw;height:160vh;background:var(--deep);transform:rotate(14deg);opacity:.55}
+#gate:after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,var(--lime),var(--mint),var(--teal))}
+#gate .in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;max-width:1240px;width:100%;margin:0 auto;padding:36px 28px 56px}
+#gate .mid{flex:1;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:40px}
+#gate .k{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+#gate h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.03em;margin:14px 0 18px;line-height:.98}
+#gate h1 span{color:var(--lime)}
+#gate .mid>div>p{font-size:18px;max-width:520px;margin:0;opacity:.92}
+#gate form{background:#fff;color:var(--ink);border-radius:20px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+#gate form h2{font-size:22px;margin-bottom:6px;color:var(--green)}
+#gate form p{color:var(--mute);margin:0 0 18px;font-size:14px}
+#gate input{width:100%;padding:13px 14px;border:1.5px solid #CBD5D1;border-radius:12px;font-size:16px}
+#gate input:focus{outline:0;border-color:var(--green)}
+#gate button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:800;cursor:pointer;letter-spacing:.02em}
+#gate button:hover{background:var(--forest)}
+#gate .err{color:#9C2B23;font-size:13px;min-height:20px;margin-top:10px}
+/* shell */
+#app{display:none}
+header{background:var(--green);color:#fff;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;right:-10%;top:-120%;width:55%;height:340%;background:var(--deep);transform:rotate(14deg);opacity:.5}
+header .wrap{position:relative}
+header .top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 0 0}
+header .upd{font-size:12.5px;font-weight:600;text-align:right;line-height:1.5;padding-top:6px}
+header .upd b{display:inline-block;background:var(--lime);color:var(--deep);border-radius:99px;padding:3px 11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-bottom:4px}
+header .hero{padding:34px 0 30px}
+header .k{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+header h1{font-size:clamp(34px,5.2vw,64px);font-weight:900;letter-spacing:-.03em;margin-top:8px;line-height:1}
+header h1 span{color:var(--lime)}
+header .sub{margin:12px 0 0;font-size:17px;opacity:.92;max-width:640px}
+.navbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;color:var(--mute);font-weight:700;padding:16px 16px 13px;cursor:pointer;border-bottom:4px solid transparent;white-space:nowrap}
+nav button:hover{color:var(--green)}
+nav button[aria-selected=true]{color:var(--green);border-color:var(--leaf)}
+main.wrap{padding:34px 28px 60px}
+section{display:none}
+section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section>h2{font-size:32px;color:var(--green)}
+.lead{color:var(--mute);max-width:760px;margin:8px 0 24px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--teal)}
+.stat:nth-child(3):after{background:var(--leaf)}.stat:nth-child(4):after{background:var(--mint)}.stat:nth-child(5):after{background:var(--lime)}
+.stat b{display:block;font:900 46px/1 Raleway,sans-serif;font-feature-settings:"lnum" 1;color:var(--green);letter-spacing:-.03em;margin-bottom:8px}
+.stat span{color:var(--mute);font-size:13.5px;line-height:1.4;display:block}
+.stat:first-child{background:var(--green);border-color:var(--green)}
+.stat:first-child:after{display:none}
+.stat:first-child b{color:var(--lime)}.stat:first-child span{color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:17px;margin-bottom:14px;color:var(--green)}
+.bar{display:grid;grid-template-columns:160px 1fr 30px;align-items:center;gap:10px;font-size:13.5px;margin:8px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--green),var(--teal));min-width:4px}
+.bar em{font-style:normal;font-weight:800;color:var(--green);text-align:right}
+.links a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700}
+.links a:first-of-type{border-top:0}
+.links a:hover{color:var(--teal)}
+.links small{color:var(--mute);font-weight:500}
+/* filters */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input{flex:1 1 240px;padding:11px 14px;border:1.5px solid #CBD5D1;border-radius:12px;background:#fff}
+.tools select{padding:11px 8px;border:1.5px solid #CBD5D1;border-radius:12px;background:#fff;max-width:190px}
+.tools input:focus,.tools select:focus{outline:0;border-color:var(--green)}
+.tools button{padding:11px 16px;border:1.5px solid var(--green);border-radius:12px;background:#fff;color:var(--green);font-weight:700;cursor:pointer}
+.tools button:hover{background:var(--green);color:#fff}
+.count{color:var(--mute);font-size:13px;margin-bottom:10px;font-weight:600}
+/* table */
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+table.d{width:100%;border-collapse:collapse}
+table.d th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#fff;padding:13px 12px;background:var(--green)}
+table.d td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.d tr.r{cursor:pointer;transition:background .15s}
+table.d tr.r:hover{background:#F2F9F6}
+table.d tr.open{background:var(--tint)}
+table.d tr.open td:first-child{box-shadow:inset 5px 0 0 var(--leaf)}
+td .n{font-weight:800;color:var(--deep)}
+td .s,.s{color:var(--mute);font-size:13px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:#ECEFEE;color:var(--ink)}
+.pill.g{background:var(--green);color:#fff}.pill.b{background:var(--teal);color:#fff}.pill.o{background:var(--leaf);color:var(--deep)}.pill.y{background:var(--lime);color:var(--deep)}.pill.r{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;background:var(--tint);color:var(--forest);white-space:nowrap}
+tr.x td{background:var(--tint);padding:6px 16px 20px;box-shadow:inset 5px 0 0 var(--leaf)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;background:#fff;border-radius:14px;padding:18px 20px}
+.dl div b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:3px}
+.dl .w{grid-column:1/-1}
+/* docs */
+.doc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:32px 36px;max-width:980px}
+.doc h2{font-size:25px;margin:34px 0 12px;color:var(--green);padding-left:14px;border-left:6px solid var(--leaf)}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:19px;margin:26px 0 8px;color:var(--forest)}
+.doc h4,.doc h5{font-size:16px;margin:18px 0 6px}
+.doc p{margin:0 0 12px}
+.doc ul,.doc ol{margin:0 0 14px;padding-left:22px}
+.doc li{margin-bottom:6px}.doc li::marker{color:var(--teal)}
+.doc li p{margin:0}
+.doc strong{font-weight:800;color:var(--deep)}
+.doc ul.check{list-style:none;padding-left:0}
+.doc ul.check li{padding-left:26px;position:relative}
+.doc ul.check li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border:1.5px solid #9AA7A2;border-radius:4px}
+.doc ul.check li.done{color:var(--mute);text-decoration:line-through}
+.doc ul.check li.done:before{background:var(--green);border-color:var(--green)}
+.tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+.doc table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+.doc th,.doc td{padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.doc th{background:var(--green);color:#fff;font-weight:800}
+.doc tr:nth-child(even) td{background:#F7FAF9}
+.doc td p,.doc th p{margin:0}
+.dochead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;max-width:980px;margin-bottom:16px}
+.dochead h2{font-size:28px;color:var(--green);max-width:720px}
+.dochead a{font-weight:700}
+footer{background:#fff;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:28px;align-items:center;padding:28px;color:var(--mute);font-size:12.5px;flex-wrap:wrap}
+footer .logo{height:56px;margin:14px 14px 14px 0}
+footer p{margin:0;flex:1 1 320px}
+@media(max-width:820px){
+  .wrap,main.wrap{padding-left:18px;padding-right:18px}
+  .logo{height:54px}
+  #gate .mid{grid-template-columns:1fr;gap:28px}
+  header .hero{padding:26px 0 24px}
+  table.d thead{display:none}
+  table.d tr.r{display:block;padding:14px;border-bottom:1px solid var(--line)}
+  table.d tr.r td{display:block;border:0;padding:2px 0}
+  table.d tr.x td{display:block}
+  .doc{padding:22px 16px}
+  .bar{grid-template-columns:124px 1fr 26px}
+}
+@media print{#gate,.navbar,.tools{display:none!important}section{display:block!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="in">
+    <img class="logo" src="lau-logo-white.png" alt="LAU, Lebanese American University">
+    <div class="mid">
+      <div>
+        <div class="k">LAU Engine and LAU New York · June 2027</div>
+        <h1>SUMMIT<br><span>New York</span></h1>
+        <p>The team hub for the guest list, the Global Bridge pipeline and the program schedule.</p>
+      </div>
+      <form id="gf" autocomplete="off">
+        <h2>Team access</h2>
+        <p>Enter the team passcode to open the hub.</p>
+        <input id="pw" type="password" placeholder="Passcode" aria-label="Passcode" autofocus>
+        <button type="submit">Open the hub</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <img class="logo" src="lau-logo-white.png" alt="LAU, Lebanese American University">
+        <div class="upd"><b>Read-only</b><br><span id="upd"></span></div>
+      </div>
+      <div class="hero">
+        <div class="k">LAU Engine and LAU New York · Team Hub</div>
+        <h1>SUMMIT <span>New York</span></h1>
+        <p class="sub">Two weeks in New York around Tech Week, June 2027. Who we want in the room, which startups could apply, and how the program runs.</p>
+      </div>
+    </div>
+  </header>
+  <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
+  <main class="wrap">
+    <section id="s-overview"></section>
+    <section id="s-guests"></section>
+    <section id="s-pipeline"></section>
+    <section id="s-schedule"></section>
+    <section id="s-benchmark"></section>
+  </main>
+  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>A read-only copy for the SUMMIT teams. Contact details are for the named relationship owner to use. Changes are made in the master workbook and documents and appear here after the next daily refresh. <a href="#" id="lock">Lock this page</a></p></div></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+
+async function dec(file,pass){
+  var r=await fetch(file,{cache:"no-store"});
+  if(!r.ok)throw new Error("load");
+  var j=await r.json();
+  var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pass),"PBKDF2",false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(j.salt),iterations:310000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},key,b64(j.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+var DATA,DOCS;
+async function open(pass,silent){
+  var err=$("#err");
+  try{
+    if(!silent)err.textContent="Opening...";
+    var res=await Promise.all([dec("lists.enc.json",pass),dec("docs.enc.json",pass)]);
+    DATA=res[0];DOCS=res[1];
+    store("summit-hub-pass",pass);
+    $("#gate").style.display="none";$("#app").style.display="block";
+    render();
+  }catch(e){
+    store("summit-hub-pass",null);
+    if(!silent)err.textContent=e.message==="load"?"The hub could not load its data. Try again in a minute.":"That passcode did not work.";
+  }
+}
+$("#gf").addEventListener("submit",function(e){e.preventDefault();open($("#pw").value.trim())});
+$("#lock").addEventListener("click",function(e){e.preventDefault();store("summit-hub-pass",null);location.reload()});
+var saved=store("summit-hub-pass");if(saved)open(saved,true);
+
+/* ---------- helpers ---------- */
+function objs(t){return t.rows.map(function(r){var o={};t.cols.forEach(function(c,i){o[c]=r[i]});return o})}
+function linkify(s){return esc(s).replace(/https?:\/\/[^\s<]+/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")+"</a>"})}
+function mails(s){if(!s)return '<span class="s">Not found yet</span>';return s.split(/\s*;\s*/).filter(Boolean).map(function(m){var a=m.match(/[^\s@()]+@[^\s@()]+/);return a?'<a href="mailto:'+esc(a[0])+'">'+esc(m)+"</a>":esc(m)}).join("<br>")}
+var PC={"Confirmed":"g","Interested":"b","Approached":"o","To approach":"y","To research":"","Declined":"r","Accepted":"g","Applied":"b","Invited":"o","Strong":"g","Possible":"y","Not a fit":"r","LAU":"g","Not LAU":"o","A":"g","B":"b","C":""};
+function pill(v){return v?'<span class="pill '+(PC[v]||"")+'">'+esc(v)+"</span>":'<span class="s">Unassigned</span>'}
+function fdate(s){if(!s)return "";var d=new Date(s+"T12:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
+function tally(list,key,split){var m={};list.forEach(function(o){var v=o[key];(split?(v||"").split(/\s*,\s*/):[v||"Unassigned"]).forEach(function(x){if(x)m[x]=(m[x]||0)+1})});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(t){var mx=Math.max.apply(null,t.map(function(x){return x[1]}).concat([1]));return t.map(function(x){return '<div class="bar"><span>'+esc(x[0])+'</span><i style="width:'+Math.round(x[1]/mx*100)+'%"></i><em>'+x[1]+"</em></div>"}).join("")}
+function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals.map(function(v){return '<option>'+esc(v)+"</option>"}).join("")}
+function uniq(list,key,split){return tally(list,key,split).map(function(x){return x[0]}).sort()}
+
+/* ---------- render ---------- */
+var TABS=[["overview","Overview"],["guests","Guest list"],["pipeline","Global Bridge pipeline"],["schedule","Program schedule"],["benchmark","Global Bridge benchmark"]];
+function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
+function render(){
+  var G=objs(DATA.guests),P=objs(DATA.pipeline);
+  $("#upd").textContent="Updated "+fdate(DATA.updated);
+  $("#nav").innerHTML=TABS.map(function(t){return '<button role="tab" id="t-'+t[0]+'" data-t="'+t[0]+'">'+t[1]+"</button>"}).join("");
+  $("#nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.t)});
+
+  /* overview */
+  var named=P.filter(function(p){return !/^Founders to identify/.test(p.Company)});
+  var warm=G.filter(function(g){return g.Status==="Interested"||g.Status==="Confirmed"}).length;
+  $("#s-overview").innerHTML=
+    '<h2>Where things stand</h2><p class="lead">SUMMIT New York runs in June 2027 around New York Tech Week. Global Bridge is the online program that feeds it. This hub shows who the teams want in the room, which startups could apply, and the program design.</p>'+
+    '<div class="stats">'+
+      '<div class="stat"><b>'+G.length+'</b><span>people and organizations on the guest list</span></div>'+
+      '<div class="stat"><b>'+warm+'</b><span>interested or confirmed</span></div>'+
+      '<div class="stat"><b>'+G.filter(function(g){return g.Priority==="A"}).length+'</b><span>priority A guests</span></div>'+
+      '<div class="stat"><b>'+named.length+'</b><span>startups in the Global Bridge pipeline</span></div>'+
+      '<div class="stat"><b>'+P.filter(function(p){return p["LAU alumnus"]==="LAU"}).length+'</b><span>pipeline startups founded by LAU alumni</span></div>'+
+    '</div>'+
+    '<div class="grid2">'+
+      '<div class="card"><h3>Guest list by status</h3>'+bars(tally(G,"Status"))+'</div>'+
+      '<div class="card"><h3>What guests can do for SUMMIT</h3>'+bars(tally(G,"Role(s)",true))+'</div>'+
+      '<div class="card"><h3>Guest list by relationship owner</h3>'+bars(tally(G,"Relationship owner"))+'</div>'+
+      '<div class="card"><h3>Pipeline by fit</h3>'+bars(tally(P,"Fit"))+'</div>'+
+      '<div class="card links"><h3>Master files</h3>'+
+        '<a href="https://lauedu74602-my.sharepoint.com/personal/evan_fakhoury_lau_edu_lb/_layouts/15/Doc.aspx?sourcedoc=%7BB0C66E7F-995E-41AE-9225-53034718D0CD%7D&amp;file=LAU%20SUMMIT%20Master%20Guest%20and%20Contact%20List.xlsx&amp;action=default" target="_blank" rel="noopener">Master guest and contact list <small>Excel, OneDrive</small></a>'+
+        '<a href="https://claude.ai/artifact/MsLhBQBUf63cvvkqVnoWBw" target="_blank" rel="noopener">30/60/90-day action plan <small>document</small></a>'+
+        '<a href="'+esc(DOCS.schedule.url)+'" target="_blank" rel="noopener">SUMMIT benchmark and schedule <small>document</small></a>'+
+        '<a href="'+esc(DOCS.benchmark.url)+'" target="_blank" rel="noopener">Global Bridge benchmark <small>document</small></a>'+
+        '<p class="s" style="color:var(--mute);font-size:13px;margin:10px 0 0">The master files open only for people they have been shared with. Edits are made there.</p></div>'+
+      '<div class="card"><h3>Working rules</h3><ul style="margin:0;padding-left:18px"><li>Each person has one relationship owner, and only the owner makes contact.</li><li>An email found through research is a lead, not a relationship. Check it and look for a warm introduction first.</li><li>Sponsorship conversations go through the Advancement Office.</li></ul></div>'+
+    '</div>';
+
+  /* guests */
+  table("#s-guests",G,{
+    title:"Guest list",lead:"One row per person or organization SUMMIT wants in New York. Select a row for contact details, next step and notes.",
+    search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email].join(" ")},
+    filters:[["Category","All categories"],["Status","All statuses"],["Relationship owner","All owners"],["Priority","All priorities"],["Role(s)","All roles",true]],
+    head:["Name","Category","Status","Owner","Priority","Can do for SUMMIT","Location"],
+    row:function(o){return '<td><div class="n">'+esc(o.Name)+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Role(s)"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
+    detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
+  });
+
+  /* pipeline */
+  table("#s-pipeline",P,{
+    title:"Global Bridge pipeline",lead:"Startups with Lebanese founders that could apply to Global Bridge at their current stage. Filter by LAU alumnus to see LAU-founded companies first.",
+    search:function(o){return [o.Company,o["Founder(s)"],o["What it does"],o["Based in"],o.Education,o.Notes,o["Stage and funding"],o.Email].join(" ")},
+    filters:[["LAU alumnus","LAU or not"],["Fit","Any fit"],["Status","All statuses"]],
+    head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
+    row:function(o){return '<td><div class="n">'+esc(o.Company)+'</div><div class="s">'+esc(o["Founder(s)"])+"</div></td><td>"+esc(o["What it does"])+"</td><td>"+esc(o["Stage and funding"])+"</td><td>"+esc(o["Based in"])+"</td><td>"+pill(o["LAU alumnus"])+"</td><td>"+pill(o.Fit)+"</td><td>"+pill(o.Status)+"</td>"},
+    detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
+  });
+
+  /* docs */
+  [["schedule","Program schedule and SUMMIT benchmark"],["benchmark","Global Bridge benchmark"]].forEach(function(d){
+    var x=DOCS[d[0]];
+    $("#s-"+d[0]).innerHTML='<div class="dochead"><h2>'+esc(x.title||d[1])+'</h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open the master document</a></div><div class="doc">'+x.html+"</div>";
+  });
+
+  var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"overview");
+}
+function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
+function table(sel,list,c){
+  var el=$(sel);
+  el.innerHTML="<h2>"+c.title+'</h2><p class="lead">'+c.lead+'</p><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
+    c.filters.map(function(f,i){return '<select data-i="'+i+'" aria-label="'+esc(f[0])+'">'+opts(f[1],uniq(list,f[0],f[2]))+"</select>"}).join("")+
+    '<button type="button">Clear</button></div><div class="count"></div><div class="tbl"><table class="d"><thead><tr>'+c.head.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody></tbody></table></div>";
+  var q=$("input",el),sels=[].slice.call(el.querySelectorAll("select")),tb=$("tbody",el),openI=-1;
+  function draw(){
+    var term=q.value.trim().toLowerCase(),n=0,out="";
+    list.forEach(function(o,i){
+      if(term&&c.search(o).toLowerCase().indexOf(term)<0)return;
+      for(var k=0;k<sels.length;k++){var v=sels[k].value,f=c.filters[k];if(!v)continue;var cur=o[f[0]]||"Unassigned";if(f[2]?cur.split(/\s*,\s*/).indexOf(v)<0:cur!==v)return}
+      n++;out+='<tr class="r'+(i===openI?" open":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
+      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+c.detail(o)+"</td></tr>";
+    });
+    tb.innerHTML=out||'<tr><td colspan="'+c.head.length+'" class="s" style="padding:24px">Nothing matches these filters.</td></tr>';
+    $(".count",el).textContent=n+" of "+list.length+" shown";
+  }
+  q.addEventListener("input",draw);sels.forEach(function(s){s.addEventListener("change",draw)});
+  $("button",$(".tools",el)).addEventListener("click",function(){q.value="";sels.forEach(function(s){s.value=""});draw()});
+  function tog(e){if(e.target.closest("a"))return;var r=e.target.closest("tr.r");if(!r)return;var i=+r.dataset.i;openI=openI===i?-1:i;draw()}
+  tb.addEventListener("click",tog);tb.addEventListener("keydown",function(e){if(e.key==="Enter")tog(e)});
+  draw();
+}
+})();
+</script>
+</body>
+</html>
