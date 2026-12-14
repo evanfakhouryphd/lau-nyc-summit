@@ -241,6 +241,52 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .who ul{margin:0;padding-left:18px;font-size:13.5px}
 .who.open{border-top-color:var(--ink)}
 .note{color:var(--mute);font-size:12.5px;margin:18px 0 40px}
+
+.nowcard{grid-template-columns:1.5fr 1fr;align-items:center}
+.nowstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nowstats div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.nowstats b{display:block;font-size:30px;font-weight:900;line-height:1;color:var(--lime)}
+.nowstats span{font-size:12px;font-weight:600}
+.trackhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.trackhead b{font-size:17px;font-weight:800;color:var(--green)}
+.trackhead button{border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;border-radius:99px;padding:6px 14px;cursor:pointer;visibility:hidden}
+.trackhead button.on{visibility:visible}
+.rail{height:14px;margin:8px 0 10px}
+.rail .today{top:-8px;height:30px;z-index:1}
+.rail .dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid var(--green);z-index:2;pointer-events:none}
+.rail .dot.k-gate{border-color:var(--teal)}.rail .dot.k-trip{border-color:var(--leaf)}
+.rail .dot.done{background:var(--green)}.rail .dot.past{background:var(--ink);border-color:var(--ink)}
+#scrub{position:absolute;left:-11px;right:-11px;top:-12px;width:calc(100% + 22px);height:38px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;z-index:3;cursor:grab}
+#scrub::-webkit-slider-runnable-track{background:transparent;height:38px}
+#scrub::-moz-range-track{background:transparent;height:38px}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;border-radius:8px;background:var(--lime);border:3px solid var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#scrub::-moz-range-thumb{width:16px;height:32px;border-radius:8px;background:var(--lime);border:3px solid var(--deep)}
+#scrub:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.railkey{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.railkey .d{width:12px;height:12px;border-radius:50%;border:3px solid var(--green);margin-left:12px}
+.railkey .d:first-child{margin-left:0}.railkey .d.k-gate{border-color:var(--teal)}.railkey .d.k-trip{border-color:var(--leaf)}
+.ml{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.ml:before{content:"";position:absolute;left:103px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ml li{display:grid;grid-template-columns:86px 36px 1fr auto;align-items:start;gap:0 0;padding:9px 0;transition:opacity .2s}
+.ml .dt{font-weight:800;color:var(--deep);font-size:13px;text-align:right;padding-top:2px}
+.ml .dt small{display:block;font-weight:600;color:var(--mute);font-size:11px}
+.ml .pt{position:relative;height:20px}
+.ml .pt:before{content:"";position:absolute;left:11px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--green)}
+.ml li.k-gate .pt:before{border-color:var(--teal)}.ml li.k-trip .pt:before{border-color:var(--leaf)}
+.ml .bd b{font-weight:800;color:var(--deep)}
+.ml .bd small{display:block;color:var(--mute);font-size:12.5px}
+.ml .bd .more{display:none;font-size:13px;margin-top:4px;color:var(--ink)}
+.ml li.soon .bd .more,.ml li.late .bd .more,.ml li.doing .bd .more{display:block}
+.ml .st{font-size:11px;font-weight:800;border-radius:99px;padding:3px 10px;background:#ECEFEE;color:var(--ink);white-space:nowrap;margin-left:10px}
+.ml li.soon{background:#F7FBEF;border-radius:12px}
+.ml li.soon .st{background:var(--lime);color:var(--deep)}
+.ml li.late .st{background:var(--ink);color:#fff}
+.ml li.done .st{background:var(--green);color:#fff}
+.ml li.done .pt:before{background:var(--green)}
+.ml li.by{opacity:.55}
+.ml li.by .pt:before{background:var(--ink);border-color:var(--ink)}
+.ml .kind{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
+@media(max-width:700px){.ml li{grid-template-columns:64px 32px 1fr}.ml .st{grid-column:3;justify-self:start;margin:4px 0 0}.ml:before{left:79px}.nowstats b{font-size:22px}}
 </style>
 </head>
 <body>
@@ -285,18 +331,20 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
   <main class="wrap">
     <section id="s-program"><div class="jump"><button data-j="b-now">1. Where we are</button><button data-j="b-weeks">2. The two weeks</button><button data-j="b-fill">3. What to fill</button><button data-j="b-team">4. Who leads what</button></div><div class="bsec" id="b-now">
   <h2>1. Where we are</h2>
-  <p class="lead">Nine setup steps take the program from an agreed shell to a booked two weeks. They are done in this order because each one unlocks the next.</p>
+  <p class="lead">Every milestone from today to the flight home, in order. Drag the marker along the timeline, or select a dot, to see what should be finished by any date and what comes due next.</p>
   <div class="nowcard">
-    <div><div class="k">Now</div><h3 id="now-title"></h3><p id="now-why"></p></div>
-    <div><div class="k">This step is finished when</div><ul id="now-list"></ul></div>
+    <div><div class="k" id="now-k">Today</div><h3 id="now-title"></h3><p id="now-why"></p></div>
+    <div class="nowstats"><div><b id="ns-days">0</b><span>days to arrival</span></div><div><b id="ns-due">0</b><span>due within 30 days</span></div><div><b id="ns-behind">0</b><span id="ns-behind-l">overdue</span></div></div>
   </div>
   <div class="track">
+    <div class="trackhead"><b id="view-date"></b><button type="button" id="to-today">Back to today</button></div>
     <div class="months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
-    <div class="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span></div>
-    <div class="steps" id="steps"></div>
+    <div class="rail" id="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span><span id="dots"></span>
+      <input type="range" id="scrub" min="0" max="211" step="1" aria-label="Move along the timeline"></div>
+    <div class="railkey"><span class="d"></span>Setup step<span class="d k-gate"></span>Founder gate<span class="d k-trip"></span>In New York</div>
+    <ol class="ml" id="ml"></ol>
   </div>
 </div>
-
 
 <div class="bsec" id="b-weeks">
   <h2>2. The two weeks</h2>
@@ -378,16 +426,24 @@ function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals
 function uniq(list,key,split){return tally(list,key,split).map(function(x){return x[0]}).sort()}
 
 /* ---------- data: edit here ---------- */
-var STEPS=[
- {t:"Agree the shell",by:"Dec 18",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by Beirut and New York.",done:["Kick-off call held with LAU New York","June 3 to 17 confirmed with the VP","This board shared with every team"]},
- {t:"Decide who pays and the budget split",by:"Dec 22",lead:"Evan with the VP",s:"next"},
- {t:"Choose the sector focus",by:"Jan 8",lead:"Evan",s:"next"},
- {t:"Appoint the matchmaker and event lead",by:"End of Jan",lead:"Evan, LAU New York Director",s:"later"},
- {t:"Hold venues, rooms and the hotel block",by:"End of Jan",lead:"LAU New York",s:"later"},
- {t:"Sign partner firms: law, bank, Tech Week co-host",by:"Early Feb",lead:"LAU New York Director",s:"later"},
- {t:"Confirm hosts of the three set pieces",by:"End of Feb",lead:"Matchmaker, Advancement",s:"later"},
- {t:"Recruit people for the group sessions",by:"Mar and Apr",lead:"Each relationship owner",s:"later"},
- {t:"Freeze the meeting grid (go or no-go)",by:"Mid-April",lead:"Matchmaker",s:"later"}
+var MILES=[
+ {d:"2026-12-18",k:"step",t:"Agree the shell",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by Beirut and New York.",done:"Kick-off call held with LAU New York; June 3 to 17 confirmed with the VP; this page shared with every team"},
+ {d:"2026-12-22",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and whether the matchmaker is a hire or a contract.",done:"Travel and housing policy written; budget split between matchmaker, events and travel"},
+ {d:"2027-01-08",k:"step",t:"Choose the sector focus",lead:"Evan",why:"Shared sessions only work for everyone if the cohort shares a sector.",done:"Open cohort, or one to two sectors, decided"},
+ {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
+ {d:"2027-01-29",k:"step",t:"Appoint the matchmaker and event lead",lead:"Evan, LAU New York Director",why:"Booking 48 meetings by mid-April needs ten weeks of lead time.",done:"Two named people with an agreed scope"},
+ {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"LAU New York",why:"Venues and rooms run out first.",done:"Velocity venue held for June 16; LAU New York rooms reserved; hotel quotes in"},
+ {d:"2027-02-05",k:"step",t:"Sign partner firms: law, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission.",done:"Three written commitments"},
+ {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Matchmaker",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
+ {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Matchmaker, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
+ {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
+ {d:"2027-04-09",k:"gate",t:"Submit the Tech Week event",lead:"Event lead",why:"Estimated date: the 2025 deadline fell about eight weeks before Tech Week. Recheck when submissions open.",done:"Showcase submitted with the co-host"},
+ {d:"2027-04-15",k:"step",t:"Go or no-go: freeze the meeting grid",lead:"Matchmaker, Evan",why:"A founder flies only with six meetings booked and a visa in hand or in reach.",done:"Final eight confirmed; reserves told; flights booked"},
+ {d:"2027-05-28",k:"gate",t:"Ready to fly",lead:"Evan",why:"Teaching happens before the flight, so New York time goes to meetings.",done:"Three online sessions done; US-format deck and one-page brief per founder"},
+ {d:"2027-06-03",k:"trip",t:"Arrival in New York",lead:"Coordinator",why:"Phase 1 starts: calibrate.",done:"Everyone checked in at one hotel"},
+ {d:"2027-06-08",k:"trip",t:"LAU Tech Week showcase",lead:"Event lead",why:"The cohort's first public room, early enough to follow up.",done:"Five follow-ups per founder"},
+ {d:"2027-06-16",k:"trip",t:"LAU Velocity",lead:"Event lead, Advancement",why:"The university's evening, late in the trip.",done:"New supporters signed up on the night"},
+ {d:"2027-06-17",k:"trip",t:"Close-out",lead:"Evan",why:"Every live opportunity gets an owner and a date before the flight home.",done:"Signed 90-day plan per founder"}
 ];
 var S={
  calib:{t:"Pitch calibration",when:"Fri June 4, afternoon",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"LAU New York Assistant Director"},
@@ -475,17 +531,42 @@ function showS(id,scroll){
 }
 function renderProgram(G){
   var today=new Date();
-  $("#c-days").textContent=Math.max(0,Math.ceil((ARRIVE-today)/864e5));
-  $("#c-step").textContent=STEPS.filter(function(x){return x.s==="done"}).length+"/"+STEPS.length;
-  var cur=STEPS.filter(function(x){return x.s==="doing"})[0]||STEPS[0];
-  $("#now-title").textContent="Step "+(STEPS.indexOf(cur)+1)+": "+cur.t;
-  $("#now-why").textContent=(cur.why||"")+" Lead: "+cur.lead+". Due "+cur.by+".";
-  $("#now-list").innerHTML=(cur.done||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
-  $("#rail-fill").style.width=pct(today)+"%";
-  $("#rail-today").style.left="calc("+pct(today)+"% - 2px)";
+  var T0=new Date();T0.setHours(12,0,0,0);
+  var DAY=864e5,KIND={step:"Setup step",gate:"Founder gate",trip:"In New York"};
+  function off(d){return Math.round((d-START)/DAY)}
+  function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+  var setup=MILES.filter(function(m){return m.k==="step"});
+  $("#c-days").textContent=Math.max(0,Math.ceil((ARRIVE-T0)/DAY));
+  $("#c-step").textContent=setup.filter(function(m){return m.s==="done"}).length+"/"+setup.length;
+  $("#rail-today").style.left="calc("+pct(T0)+"% - 2px)";
   $("#rail-trip").style.left=pct(ARRIVE)+"%";$("#rail-trip").style.width=(pct(LEAVE)-pct(ARRIVE))+"%";
-  var LAB={doing:"In progress",done:"Done",next:"Next",later:"Later"};
-  $("#steps").innerHTML=STEPS.map(function(x,i){return '<div class="step '+x.s+'"><div class="n"><span>Step '+(i+1)+" · by "+esc(x.by)+'</span><span class="tag '+x.s+'">'+LAB[x.s]+"</span></div><b>"+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+"</small></div>"}).join("");
+  var scrub=$("#scrub");scrub.max=off(END);
+  function draw(V){
+    var isToday=Math.abs(V-T0)<DAY/2,soon=0,behind=0,next=null;
+    $("#rail-fill").style.width=pct(V)+"%";
+    $("#dots").innerHTML=MILES.map(function(m){var d=D(m.d);return '<span class="dot k-'+m.k+(m.s==="done"?" done":(d<V?" past":""))+'" style="left:'+pct(d)+'%"></span>'}).join("");
+    $("#ml").innerHTML=MILES.map(function(m,i){
+      var d=D(m.d),n=Math.round((d-V)/DAY),cls="k-"+m.k,lab;
+      if(m.s==="done"){cls+=" done";lab="Done"}
+      else if(n<0){behind++;if(isToday){cls+=" late";lab="Overdue by "+(-n)+(n===-1?" day":" days")}else{cls+=" by";lab="Should be done"}}
+      else if(n<=30){soon++;cls+=" soon";lab=n===0?"Due this day":"Due in "+n+(n===1?" day":" days");if(!next)next=m}
+      else{lab="In "+n+" days";if(!next)next=m}
+      if(m.s==="doing"&&isToday)cls+=" doing";
+      return '<li class="'+cls+'"><div class="dt">'+fd(d)+"<small>"+d.getFullYear()+'</small></div><div class="pt"></div><div class="bd"><b>'+esc(m.t)+'</b><small><span class="kind">'+KIND[m.k]+"</span>Lead: "+esc(m.lead)+'</small><div class="more">'+esc(m.why)+" <b>Finished when:</b> "+esc(m.done)+'.</div></div><span class="st">'+(m.s==="doing"&&isToday&&n>=0?"In progress · ":"")+lab+"</span></li>"}).join("");
+    $("#now-k").textContent=isToday?"Today, "+fd(V):"Looking ahead to "+fd(V)+" "+V.getFullYear();
+    if(next){var nn=Math.round((D(next.d)-V)/DAY);$("#now-title").textContent="Next: "+next.t;$("#now-why").textContent="Due "+fd(D(next.d))+(nn===0?", this day":", in "+nn+(nn===1?" day":" days"))+". Lead: "+next.lead+". "+next.why}
+    else{$("#now-title").textContent="The program is over";$("#now-why").textContent="What remains is the follow-up: 90-day plans, then checkpoints at month 3 and month 9."}
+    $("#ns-days").textContent=Math.max(0,Math.ceil((ARRIVE-V)/DAY));
+    $("#ns-due").textContent=soon;$("#ns-behind").textContent=behind;
+    $("#ns-behind-l").textContent=isToday?"overdue":"should be done by then";
+    $("#view-date").textContent=isToday?"Viewing today":"Viewing "+V.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
+    $("#to-today").classList.toggle("on",!isToday);
+  }
+  function setV(o){scrub.value=o;draw(new Date(START.getTime()+o*DAY))}
+  scrub.addEventListener("input",function(){draw(new Date(START.getTime()+ +scrub.value*DAY))});
+  $("#to-today").addEventListener("click",function(){setV(Math.max(0,Math.min(off(END),off(T0))))});
+  $("#rail").addEventListener("dblclick",function(){setV(off(T0))});
+  setV(Math.max(0,Math.min(off(END),off(T0))));
   $("#cal").innerHTML=WEEKS.map(function(w){
     return '<div class="phase"><b>'+esc(w.p)+"</b><span>"+esc(w.d)+'</span></div><div class="cal">'+w.days.map(function(d){
       if(!d)return '<div class="day blank"></div>';
