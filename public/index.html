@@ -401,6 +401,31 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 #scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;border-radius:8px;background:var(--lime);border:3px solid var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.25)}
 #scrub::-moz-range-thumb{width:16px;height:32px;border-radius:8px;background:var(--lime);border:3px solid var(--deep)}
 #scrub:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.stepper{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:14px;align-items:end}
+.arw{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--green);background:#fff;cursor:pointer;display:grid;place-items:center;margin-bottom:-12px}
+.arw:hover:not(:disabled){background:var(--green)}.arw:hover:not(:disabled) i{border-color:#fff}
+.arw:disabled{opacity:.3;cursor:default}
+.arw i{width:10px;height:10px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(45deg);margin-left:4px}
+.arw.nx i{transform:rotate(-135deg);margin:0 4px 0 0}
+#scrub{display:none!important}
+.trackhead[hidden]{display:none}
+#now-why{display:none}
+.ml li.cur{background:var(--tint);border-radius:12px}
+.rail button.dot{pointer-events:auto;cursor:pointer;padding:0;font:inherit}
+.rail button.dot:hover{box-shadow:0 0 0 4px rgba(0,171,142,.25)}
+.rail button.dot.sel{width:22px;height:22px;margin:-11px 0 0 -11px;background:var(--lime);border-color:var(--deep);box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:3}
+.mcard{margin-top:26px;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:14px;padding:18px 20px;background:#FAFCFB}
+.mcard.k-gate{border-left-color:var(--teal)}.mcard.k-trip{border-left-color:var(--leaf)}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mtop span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.mcard .st{font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 11px;background:#ECEFEE;color:var(--ink)}
+.mcard .st.soon{background:var(--lime);color:var(--deep)}.mcard .st.late{background:var(--ink);color:#fff}.mcard .st.done{background:var(--green);color:#fff}
+.mcard h3{font-size:21px;color:var(--green);margin:6px 0 2px}
+.mcard .when{color:var(--deep);font-weight:700;margin-bottom:12px}
+.mcard .after{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.ml.off{display:none}
+.chip.more{margin:14px 0 0}
+@media(max-width:700px){.stepper{grid-template-columns:36px minmax(0,1fr) 36px;gap:10px}.arw{width:36px;height:36px;margin-bottom:-8px}}
 .railkey{font-size:12px;font-weight:600;color:var(--mute);margin:14px 0 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .railkey .d{width:12px;height:12px;border-radius:50%;border:3px solid var(--green);margin-left:12px}
 .railkey .d:first-child{margin-left:0}.railkey .d.k-gate{border-color:var(--teal)}.railkey .d.k-trip{border-color:var(--leaf)}
@@ -469,19 +494,25 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
   <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
   <main class="wrap">
     <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Contributors</button><button data-j="b-fill">To confirm</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
-  <h2>Where we are</h2>
+  <h2>Timeline</h2>
   <div class="nowcard">
     <div><div class="k" id="now-k">Today</div><h3 id="now-title"></h3><p id="now-why"></p></div>
     <div class="nowstats"><div><b id="ns-days">0</b><span>days to arrival</span></div><div><b id="ns-due">0</b><span>due within 30 days</span></div><div><b id="ns-behind">0</b><span id="ns-behind-l">overdue</span></div></div>
   </div>
   <div class="track">
-    <div class="trackhead"><b id="view-date"></b><button type="button" id="to-today">Back to today</button></div>
-    <div class="months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
-    <div class="rail" id="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span><span id="dots"></span>
-      <input type="range" id="scrub" min="0" max="211" step="1" aria-label="Move along the timeline"></div>
-    <div class="railkey"><span class="d"></span>Setup step<span class="d k-gate"></span>Founder gate<span class="d k-trip"></span>In New York</div>
-    <ol class="ml" id="ml"></ol>
+    <div class="trackhead" hidden><b id="view-date"></b><button type="button" id="to-today">Back to today</button></div>
+    <div class="stepper" id="stepper">
+      <button type="button" class="arw" id="ms-prev" aria-label="Previous milestone"><i></i></button>
+      <div class="railwrap">
+        <div class="months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+        <div class="rail" id="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span><span id="dots"></span>
+          <input type="range" id="scrub" min="0" max="211" step="1" tabindex="-1" aria-hidden="true"></div>
+      </div>
+      <button type="button" class="arw nx" id="ms-next" aria-label="Next milestone"><i></i></button>
+    </div>
+    <div class="mcard" id="mcard" aria-live="polite"></div>
     <button type="button" class="chip more" id="ml-all"></button>
+    <ol class="ml" id="ml"></ol>
   </div>
 </div>
 
@@ -691,7 +722,7 @@ function renderProgram(G){
   var today=new Date();
   var T0=new Date();T0.setHours(12,0,0,0);
   var DAY=864e5,KIND={step:"Setup step",gate:"Founder gate",trip:"In New York"};
-  var fillLead="",fillEmpty=false,openSlot=null,openWho=null,drawFill,drawTeam,mlAll=false,grp={};
+  var fillLead="",fillEmpty=false,openSlot=null,openWho=null,drawFill,drawTeam,mlAll=false,grp={},msSel=-1;
   function off(d){return Math.round((d-START)/DAY)}
   function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
   var setup=MILES.filter(function(m){return m.k==="step"});
@@ -702,8 +733,14 @@ function renderProgram(G){
   var scrub=$("#scrub");scrub.max=off(END);
   function draw(V){
     var isToday=Math.abs(V-T0)<DAY/2,soon=0,behind=0,next=null;
-    $("#rail-fill").style.width=pct(V)+"%";
-    $("#dots").innerHTML=MILES.map(function(m){var d=D(m.d);return '<span class="dot k-'+m.k+(m.s==="done"?" done":(d<V?" past":""))+'" style="left:'+pct(d)+'%"></span>'}).join("");
+    $("#rail-fill").style.width=pct(T0)+"%";
+    if(msSel<0){msSel=MILES.length-1;for(var q=0;q<MILES.length;q++){if(MILES[q].s!=="done"&&D(MILES[q].d)>=T0-DAY/2){msSel=q;break}}}
+    $("#dots").innerHTML=MILES.map(function(m,i){var d=D(m.d);return '<button type="button" class="dot k-'+m.k+(m.s==="done"?" done":"")+(i===msSel?" sel":"")+'" data-m="'+i+'" style="left:'+pct(d)+'%" aria-label="'+esc(m.t)+'"></button>'}).join("");
+    (function(){var m=MILES[msSel],d=D(m.d),n=Math.round((d-T0)/DAY),st=m.s==="done"?["done","Done"]:(n<0?["late","Overdue by "+(-n)+(n===-1?" day":" days")]:(n===0?["soon","Due today"]:[n<=30?"soon":"","Due in "+n+(n===1?" day":" days")]));
+      var nx=MILES[msSel+1];
+      $("#mcard").className="mcard k-"+m.k;
+      $("#mcard").innerHTML='<div class="mtop"><span>'+KIND[m.k]+" · "+(msSel+1)+" of "+MILES.length+'</span><b class="st '+st[0]+'">'+(m.s==="doing"&&n>=0?"In progress · ":"")+st[1]+"</b></div><h3>"+esc(m.t)+'</h3><div class="when">'+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</div><div class="dgrid"><div><b>Lead</b>'+esc(m.lead)+"</div><div><b>Why</b>"+esc(m.why)+"</div><div><b>Finished when</b>"+esc(m.done)+"</div></div>"+(nx?'<p class="after">Then: '+esc(nx.t)+", "+fd(D(nx.d))+"</p>":"");
+      $("#ms-prev").disabled=msSel===0;$("#ms-next").disabled=msSel===MILES.length-1})();
     var shown=0;
     $("#ml").innerHTML=MILES.map(function(m,i){
       var d=D(m.d),n=Math.round((d-V)/DAY),cls="k-"+m.k,lab;
@@ -712,7 +749,7 @@ function renderProgram(G){
       else if(n<=30){soon++;cls+=" soon";lab=n===0?"Due this day":"Due in "+n+(n===1?" day":" days");if(!next)next=m}
       else{lab="In "+n+" days";if(!next)next=m}
       if(m.s==="doing"&&isToday)cls+=" doing";
-      if(!mlAll){if(m.s!=="done"&&((n<0&&isToday)||(n>=0&&shown<4))){if(n>=0)shown++}else cls+=" hid"}
+      if(i===msSel)cls+=" cur";
       return '<li class="'+cls+'"><div class="dt">'+fd(d)+"<small>"+d.getFullYear()+'</small></div><div class="pt"></div><div class="bd"><b>'+esc(m.t)+'</b><small><span class="kind">'+KIND[m.k]+"</span>Lead: "+esc(m.lead)+'</small><div class="more">'+esc(m.why)+" <b>Finished when:</b> "+esc(m.done)+'.</div></div><span class="st">'+(m.s==="doing"&&isToday&&n>=0?"In progress · ":"")+lab+"</span></li>"}).join("");
     $("#now-k").textContent=isToday?"Today, "+fd(V):"Looking ahead to "+fd(V)+" "+V.getFullYear();
     if(next){var nn=Math.round((D(next.d)-V)/DAY);$("#now-title").textContent="Next: "+next.t;$("#now-why").textContent="Due "+fd(D(next.d))+(nn===0?", this day":", in "+nn+(nn===1?" day":" days"))+". Lead: "+next.lead+". "+next.why}
@@ -722,14 +759,14 @@ function renderProgram(G){
     $("#ns-behind-l").textContent=isToday?"overdue":"should be done by then";
     $("#view-date").textContent=isToday?"Viewing today":"Viewing "+V.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
     $("#to-today").classList.toggle("on",!isToday);
-    $("#ml-all").textContent=mlAll?"Show only the next steps":"Show all "+MILES.length+" milestones";
+    $("#ml-all").textContent=mlAll?"Hide the full list":"All "+MILES.length+" milestones";$("#ml").classList.toggle("off",!mlAll);
     [].forEach.call(document.querySelectorAll(".asof .chip"),function(c){var a=ASOF[+c.dataset.a];c.classList.toggle("on",a[1]?Math.abs(V-D(a[1]))<DAY/2:isToday)});
     if(drawFill){drawFill(V,isToday);drawTeam(V,isToday)}
   }
   function setV(o){scrub.value=o;draw(new Date(START.getTime()+o*DAY))}
   scrub.addEventListener("input",function(){draw(new Date(START.getTime()+ +scrub.value*DAY))});
   $("#to-today").addEventListener("click",function(){setV(Math.max(0,Math.min(off(END),off(T0))))});
-  $("#rail").addEventListener("dblclick",function(){setV(off(T0))});
+  $("#stepper").addEventListener("keydown",function(e){if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;e.preventDefault();msSel=Math.max(0,Math.min(MILES.length-1,msSel+(e.key==="ArrowRight"?1:-1)));redraw()});
   setV(Math.max(0,Math.min(off(END),off(T0))));
   $("#cal").innerHTML=WEEKS.map(function(w){
     return '<div class="phase"><span>'+esc(w.k)+" · "+esc(w.r)+"</span><h3>"+esc(w.p)+'</h3></div><div class="cal">'+w.days.map(function(d){
@@ -799,6 +836,8 @@ function renderProgram(G){
   $("#s-program").addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
     if(b.id==="ml-all"){mlAll=!mlAll;redraw();return}
+    if(b.id==="ms-prev"||b.id==="ms-next"){msSel=Math.max(0,Math.min(MILES.length-1,msSel+(b.id==="ms-next"?1:-1)));redraw();return}
+    if(b.dataset.m!==undefined){msSel=+b.dataset.m;redraw();return}
     if(b.dataset.g!==undefined){grp[b.dataset.g]=!gOpen(b.dataset.g);redraw();return}
     if(b.dataset.a!==undefined){var a=ASOF[+b.dataset.a];setV(Math.max(0,Math.min(off(END),off(a[1]?D(a[1]):T0))));return}
     if(b.dataset.l!==undefined){fillLead=b.dataset.l;redraw();return}
