@@ -474,6 +474,49 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 .ml li.by .pt:before{background:var(--ink);border-color:var(--ink)}
 .ml .kind{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-right:6px}
 @media(max-width:700px){.ml li{grid-template-columns:64px 32px 1fr}.ml .st{grid-column:3;justify-self:start;margin:4px 0 0}.ml:before{left:79px}.nowstats b{font-size:22px}}
+.bsec>h2{margin-bottom:14px}
+.mspos{display:none}
+@media(max-width:700px){
+  main.wrap{padding-top:18px}
+  #nav{overflow-x:auto;white-space:nowrap;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}
+  .jump{gap:6px;margin:0 0 14px;padding:0;flex-wrap:wrap;overflow:visible}
+  #nav button{font-size:14.5px;padding-left:12px;padding-right:12px}
+  .chips3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chips3 div{min-width:0;padding:10px 10px 9px;border-radius:10px}
+  .chips3 b{font-size:22px}
+  .chips3 span{display:block;font-size:11px;line-height:1.25;margin-top:3px}
+  .jump button{padding:6px 11px;font-size:13px}
+  .bsec>h2{font-size:23px;margin-bottom:10px}
+  .nowcard{grid-template-columns:1fr;gap:14px;padding:16px 16px 14px;border-radius:14px}
+  .nowcard .k{font-size:11px;letter-spacing:.14em}
+  .nowcard h3{font-size:18px;line-height:1.3;margin:4px 0 0}
+  .nowstats{gap:8px}
+  .nowstats div{padding:10px 10px 9px;border-radius:10px}
+  .nowstats b{font-size:22px}
+  .nowstats span{display:block;font-size:11px;line-height:1.25;margin-top:3px}
+  .track{padding:16px 14px 14px;border-radius:14px}
+  .stepper{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"rail rail rail" "prev pos next";gap:16px 10px;align-items:center}
+  .railwrap{grid-area:rail;padding:0 6px}
+  #ms-prev{grid-area:prev}#ms-next{grid-area:next}
+  .arw{width:44px;height:44px;margin:0}
+  .mspos{display:block;grid-area:pos;text-align:center;font-size:13px;font-weight:800;color:var(--deep)}
+  .months{font-size:10px;letter-spacing:.04em}
+  .rail .today:after{display:none}
+  .mcard{margin-top:14px;padding:14px 14px 12px;border-radius:12px}
+  .mcard h3{font-size:18px;line-height:1.3}
+  .mcard .when{font-size:14px}
+  .mtop span{font-size:10.5px}
+  .dgrid{grid-template-columns:1fr;gap:10px}
+  .detail{padding:16px 14px;border-radius:12px}
+  .detail h3{font-size:18px}
+  .kp ul,.rolerow ul{grid-template-columns:1fr}
+  .qstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .qstats div{padding:10px}.qstats b{font-size:20px}.qstats span{font-size:11px;line-height:1.25;display:block}
+  .qstats .nx{grid-column:1/-1}.qstats .nx b{font-size:14px}
+  .needs{grid-template-columns:1fr}
+  .phase{margin-top:18px}
+  footer .wrap{padding:20px 18px}
+}
 </style>
 </head>
 <body>
@@ -529,6 +572,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
         <div class="rail" id="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span><span id="dots"></span>
           <input type="range" id="scrub" min="0" max="211" step="1" tabindex="-1" aria-hidden="true"></div>
       </div>
+      <span class="mspos" id="ms-pos"></span>
       <button type="button" class="arw nx" id="ms-next" aria-label="Next milestone"><i></i></button>
     </div>
     <div class="mcard" id="mcard" aria-live="polite"></div>
@@ -824,7 +868,7 @@ function renderProgram(G){
       var nx=MILES[msSel+1];
       $("#mcard").className="mcard k-"+m.k;
       $("#mcard").innerHTML='<div class="mtop"><span>'+KIND[m.k]+" · "+(msSel+1)+" of "+MILES.length+'</span><b class="st '+st[0]+'">'+(m.s==="doing"&&n>=0?"In progress · ":"")+st[1]+"</b></div><h3>"+esc(m.t)+'</h3><div class="when">'+d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</div><div class="dgrid"><div><b>Lead</b>'+esc(m.lead)+"</div><div><b>Why</b>"+esc(m.why)+"</div><div><b>Finished when</b>"+esc(m.done)+"</div></div>"+(nx?'<p class="after">Then: '+esc(nx.t)+", "+fd(D(nx.d))+"</p>":"");
-      $("#ms-prev").disabled=msSel===0;$("#ms-next").disabled=msSel===MILES.length-1})();
+      $("#ms-pos").textContent="Milestone "+(msSel+1)+" of "+MILES.length;$("#ms-prev").disabled=msSel===0;$("#ms-next").disabled=msSel===MILES.length-1})();
     var shown=0;
     $("#ml").innerHTML=MILES.map(function(m,i){
       var d=D(m.d),n=Math.round((d-V)/DAY),cls="k-"+m.k,lab;
@@ -946,7 +990,7 @@ function renderProgram(G){
   $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
 }
 /* ---------- render ---------- */
-var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge pipeline"]];
+var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"]];
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 async function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
