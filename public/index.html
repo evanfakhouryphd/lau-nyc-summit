@@ -189,7 +189,26 @@ dialog.add p.sub{color:var(--mute);font-size:13.5px;margin:0 0 16px}
 .docsw button{border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;border-radius:99px;padding:8px 16px;cursor:pointer}
 .docsw button[aria-pressed=true]{background:var(--green);color:#fff}
 
-.bsec{padding:10px 0 26px;scroll-margin-top:64px}
+.bsec{padding:10px 0 26px;scroll-margin-top:64px;display:none}
+.bsec.on{display:block}
+.jump button.on{background:var(--green);color:#fff}
+.chip.more{margin:10px 0 0 122px}
+.ml li.hid{display:none}
+button.qh{background:none;border:0;font:inherit;cursor:pointer;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line)}
+button.qh:after{content:"Open";margin-left:auto;font-size:11px;letter-spacing:.08em;color:var(--green);border:1.5px solid var(--green);border-radius:99px;padding:2px 10px}
+button.qh.open:after{content:"Close"}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ncard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.ncard.gap{border-top-color:var(--ink)}
+.ncard h4{font-size:17px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ncard h4 span{font-size:22px;font-weight:900;color:var(--deep)}
+.ncard p{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.ncard ul{list-style:none;margin:0 0 12px;padding:0;font-size:13.5px}
+.ncard li{padding:5px 0;border-top:1px solid var(--line)}
+.ncard li b{color:var(--deep)}.ncard li small{display:block;color:var(--mute);font-size:12px}
+.ncard .chip{margin-top:auto;align-self:flex-start}
+@media(max-width:700px){.chip.more{margin-left:0}}
+@media print{.bsec{display:block}}
 .bsec>h2{font-size:26px;color:var(--green)}
 .nowcard{background:var(--green);color:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-bottom:16px}
 .nowcard h3{font-size:22px;margin:6px 0 8px}
@@ -410,9 +429,9 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
   </header>
   <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
   <main class="wrap">
-    <section id="s-program"><div class="jump"><button data-j="b-now">1. Where we are</button><button data-j="b-weeks">2. The New York program</button><button data-j="b-fill">3. What to fill</button><button data-j="b-team">4. Who leads what</button></div><div class="bsec" id="b-now">
-  <h2>1. Where we are</h2>
-  <p class="lead">Every milestone from today to the flight home, in order. Drag the marker along the timeline, or select a dot, to see what should be finished by any date and what comes due next.</p>
+    <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Who can help</button><button data-j="b-fill">To fill</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
+  <h2>Where we are</h2>
+  <p class="lead">Drag the marker along the timeline to see what comes due next at any date. Only the next steps are listed.</p>
   <div class="nowcard">
     <div><div class="k" id="now-k">Today</div><h3 id="now-title"></h3><p id="now-why"></p></div>
     <div class="nowstats"><div><b id="ns-days">0</b><span>days to arrival</span></div><div><b id="ns-due">0</b><span>due within 30 days</span></div><div><b id="ns-behind">0</b><span id="ns-behind-l">overdue</span></div></div>
@@ -424,11 +443,12 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
       <input type="range" id="scrub" min="0" max="211" step="1" aria-label="Move along the timeline"></div>
     <div class="railkey"><span class="d"></span>Setup step<span class="d k-gate"></span>Founder gate<span class="d k-trip"></span>In New York</div>
     <ol class="ml" id="ml"></ol>
+    <button type="button" class="chip more" id="ml-all"></button>
   </div>
 </div>
 
 <div class="bsec" id="b-weeks">
-  <h2>2. The New York program: June 8 to 22</h2>
+  <h2>The New York program: June 8 to 22</h2>
   <p class="lead">Every session is a card. Select a card with a lime tag to see why it exists, how it runs and who has to be recruited for it. Mornings are kept for each founder's own booked meetings.</p>
   <div class="legend"><span style="--c:#EEF1F0">Founder's booked meetings</span><span style="--c:#E6F4EF">Cohort session</span><span style="--c:#006751">Event LAU hosts</span><span style="--c:#DDF4EF">Tech Week events</span><span style="--c:#C5E86C">People to recruit</span></div>
   <div id="cal"></div>
@@ -436,9 +456,16 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 </div>
 
 
+<div class="bsec" id="b-help">
+  <h2>Who can help with what</h2>
+  <p class="lead">The people on the guest list, grouped by what the program needs from them. Each card shows the first names to approach. Open the full group to see why each person, and what to ask.</p>
+  <div class="needs" id="helpbox"></div>
+</div>
+
+
 <div class="bsec" id="b-fill">
-  <h2>3. What to fill</h2>
-  <p class="lead">One queue, in the order the slots must be locked. The top of the list is what to work on now. Select a row to see what it is for and who on the guest list could fill it.</p>
+  <h2>What to fill</h2>
+  <p class="lead">Only what to work on now is open. Select a later group to open it, or a row to see what it is for and who could fill it.</p>
   <div class="ctl"><span class="cl">Show the queue as of</span><span class="asof"></span></div>
   <div class="ctl"><span class="cl">Lead</span><span id="fill-leads"></span><button type="button" class="chip" id="fill-empty" aria-pressed="false">Nobody on the list yet</button></div>
   <div class="qstats" id="fillstats"></div>
@@ -448,8 +475,8 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 
 
 <div class="bsec" id="b-team">
-  <h2>4. Who leads what</h2>
-  <p class="lead">Leads are ordered by who has the nearest deadline. Select a lead to see everything they own, in date order. Leads marked "to appoint" are open roles; the rest are proposed and need to be agreed on the kick-off call.</p>
+  <h2>Who leads what</h2>
+  <p class="lead">Ordered by who has the nearest deadline. Select a lead to see what they own. Leads marked "to appoint" are open roles.</p>
   <div class="ctl"><span class="cl">Show the workload as of</span><span class="asof"></span></div>
   <div id="teambox"></div>
   <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Evan what has moved and the board is updated.</p>
@@ -621,7 +648,7 @@ function renderProgram(G){
   var today=new Date();
   var T0=new Date();T0.setHours(12,0,0,0);
   var DAY=864e5,KIND={step:"Setup step",gate:"Founder gate",trip:"In New York"};
-  var fillLead="",fillEmpty=false,openSlot=null,openWho,drawFill,drawTeam;
+  var fillLead="",fillEmpty=false,openSlot=null,openWho=null,drawFill,drawTeam,mlAll=false,grp={};
   function off(d){return Math.round((d-START)/DAY)}
   function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
   var setup=MILES.filter(function(m){return m.k==="step"});
@@ -634,6 +661,7 @@ function renderProgram(G){
     var isToday=Math.abs(V-T0)<DAY/2,soon=0,behind=0,next=null;
     $("#rail-fill").style.width=pct(V)+"%";
     $("#dots").innerHTML=MILES.map(function(m){var d=D(m.d);return '<span class="dot k-'+m.k+(m.s==="done"?" done":(d<V?" past":""))+'" style="left:'+pct(d)+'%"></span>'}).join("");
+    var shown=0;
     $("#ml").innerHTML=MILES.map(function(m,i){
       var d=D(m.d),n=Math.round((d-V)/DAY),cls="k-"+m.k,lab;
       if(m.s==="done"){cls+=" done";lab="Done"}
@@ -641,6 +669,7 @@ function renderProgram(G){
       else if(n<=30){soon++;cls+=" soon";lab=n===0?"Due this day":"Due in "+n+(n===1?" day":" days");if(!next)next=m}
       else{lab="In "+n+" days";if(!next)next=m}
       if(m.s==="doing"&&isToday)cls+=" doing";
+      if(!mlAll){if(m.s!=="done"&&((n<0&&isToday)||(n>=0&&shown<4))){if(n>=0)shown++}else cls+=" hid"}
       return '<li class="'+cls+'"><div class="dt">'+fd(d)+"<small>"+d.getFullYear()+'</small></div><div class="pt"></div><div class="bd"><b>'+esc(m.t)+'</b><small><span class="kind">'+KIND[m.k]+"</span>Lead: "+esc(m.lead)+'</small><div class="more">'+esc(m.why)+" <b>Finished when:</b> "+esc(m.done)+'.</div></div><span class="st">'+(m.s==="doing"&&isToday&&n>=0?"In progress · ":"")+lab+"</span></li>"}).join("");
     $("#now-k").textContent=isToday?"Today, "+fd(V):"Looking ahead to "+fd(V)+" "+V.getFullYear();
     if(next){var nn=Math.round((D(next.d)-V)/DAY);$("#now-title").textContent="Next: "+next.t;$("#now-why").textContent="Due "+fd(D(next.d))+(nn===0?", this day":", in "+nn+(nn===1?" day":" days"))+". Lead: "+next.lead+". "+next.why}
@@ -650,6 +679,7 @@ function renderProgram(G){
     $("#ns-behind-l").textContent=isToday?"overdue":"should be done by then";
     $("#view-date").textContent=isToday?"Viewing today":"Viewing "+V.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
     $("#to-today").classList.toggle("on",!isToday);
+    $("#ml-all").textContent=mlAll?"Show only the next steps":"Show all "+MILES.length+" milestones";
     [].forEach.call(document.querySelectorAll(".asof .chip"),function(c){var a=ASOF[+c.dataset.a];c.classList.toggle("on",a[1]?Math.abs(V-D(a[1]))<DAY/2:isToday)});
     if(drawFill){drawFill(V,isToday);drawTeam(V,isToday)}
   }
@@ -684,6 +714,7 @@ function renderProgram(G){
     if(n<=120)return ["next","In "+days(n),n];
     return ["later","In "+days(n),n];
   }
+  var gOpen;
   var GROUPS=[["late","Past the lock date",""],["now","Work on now","lock date within 60 days"],["next","Next up","61 to 120 days out"],["later","Later","more than 120 days out"],["lock","Locked",""]];
   drawFill=function(V,isToday){
     var open=0,soon=0,late=0,nx=null,by={};
@@ -693,8 +724,10 @@ function renderProgram(G){
       if(fillEmpty&&(x.c.length||!(x.role||x.noTag)))return;
       (by[b[0]]=by[b[0]]||[]).push(x)});
     $("#fillstats").innerHTML="<div><b>"+open+"</b><span>places still open</span></div><div><b>"+soon+"</b><span>slots to lock within 60 days</span></div><div><b>"+late+"</b><span>"+(isToday?"past the lock date":"should be locked by then")+'</span></div><div class="nx"><span>Next lock date</span><b>'+(nx?esc(nx.t)+" · "+fd(nx.dueD)+", "+(nx.b[2]===0?"this day":"in "+days(nx.b[2])):"Nothing left to lock")+"</b></div>";
-    var h=GROUPS.map(function(g){var L=by[g[0]];if(!L)return "";
-      return '<div class="qh '+g[0]+'">'+(g[0]==="late"&&!isToday?"Should be locked by this date":g[1])+" <i>"+L.length+(L.length===1?" slot":" slots")+(g[2]?" · "+g[2]:"")+'</i></div><ol class="ql">'+L.map(function(x){
+    var first=null;GROUPS.forEach(function(g){if(!first&&by[g[0]]&&g[0]!=="lock"&&!(g[0]==="late"&&!isToday))first=g[0]});
+    gOpen=function(k){return grp[k]===undefined?(k===first||!!fillLead||fillEmpty):grp[k]};
+    var h=GROUPS.map(function(g){var L=by[g[0]];if(!L)return "";var op=gOpen(g[0]);
+      return '<button type="button" class="qh '+g[0]+(op?" open":"")+'" data-g="'+g[0]+'" aria-expanded="'+op+'">'+(g[0]==="late"&&!isToday?"Should be locked by this date":g[1])+" <i>"+L.length+(L.length===1?" slot":" slots")+(g[2]?" · "+g[2]:"")+"</i></button>"+(!op?"":'<ol class="ql">'+L.map(function(x){
         var o=openSlot===x.i,cn=x.c.length;
         var cl=x.noTag?"No matching role in the workbook yet":(x.role?(cn?cn+" on the list":"Nobody on the list yet"):"");
         var ex="";
@@ -704,7 +737,7 @@ function renderProgram(G){
             ex+=cn?'<ul class="cands">'+x.c.slice(0,12).map(function(g){return "<li><b>"+esc(g.Name)+"</b> <small>"+esc(g["Organization and role"]||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"No status")+"</small></li>"}).join("")+"</ul>"+(cn>12?"<p><small>and "+(cn-12)+" more in the guest list.</small></p>":""):"<p>Nobody carries this role yet. Give people this role in the master workbook and they appear here after the next morning refresh.</p>"}
           else if(x.noTag)ex+="<p>The workbook has no role for this group yet. Add one and tag the people, and they are counted here.</p>";
           ex+='<div class="act">'+(x.s?'<button type="button" class="chip" data-s="'+x.s+'">See the session in the program</button>':"")+"</div></div>"}
-        return '<li class="q '+x.b[0]+(o?" open":"")+'"><button type="button" class="qrow" data-i="'+x.i+'" aria-expanded="'+o+'"><span class="rk">'+x.rk+'</span><span class="qb"><b>'+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+(cl?" · "+cl:"")+'</small></span><span class="qn">'+x.got+" / "+x.need+"<small>confirmed</small></span>"+'<span class="qd"><b>Lock by '+fd(x.dueD)+'</b><span class="pill '+x.b[0]+'">'+x.b[1]+'</span></span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>"}).join("");
+        return '<li class="q '+x.b[0]+(o?" open":"")+'"><button type="button" class="qrow" data-i="'+x.i+'" aria-expanded="'+o+'"><span class="rk">'+x.rk+'</span><span class="qb"><b>'+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+(cl?" · "+cl:"")+'</small></span><span class="qn">'+x.got+" / "+x.need+"<small>confirmed</small></span>"+'<span class="qd"><b>Lock by '+fd(x.dueD)+'</b><span class="pill '+x.b[0]+'">'+x.b[1]+'</span></span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>")}).join("");
     $("#fillbox").innerHTML=h||'<p class="note">Nothing matches these filters.</p>';
     [].forEach.call(document.querySelectorAll("#fill-leads .chip"),function(c){c.classList.toggle("on",c.dataset.l===fillLead)});
     $("#fill-empty").setAttribute("aria-pressed",fillEmpty);
@@ -720,11 +753,10 @@ function renderProgram(G){
       return {t:t,ti:ti,it:it,late:late,soon:soon,left:left,nx:nx};
     });
     rows.sort(function(a,b){return (isToday?(b.late?1:0)-(a.late?1:0):0)||(a.nx?a.nx.d:9e15)-(b.nx?b.nx.d:9e15)||a.ti-b.ti});
-    if(openWho===undefined)openWho=rows[0].t.id;
     $("#teambox").innerHTML='<ol class="ql">'+rows.map(function(r,i){
       var t=r.t,o=openWho===t.id,cls=r.late?"late":(r.nx?r.nx.b[0]:"later");
       var ex="";
-      if(o){ex='<div class="qx"><h5>Owns, in date order</h5>'+(r.it.length?'<ol class="own">'+r.it.map(function(x){return '<li class="'+(x.done||(x.b[0]==="late"&&!isToday)?"gone":"")+'"><span class="dt">'+fd(x.d)+"</span><span><b>"+esc(x.t)+"</b><small>"+esc(x.k)+(x.lead.indexOf(",")>=0||/ with /.test(x.lead)?" · shared: "+esc(x.lead):"")+'</small></span><span class="pill '+x.b[0]+'">'+x.b[1]+"</span></li>"}).join("")+"</ol>":"<p>No dated item on the board yet.</p>")+"<h5>Standing responsibilities</h5><p>"+t.d.map(esc).join(" · ")+'</p><div class="act">'+(FLAT.some(function(x){return LEADS.filter(function(l){return l[0]===t.id})[0][2].test(x.lead)})?'<button type="button" class="chip" data-fl="'+t.id+'">Show their slots in section 3</button>':"")+"</div></div>"}
+      if(o){ex='<div class="qx"><h5>Owns, in date order</h5>'+(r.it.length?'<ol class="own">'+r.it.map(function(x){return '<li class="'+(x.done||(x.b[0]==="late"&&!isToday)?"gone":"")+'"><span class="dt">'+fd(x.d)+"</span><span><b>"+esc(x.t)+"</b><small>"+esc(x.k)+(x.lead.indexOf(",")>=0||/ with /.test(x.lead)?" · shared: "+esc(x.lead):"")+'</small></span><span class="pill '+x.b[0]+'">'+x.b[1]+"</span></li>"}).join("")+"</ol>":"<p>No dated item on the board yet.</p>")+"<h5>Standing responsibilities</h5><p>"+t.d.map(esc).join(" · ")+'</p><div class="act">'+(FLAT.some(function(x){return LEADS.filter(function(l){return l[0]===t.id})[0][2].test(x.lead)})?'<button type="button" class="chip" data-fl="'+t.id+'">Show their slots</button>':"")+"</div></div>"}
       return '<li class="q '+cls+(o?" open":"")+'"><button type="button" class="qrow" data-w="'+t.id+'" aria-expanded="'+o+'"><span class="rk">'+(i+1)+'</span><span class="qb"><b>'+esc(t.n)+(t.open?'<span class="tag">To appoint</span>':"")+"</b><small>"+esc(t.loc)+" · "+(r.nx?"Next: "+esc(r.nx.t):(r.late?"Nothing ahead, "+r.late+" item"+(r.late===1?"":"s")+" behind":"Nothing dated ahead"))+'</small></span><span class="qn">'+r.left+"<small>open items</small></span>"+'<span class="qd">'+(r.nx?"<b>"+fd(r.nx.d)+"</b>":"")+(r.late?'<span class="pill late">'+r.late+(isToday?" overdue":" should be done")+"</span>":(r.nx?'<span class="pill '+r.nx.b[0]+'">'+r.nx.b[1]+"</span>":""))+'</span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>";
   };
   $("#fill-leads").innerHTML='<button type="button" class="chip" data-l="">Everyone</button>'+LEADS.filter(function(l){return FLAT.some(function(x){return l[2].test(x.lead)})}).map(function(l){return '<button type="button" class="chip" data-l="'+l[0]+'">'+l[1]+"</button>"}).join("");
@@ -732,16 +764,28 @@ function renderProgram(G){
   function redraw(){draw(new Date(START.getTime()+ +scrub.value*DAY))}
   $("#s-program").addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
+    if(b.id==="ml-all"){mlAll=!mlAll;redraw();return}
+    if(b.dataset.g!==undefined){grp[b.dataset.g]=!gOpen(b.dataset.g);redraw();return}
     if(b.dataset.a!==undefined){var a=ASOF[+b.dataset.a];setV(Math.max(0,Math.min(off(END),off(a[1]?D(a[1]):T0))));return}
     if(b.dataset.l!==undefined){fillLead=b.dataset.l;redraw();return}
     if(b.id==="fill-empty"){fillEmpty=!fillEmpty;redraw();return}
     if(b.dataset.i!==undefined){openSlot=openSlot===+b.dataset.i?null:+b.dataset.i;redraw();return}
     if(b.dataset.w!==undefined){openWho=openWho===b.dataset.w?null:b.dataset.w;redraw();return}
-    if(b.dataset.fl!==undefined){fillLead=b.dataset.fl;fillEmpty=false;redraw();document.getElementById("b-fill").scrollIntoView({behavior:"smooth",block:"start"});return}
-    if(b.dataset.s&&b.classList.contains("chip")){showS(b.dataset.s,false);document.getElementById("b-weeks").scrollIntoView({behavior:"smooth",block:"start"})}
+    if(b.dataset.fl!==undefined){fillLead=b.dataset.fl;fillEmpty=false;redraw();view("b-fill");window.scrollTo(0,$("#b-fill").offsetTop-70);return}
+    if(b.dataset.s&&b.classList.contains("chip")){view("b-weeks");showS(b.dataset.s,true)}
   });
   redraw();
-  $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
+  function view(id){[].forEach.call(document.querySelectorAll(".bsec"),function(x){x.classList.toggle("on",x.id===id)});[].forEach.call(document.querySelectorAll(".jump button"),function(x){x.classList.toggle("on",x.dataset.j===id)});try{sessionStorage.setItem("summit-view",id)}catch(e){}}
+  $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)view(b.dataset.j)});
+  var v0=null;try{v0=sessionStorage.getItem("summit-view")}catch(e){}
+  view(v0&&document.getElementById(v0)?v0:"b-now");
+  /* who can help with what */
+  var NEEDS=[["Founder speaker","Founder speakers in tech","Founder lunch, firesides, the Tech Week panel and Global Bridge sessions."],["Investment readiness","Investors: venture and angel","Pitch calibration, investor office hours and the investor dinner."],["Banking and finance","Banking and Wall Street","The US setup briefing, a startup bank and how financial firms buy."],["Legal and IP","Legal and IP","The US setup briefing: entities, contracts, IP and raising in the US."],["Selling in the US","Selling to US companies","Operator roundtable and mentoring on first US customers."],["Headline guest","Headline guests","LAU Velocity on June 22 and the showcase."]];
+  var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4};
+  $("#helpbox").innerHTML=NEEDS.map(function(n){
+    var L=G.filter(function(g){return (g["Program use"]||"").split(/\s*,\s*/).indexOf(n[0])>=0}).sort(function(a,b){return (PR[a.Priority]==null?3:PR[a.Priority])-(PR[b.Priority]==null?3:PR[b.Priority])||(ST[a.Status]==null?5:ST[a.Status])-(ST[b.Status]==null?5:ST[b.Status])});
+    return '<div class="ncard'+(L.length?"":" gap")+'"><h4>'+n[1]+"<span>"+L.length+"</span></h4><p>"+n[2]+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><b>"+esc(g.Name)+"</b><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+'</ul><button type="button" class="chip" data-use="'+esc(n[0])+'">See all '+L.length+" and what to ask</button>":"<ul><li><b>Nobody on the guest list yet</b><small>Route: Amster, Rothstein &amp; Ebenstein through Charles Achkar for IP, and one startup lawyer introduced by them, LebNet or LIFE.</small></li></ul>")+"</div>"}).join("");
+  $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
 }
 /* ---------- render ---------- */
 var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge pipeline"]];
@@ -759,11 +803,11 @@ function render(){
       dupe:function(v){return G.some(function(o){return (o.Name||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
     title:"Guest list",lead:"One row per person or organization SUMMIT wants in New York. Select a row for contact details, next step and notes.",
-    search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email].join(" ")},
-    filters:[["Category","All categories"],["Status","All statuses"],["Relationship owner","All owners"],["Priority","All priorities"],["Role(s)","All roles",true]],
-    head:["Name","Category","Status","Owner","Priority","Can do for SUMMIT","Location"],
-    row:function(o){return '<td><div class="n">'+esc(o.Name)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Role(s)"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
-    detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
+    search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
+    filters:[["Program use","Any use in the program",true],["Category","All categories"],["Status","All statuses"],["Relationship owner","All owners"],["Priority","All priorities"]],
+    head:["Name","Category","Status","Owner","Priority","Use in the program","Location"],
+    row:function(o){return '<td><div class="n">'+esc(o.Name)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Program use"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
+    detail:function(o){return dl([["Why them, and the ask",esc(o["Why them, and the ask"]),1],["Can do for SUMMIT",esc(o["Role(s)"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
   });
 
   /* pipeline */
@@ -776,9 +820,10 @@ function render(){
     filters:[["LAU alumnus","LAU or not"],["Fit","Any fit"],["Status","All statuses"]],
     head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
     row:function(o){return '<td><div class="n">'+esc(o.Company)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Founder(s)"])+"</div></td><td>"+esc(o["What it does"])+"</td><td>"+esc(o["Stage and funding"])+"</td><td>"+esc(o["Based in"])+"</td><td>"+pill(o["LAU alumnus"])+"</td><td>"+pill(o.Fit)+"</td><td>"+pill(o.Status)+"</td>"},
-    detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
+    detail:function(o){return dl([["Use in SUMMIT",esc(o["Use in SUMMIT"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
+  window.__guestFilter=function(col,val){TG.filter(col,val);show("guests")};
   api("summit_pending",{}).then(function(L){(L||[]).forEach(function(e){var pl=e.list==="pipeline",nm=String(e.data[pl?"Company":"Name"]||"").toLowerCase(),st="Added on the site by "+e.added_by;
       if((pl?P:G).some(function(o){return !o._new&&String(o[pl?"Company":"Name"]||"").toLowerCase()===nm&&String(o[pl?"Notes":"Source of name"]||"").indexOf(st)>=0}))return;
       (pl?TP:TG).add(fromEntry(e))})}).catch(function(){});
@@ -808,7 +853,7 @@ function table(sel,list,c){
   tb.addEventListener("click",tog);tb.addEventListener("keydown",function(e){if(e.key==="Enter")tog(e)});
   if(c.add)$(".addbtn",el).addEventListener("click",function(){addForm(c.add,function(o){list.unshift(o);if(openI>=0)openI++;draw()})});
   draw();
-  return {add:function(o){list.unshift(o);if(openI>=0)openI++;draw()}};
+  return {add:function(o){list.unshift(o);if(openI>=0)openI++;draw()},filter:function(col,val){q.value="";sels.forEach(function(x,k){x.value=c.filters[k][0]===col?val:""});openI=-1;draw()}};
 }
 /* ---------- adding from the site ---------- */
 var API="https://zwhjmqyizqhycoqdhhay.supabase.co/rest/v1/rpc/",KEY="sb_publishable_wxgJNaPL5Va_qyb5ht1HeA_WEsOP3u8";
