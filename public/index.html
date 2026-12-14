@@ -358,7 +358,7 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 
 <div class="bsec" id="b-fill">
   <h2>3. What to fill</h2>
-  <p class="lead">The shell needs about 50 contributors, two partner firms and 48 booked meetings. Slots are grouped by when they must be locked. "On the list" counts people in the guest list tagged with a matching role, taken live from the master workbook. None is confirmed yet.</p>
+  <p class="lead">First edition: start with who LAU already knows and who they can introduce. The shell needs about 50 contributors, two partner firms and 48 booked meetings. Slots are grouped by when they must be locked. "On the list" counts people in the guest list tagged with a matching role, taken live from the master workbook. None is confirmed yet.</p>
   <div id="fillbox"></div>
 </div>
 
@@ -434,7 +434,7 @@ var MILES=[
  {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
  {d:"2027-01-29",k:"step",t:"Appoint the matchmaker and event lead",lead:"Evan, LAU New York Director",why:"Booking 48 meetings by mid-April needs ten weeks of lead time.",done:"Two named people with an agreed scope"},
  {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"LAU New York",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
- {d:"2027-02-05",k:"step",t:"Sign partner firms: IP law, corporate law, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission.",done:"Four written commitments. The IP firm has a candidate; the corporate and venture firm is still to find"},
+ {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
  {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Matchmaker",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
  {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Matchmaker, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
  {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
@@ -449,7 +449,7 @@ var MILES=[
 var S={
  calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, LAU New York Assistant Director"},
  hosts:{t:"Welcome dinner and New York hosts",when:"Tue June 8, evening",why:"Each founder needs one local person on their side for the whole fortnight.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
- clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (company setup and contracts; protecting IP in the US), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 corporate and venture firm for entities, contracts, financing and visas (to find); 1 bank with a startup desk",lead:"LAU New York Director"},
+ clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (protecting IP in the US; company setup and contracts), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 startup lawyer for the setup briefing, introduced by the IP firm or the alumni network; 1 bank with a startup desk",lead:"LAU New York Director"},
  show:{t:"LAU Tech Week showcase",when:"Thu June 10, 17:30 to 20:30",why:"A room LAU controls inside Tech Week, with eight working days left to meet its contacts again.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
  lunch:{t:"Founder lunch",when:"Wed June 9, midday",why:"Founders learn most from someone two years ahead on the same road.",how:"One guest, one question (how the first US customers were won), no slides, 90 minutes.",out:"One practice each founder will copy",need:"1 Lebanese founder who built a US business",lead:"Evan"},
  buyer:{t:"Buyer afternoon",when:"Mon June 14, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"Matchmaker"},
@@ -481,16 +481,16 @@ var WEEKS=[
   ["Sat","19",[["free","Free"]]],
   ["Sun","20",[["free","Free"]]]]},
  {p:"Phases 4 and 5 · Convert, then commit",d:"Second meetings at the other side's office, the dinner, a written plan, and LAU Velocity as the closing night with the President in New York.",days:[
-  ["Mon","21",[["meet","Second meetings"],["s","desk"],["s","dinner"]]],
+  ["Mon","21",[["meet","Second meetings"],["s","dinner"]]],
   ["Tue","22",[["meet","Final meetings"],["s","close"],["cohort","Velocity rehearsal"],["s","vel"]]],
   ["Wed","23",[["free","Departures"]]],null,null,null,null]}
 ];
 var LAUHOST={show:1,vel:1};
-var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"2 law firms, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
+var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"IP firm, 1 lawyer, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
  {w:"Lock by early February: partner firms",items:[
-  {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked."},
-  {t:"Corporate and venture law firm",need:1,got:0,lead:"LAU New York Director",s:"clinic",note:"To find. Covers entities, contracts, financing and visas. Ask the IP firm for a referral."},
+  {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked. The only legal partner."},
+  {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
   {t:"Startup bank",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, LAU New York Director",s:"show"},
   {t:"Velocity venue",need:1,got:0,lead:"LAU New York Director",s:"vel"}]},
