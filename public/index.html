@@ -242,6 +242,63 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .who ul{margin:0;padding-left:18px;font-size:13.5px}
 .who.open{border-top-color:var(--ink)}
 .note{color:var(--mute);font-size:12.5px;margin:18px 0 40px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.ctl .cl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--mute);margin-right:4px;min-width:150px}
+.ctl>span:not(.cl){display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;cursor:pointer}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on,.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.qstats{display:grid;grid-template-columns:repeat(3,minmax(0,170px)) 1fr;gap:10px;margin:14px 0 6px}
+.qstats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.qstats b{display:block;font-size:26px;font-weight:900;line-height:1.1;color:var(--green)}
+.qstats span{font-size:12px;font-weight:600;color:var(--mute)}
+.qstats .nx{background:var(--deep);border-color:var(--deep);color:#fff}
+.qstats .nx b{font-size:16px;color:var(--lime);line-height:1.3}.qstats .nx span{color:#fff}
+.qh{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--deep);margin:20px 0 8px}
+.qh i{font-style:normal;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute)}
+.qh:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+.qh.late:before{background:var(--ink)}.qh.now:before{background:var(--leaf)}.qh.next:before{background:var(--teal)}.qh.lock:before{background:var(--green)}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;overflow:hidden}
+.q.late{border-left-color:var(--ink)}.q.now{border-left-color:var(--leaf)}.q.next{border-left-color:var(--teal)}.q.lock{border-left-color:var(--green)}
+.q.later{opacity:.78}.q.open{opacity:1;box-shadow:0 4px 18px rgba(19,50,43,.10)}
+.qrow{display:grid;grid-template-columns:34px minmax(0,1fr) 76px 150px 18px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:11px 14px;font:inherit;color:inherit;cursor:pointer}
+.qrow:hover{background:#F7FAF8}
+.rk{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--forest);font-weight:900;font-size:13px;display:grid;place-items:center}
+.q.now .rk{background:var(--lime);color:var(--deep)}.q.late .rk{background:var(--ink);color:#fff}
+.qb b{display:block;font-weight:800;color:var(--deep)}
+.qb small{display:block;color:var(--mute);font-size:12.5px}
+.qb .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:1px 8px;margin-left:8px;background:var(--ink);color:#fff;vertical-align:2px}
+.qn{font-weight:900;color:var(--green);font-size:17px;text-align:right;white-space:nowrap}
+.qn small{display:block;font-size:10.5px;font-weight:700;color:var(--mute)}
+.qd{text-align:right}
+.qd b{display:block;font-size:13px;font-weight:800;color:var(--deep)}
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;background:#ECEFEE;color:var(--ink);white-space:nowrap}
+.pill.now{background:var(--lime);color:var(--deep)}.pill.late{background:var(--ink);color:#fff}.pill.lock{background:var(--green);color:#fff}.pill.next{background:var(--tint);color:var(--forest)}
+.cv{width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);transition:transform .15s;justify-self:center}
+.q.open .cv{transform:rotate(-135deg)}
+.qx{display:none;padding:2px 16px 16px 60px;font-size:13.5px}
+.q.open .qx{display:block}
+.qx p{margin:0 0 8px}
+.qx h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin:10px 0 4px}
+.qx ul,.qx ol{margin:0;padding:0;list-style:none}
+.qx .cands li{padding:4px 0;border-top:1px solid var(--line)}
+.qx .cands small{color:var(--mute)}
+.qx .act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.own li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.own .dt{font-weight:800;color:var(--deep);font-size:12.5px}
+.own small{color:var(--mute);display:block;font-size:12px}
+.own li.gone{opacity:.55}
+@media(max-width:760px){
+  .ctl .cl{min-width:100%}
+  .qstats{grid-template-columns:repeat(3,1fr)}.qstats .nx{grid-column:1/-1}
+  .qrow{grid-template-columns:30px minmax(0,1fr) 18px;gap:10px}
+  .qn,.qd{grid-column:2;text-align:left}.qn small{display:inline;margin-left:6px}
+  .qd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cv{grid-column:3;grid-row:1}
+  .qx{padding-left:16px}
+  .own li{grid-template-columns:54px minmax(0,1fr)}.own li .pill{grid-column:2;justify-self:start}
+}
 
 .nowcard{grid-template-columns:1.5fr 1fr;align-items:center}
 .nowstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -358,15 +415,20 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 
 <div class="bsec" id="b-fill">
   <h2>3. What to fill</h2>
-  <p class="lead">First edition: start with who LAU already knows and who they can introduce. The shell needs about 50 contributors, two partner firms and 48 booked meetings. Slots are grouped by when they must be locked. "On the list" counts people in the guest list tagged with a matching role, taken live from the master workbook. None is confirmed yet.</p>
+  <p class="lead">One queue, in the order the slots must be locked. The top of the list is what to work on now. Select a row to see what it is for and who on the guest list could fill it.</p>
+  <div class="ctl"><span class="cl">Show the queue as of</span><span class="asof"></span></div>
+  <div class="ctl"><span class="cl">Lead</span><span id="fill-leads"></span><button type="button" class="chip" id="fill-empty" aria-pressed="false">Nobody on the list yet</button></div>
+  <div class="qstats" id="fillstats"></div>
   <div id="fillbox"></div>
+  <p class="note">First edition: start with who LAU already knows and who they can introduce. "On the list" counts people in the guest list tagged with a matching role, read from the master workbook each morning. Nobody is confirmed yet.</p>
 </div>
 
 
 <div class="bsec" id="b-team">
   <h2>4. Who leads what</h2>
-  <p class="lead">One lead per piece of work. Leads marked "to appoint" are open roles; the rest are proposed and need to be agreed on the kick-off call.</p>
-  <div class="team" id="teambox"></div>
+  <p class="lead">Leads are ordered by who has the nearest deadline. Select a lead to see everything they own, in date order. Leads marked "to appoint" are open roles; the rest are proposed and need to be agreed on the kick-off call.</p>
+  <div class="ctl"><span class="cl">Show the workload as of</span><span class="asof"></span></div>
+  <div id="teambox"></div>
   <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Evan what has moved and the board is updated.</p>
 </div>
 </section>
@@ -486,18 +548,18 @@ var WEEKS=[
 var LAUHOST={show:1,vel:1};
 var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"IP firm, 1 lawyer, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
- {w:"Lock by early February: partner firms",items:[
+ {due:"2027-02-05",w:"Lock by early February: partner firms",items:[
   {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked. The only legal partner."},
   {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
   {t:"Startup bank",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, Debbane Enterprise Hub Director",s:"show"},
-  {t:"Velocity venue",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"vel"}]},
- {w:"Lock by end of February: hosts of the set pieces",items:[
+  {t:"Velocity venue",due:"2027-01-29",need:1,got:0,note:"Held with the rooms and the hotel block, a week before the other partners.",lead:"Debbane Enterprise Hub Director",s:"vel"}]},
+ {due:"2027-02-26",w:"Lock by end of February: hosts of the set pieces",items:[
   {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"Debbane Enterprise Hub team",s:"buyer"},
   {t:"Scaled startup to visit",need:1,got:0,role:"Host a facility tour",lead:"Alumni Office",s:"visit"},
   {t:"Investor dinner host",need:1,got:0,role:"Co-host an event",lead:"Advancement",s:"dinner"},
   {t:"Velocity headline guest",need:1,got:0,role:"Velocity guest",lead:"Advancement",s:"vel"}]},
- {w:"Lock in March and April: people for the group sessions",items:[
+ {due:"2027-04-09",w:"Lock in March and April: people for the group sessions",items:[
   {t:"New York hosts",need:8,got:0,role:"Mentor",lead:"Alumni Office",s:"hosts"},
   {t:"Calibration panelists",need:3,got:0,role:"Pitch judge",lead:"Julius, Assistant Director, Debbane Enterprise Hub",s:"calib"},
   {t:"Showcase moderator and panel",need:4,got:0,role:"Speaker or panelist",lead:"Event lead",s:"show"},
@@ -506,20 +568,22 @@ var SLOTS=[
   {t:"Office-hours investors",need:8,got:0,role:"Investor office hours",lead:"Debbane Enterprise Hub team, with Evan",s:"office"},
   {t:"Operators",need:16,got:0,role:"Mentor",lead:"Alumni Office, Debbane Enterprise Hub team",s:"ops"},
   {t:"Investor dinner guests",need:8,got:0,role:"Possible investor in cohort",lead:"Debbane Enterprise Hub team",s:"dinner"}]},
- {w:"Freeze by mid-April: the one-to-one grid",items:[
-  {t:"Meetings booked before travel (6 per founder)",need:48,got:0,lead:"Debbane Enterprise Hub team",s:null}]}
+ {due:"2027-04-15",w:"Freeze by mid-April: the one-to-one grid",items:[
+  {t:"Meetings booked before travel (6 per founder)",need:48,got:0,note:"Booking opens on February 26, once each founder has a target list of 20 names. The largest single job on the board.",lead:"Debbane Enterprise Hub team",s:null}]}
 ];
 var TEAM=[
- {n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
- {n:"Debbane Enterprise Hub Director",loc:"LAU New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
- {n:"Julius, Assistant Director, Debbane Enterprise Hub",loc:"LAU New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
- {n:"Debbane Enterprise Hub team: meeting booking",loc:"LAU New York · person to name",d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
- {n:"Event lead",loc:"LAU New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
- {n:"Advancement Office",loc:"Beirut and New York",d:["Dinner host and headline guest","Sponsors","Trustee and donor names"]},
- {n:"Alumni Office",loc:"Beirut and New York",d:["Eight New York hosts","Operators for the roundtable","Scaled alumni startup to visit"]},
- {n:"Coordinator",loc:"LAU Engine",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
+ {id:"evan",n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
+ {id:"dir",n:"Debbane Enterprise Hub Director",loc:"LAU New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
+ {id:"jul",n:"Julius, Assistant Director, Debbane Enterprise Hub",loc:"LAU New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
+ {id:"team",n:"Debbane Enterprise Hub team: meeting booking",loc:"LAU New York · person to name",d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
+ {id:"event",n:"Event lead",loc:"LAU New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
+ {id:"adv",n:"Advancement Office",loc:"Beirut and New York",d:["Dinner host and headline guest","Sponsors","Trustee and donor names"]},
+ {id:"alum",n:"Alumni Office",loc:"Beirut and New York",d:["Eight New York hosts","Operators for the roundtable","Scaled alumni startup to visit"]},
+ {id:"coord",n:"Coordinator",loc:"LAU Engine",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
 ];
 
+var LEADS=[["evan","Evan",/Evan/],["dir","Hub Director",/Hub Director|^Debbane Enterprise Hub$/],["jul","Julius",/Julius/],["team","Hub team",/Hub team/],["event","Event lead",/Event lead/],["adv","Advancement",/Advancement/],["alum","Alumni Office",/Alumni/],["coord","Coordinator",/Coordinator/]];
+var ASOF=[["Today",null],["End of January","2027-01-31"],["End of February","2027-02-28"],["End of March","2027-03-31"],["End of April","2027-04-30"],["End of May","2027-05-31"]];
 function D(x){return new Date(x+"T12:00:00")}
 var START=D("2026-12-01"),END=D("2027-06-30"),ARRIVE=D("2027-06-07"),LEAVE=D("2027-06-23");
 function pct(d){return Math.max(0,Math.min(100,(d-START)/(END-START)*100))}
@@ -534,6 +598,7 @@ function renderProgram(G){
   var today=new Date();
   var T0=new Date();T0.setHours(12,0,0,0);
   var DAY=864e5,KIND={step:"Setup step",gate:"Founder gate",trip:"In New York"};
+  var fillLead="",fillEmpty=false,openSlot=null,openWho,drawFill,drawTeam;
   function off(d){return Math.round((d-START)/DAY)}
   function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
   var setup=MILES.filter(function(m){return m.k==="step"});
@@ -562,6 +627,8 @@ function renderProgram(G){
     $("#ns-behind-l").textContent=isToday?"overdue":"should be done by then";
     $("#view-date").textContent=isToday?"Viewing today":"Viewing "+V.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"long",year:"numeric"});
     $("#to-today").classList.toggle("on",!isToday);
+    [].forEach.call(document.querySelectorAll(".asof .chip"),function(c){var a=ASOF[+c.dataset.a];c.classList.toggle("on",a[1]?Math.abs(V-D(a[1]))<DAY/2:isToday)});
+    if(drawFill){drawFill(V,isToday);drawTeam(V,isToday)}
   }
   function setV(o){scrub.value=o;draw(new Date(START.getTime()+o*DAY))}
   scrub.addEventListener("input",function(){draw(new Date(START.getTime()+ +scrub.value*DAY))});
@@ -577,15 +644,80 @@ function renderProgram(G){
         return '<div class="ev '+e[0]+'">'+esc(e[1])+"</div>"}).join("")+"</div>"}).join("")+"</div>"}).join("");
   $("#cal").addEventListener("click",function(e){var b=e.target.closest("button.ev");if(b)showS(b.dataset.s,true)});
   showS("show",false);
-  function tagged(role){return G.filter(function(g){return (g["Role(s)"]||"").split(/\s*,\s*/).indexOf(role)>=0}).length}
-  var got=0,need=0;
-  $("#fillbox").innerHTML=SLOTS.map(function(g){return '<div class="wave">'+esc(g.w)+'</div><div class="fill">'+g.items.map(function(x){
-    if(x.s){got+=x.got;need+=x.need}
-    var n=x.role?tagged(x.role):0;
-    var c=x.noTag?'<span class="cand zero">Nobody on the list yet</span>':(x.role?'<span class="cand'+(n?"":" zero")+'">'+(n?n+" on the list ("+esc(x.role)+")":"Nobody on the list yet")+"</span>":"");
-    return '<div class="slot"><div class="top"><b>'+esc(x.t)+'</b><span class="num">'+x.got+" / "+x.need+'</span></div><div class="pb"><i style="width:'+(x.got/x.need*100)+'%"></i></div><small>Lead: '+esc(x.lead)+(x.s?" · for "+esc(S[x.s].t):"")+"</small>"+c+(x.note?'<small class="slotnote">'+esc(x.note)+"</small>":"")+"</div>"}).join("")+"</div>"}).join("");
+  function tagged(role){return G.filter(function(g){return (g["Role(s)"]||"").split(/\s*,\s*/).indexOf(role)>=0})}
+  var FLAT=[];SLOTS.forEach(function(g){g.items.forEach(function(x){x.dueD=D(x.due||g.due);x.c=x.role&&!x.noTag?tagged(x.role):[];FLAT.push(x)})});
+  FLAT.sort(function(a,b){return a.dueD-b.dueD});
+  FLAT.forEach(function(x,i){x.i=i;x.rk=i+1});
+  var got=0,need=0;FLAT.forEach(function(x){if(x.s){got+=x.got;need+=x.need}});
   $("#c-slots").textContent=got+"/"+need;
-  $("#teambox").innerHTML=TEAM.map(function(t){return '<div class="who'+(t.open?" open":"")+'"><h4>'+esc(t.n)+'</h4><div class="loc">'+esc(t.loc)+"</div><ul>"+t.d.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("");
+  function leadsOf(str){return LEADS.filter(function(l){return l[2].test(str)}).map(function(l){return l[0]})}
+  function days(n){return n+(n===1?" day":" days")}
+  /* bucket of one dated item at the viewed date */
+  function bucket(d,done,V,isToday){
+    var n=Math.round((d-V)/DAY);
+    if(done)return ["lock","Locked",n];
+    if(n<0)return ["late",isToday?"Overdue by "+days(-n):"Should be locked",n];
+    if(n<=60)return ["now",n===0?"Due this day":"Due in "+days(n),n];
+    if(n<=120)return ["next","In "+days(n),n];
+    return ["later","In "+days(n),n];
+  }
+  var GROUPS=[["late","Past the lock date",""],["now","Work on now","lock date within 60 days"],["next","Next up","61 to 120 days out"],["later","Later","more than 120 days out"],["lock","Locked",""]];
+  drawFill=function(V,isToday){
+    var open=0,soon=0,late=0,nx=null,by={};
+    FLAT.forEach(function(x){var b=bucket(x.dueD,x.got>=x.need,V,isToday);x.b=b;
+      if(b[0]!=="lock"){open+=x.need-x.got;if(b[0]==="now")soon++;if(b[0]==="late")late++;if(!nx&&b[2]>=0)nx=x}
+      if(fillLead&&leadsOf(x.lead).indexOf(fillLead)<0)return;
+      if(fillEmpty&&(x.c.length||!(x.role||x.noTag)))return;
+      (by[b[0]]=by[b[0]]||[]).push(x)});
+    $("#fillstats").innerHTML="<div><b>"+open+"</b><span>places still open</span></div><div><b>"+soon+"</b><span>slots to lock within 60 days</span></div><div><b>"+late+"</b><span>"+(isToday?"past the lock date":"should be locked by then")+'</span></div><div class="nx"><span>Next lock date</span><b>'+(nx?esc(nx.t)+" · "+fd(nx.dueD)+", "+(nx.b[2]===0?"this day":"in "+days(nx.b[2])):"Nothing left to lock")+"</b></div>";
+    var h=GROUPS.map(function(g){var L=by[g[0]];if(!L)return "";
+      return '<div class="qh '+g[0]+'">'+(g[0]==="late"&&!isToday?"Should be locked by this date":g[1])+" <i>"+L.length+(L.length===1?" slot":" slots")+(g[2]?" · "+g[2]:"")+'</i></div><ol class="ql">'+L.map(function(x){
+        var o=openSlot===x.i,cn=x.c.length;
+        var cl=x.noTag?"No matching role in the workbook yet":(x.role?(cn?cn+" on the list":"Nobody on the list yet"):"");
+        var ex="";
+        if(o){
+          ex='<div class="qx">'+(x.note?"<p>"+esc(x.note)+"</p>":"")+(x.s?"<p><b>For:</b> "+esc(S[x.s].t)+", "+esc(S[x.s].when)+". "+esc(S[x.s].why)+"</p>":"");
+          if(x.role&&!x.noTag){ex+="<h5>On the guest list with the role “"+esc(x.role)+"” ("+cn+")</h5>";
+            ex+=cn?'<ul class="cands">'+x.c.slice(0,12).map(function(g){return "<li><b>"+esc(g.Name)+"</b> <small>"+esc(g["Organization and role"]||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"No status")+"</small></li>"}).join("")+"</ul>"+(cn>12?"<p><small>and "+(cn-12)+" more in the guest list.</small></p>":""):"<p>Nobody carries this role yet. Give people this role in the master workbook and they appear here after the next morning refresh.</p>"}
+          else if(x.noTag)ex+="<p>The workbook has no role for this group yet. Add one and tag the people, and they are counted here.</p>";
+          ex+='<div class="act">'+(x.s?'<button type="button" class="chip" data-s="'+x.s+'">See the session in the program</button>':"")+"</div></div>"}
+        return '<li class="q '+x.b[0]+(o?" open":"")+'"><button type="button" class="qrow" data-i="'+x.i+'" aria-expanded="'+o+'"><span class="rk">'+x.rk+'</span><span class="qb"><b>'+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+(cl?" · "+cl:"")+'</small></span><span class="qn">'+x.got+" / "+x.need+"<small>confirmed</small></span>"+'<span class="qd"><b>Lock by '+fd(x.dueD)+'</b><span class="pill '+x.b[0]+'">'+x.b[1]+'</span></span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>"}).join("");
+    $("#fillbox").innerHTML=h||'<p class="note">Nothing matches these filters.</p>';
+    [].forEach.call(document.querySelectorAll("#fill-leads .chip"),function(c){c.classList.toggle("on",c.dataset.l===fillLead)});
+    $("#fill-empty").setAttribute("aria-pressed",fillEmpty);
+  };
+  drawTeam=function(V,isToday){
+    var rows=TEAM.map(function(t,ti){
+      var re=LEADS.filter(function(l){return l[0]===t.id})[0][2],it=[];
+      MILES.forEach(function(m){if(re.test(m.lead))it.push({d:D(m.d),t:m.t,k:KIND[m.k],lead:m.lead,done:m.s==="done"})});
+      FLAT.forEach(function(x){if(re.test(x.lead))it.push({d:x.dueD,t:x.t,k:"Slot · "+x.got+" of "+x.need+" confirmed",lead:x.lead,done:x.got>=x.need})});
+      it.sort(function(a,b){return a.d-b.d});
+      var late=0,soon=0,left=0,nx=null;
+      it.forEach(function(x){x.b=bucket(x.d,x.done,V,isToday);if(x.done)return;left++;if(x.b[0]==="late")late++;else{if(x.b[2]<=30)soon++;if(!nx)nx=x}});
+      return {t:t,ti:ti,it:it,late:late,soon:soon,left:left,nx:nx};
+    });
+    rows.sort(function(a,b){return (isToday?(b.late?1:0)-(a.late?1:0):0)||(a.nx?a.nx.d:9e15)-(b.nx?b.nx.d:9e15)||a.ti-b.ti});
+    if(openWho===undefined)openWho=rows[0].t.id;
+    $("#teambox").innerHTML='<ol class="ql">'+rows.map(function(r,i){
+      var t=r.t,o=openWho===t.id,cls=r.late?"late":(r.nx?r.nx.b[0]:"later");
+      var ex="";
+      if(o){ex='<div class="qx"><h5>Owns, in date order</h5>'+(r.it.length?'<ol class="own">'+r.it.map(function(x){return '<li class="'+(x.done||(x.b[0]==="late"&&!isToday)?"gone":"")+'"><span class="dt">'+fd(x.d)+"</span><span><b>"+esc(x.t)+"</b><small>"+esc(x.k)+(x.lead.indexOf(",")>=0||/ with /.test(x.lead)?" · shared: "+esc(x.lead):"")+'</small></span><span class="pill '+x.b[0]+'">'+x.b[1]+"</span></li>"}).join("")+"</ol>":"<p>No dated item on the board yet.</p>")+"<h5>Standing responsibilities</h5><p>"+t.d.map(esc).join(" · ")+'</p><div class="act">'+(FLAT.some(function(x){return LEADS.filter(function(l){return l[0]===t.id})[0][2].test(x.lead)})?'<button type="button" class="chip" data-fl="'+t.id+'">Show their slots in section 3</button>':"")+"</div></div>"}
+      return '<li class="q '+cls+(o?" open":"")+'"><button type="button" class="qrow" data-w="'+t.id+'" aria-expanded="'+o+'"><span class="rk">'+(i+1)+'</span><span class="qb"><b>'+esc(t.n)+(t.open?'<span class="tag">To appoint</span>':"")+"</b><small>"+esc(t.loc)+" · "+(r.nx?"Next: "+esc(r.nx.t):(r.late?"Nothing ahead, "+r.late+" item"+(r.late===1?"":"s")+" behind":"Nothing dated ahead"))+'</small></span><span class="qn">'+r.left+"<small>open items</small></span>"+'<span class="qd">'+(r.nx?"<b>"+fd(r.nx.d)+"</b>":"")+(r.late?'<span class="pill late">'+r.late+(isToday?" overdue":" should be done")+"</span>":(r.nx?'<span class="pill '+r.nx.b[0]+'">'+r.nx.b[1]+"</span>":""))+'</span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>";
+  };
+  $("#fill-leads").innerHTML='<button type="button" class="chip" data-l="">Everyone</button>'+LEADS.filter(function(l){return FLAT.some(function(x){return l[2].test(x.lead)})}).map(function(l){return '<button type="button" class="chip" data-l="'+l[0]+'">'+l[1]+"</button>"}).join("");
+  [].forEach.call(document.querySelectorAll(".asof"),function(el){el.innerHTML=ASOF.map(function(a,i){return '<button type="button" class="chip" data-a="'+i+'">'+a[0]+"</button>"}).join("")});
+  function redraw(){draw(new Date(START.getTime()+ +scrub.value*DAY))}
+  $("#s-program").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.a!==undefined){var a=ASOF[+b.dataset.a];setV(Math.max(0,Math.min(off(END),off(a[1]?D(a[1]):T0))));return}
+    if(b.dataset.l!==undefined){fillLead=b.dataset.l;redraw();return}
+    if(b.id==="fill-empty"){fillEmpty=!fillEmpty;redraw();return}
+    if(b.dataset.i!==undefined){openSlot=openSlot===+b.dataset.i?null:+b.dataset.i;redraw();return}
+    if(b.dataset.w!==undefined){openWho=openWho===b.dataset.w?null:b.dataset.w;redraw();return}
+    if(b.dataset.fl!==undefined){fillLead=b.dataset.fl;fillEmpty=false;redraw();document.getElementById("b-fill").scrollIntoView({behavior:"smooth",block:"start"});return}
+    if(b.dataset.s&&b.classList.contains("chip")){showS(b.dataset.s,false);document.getElementById("b-weeks").scrollIntoView({behavior:"smooth",block:"start"})}
+  });
+  redraw();
   $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
 }
 /* ---------- render ---------- */
