@@ -307,6 +307,27 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 .qh i{font-style:normal;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute)}
 .qh:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
 .qh.late:before{background:var(--ink)}.qh.now:before{background:var(--leaf)}.qh.next:before{background:var(--teal)}.qh.lock:before{background:var(--green)}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start;margin-top:14px}
+.stage{background:#fff;border:1px solid var(--line);border-top:6px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.stage.now{border-top-color:var(--leaf)}.stage.next{border-top-color:var(--teal)}.stage.late{border-top-color:var(--ink)}.stage.lock{border-top-color:var(--green)}
+.sth{padding-bottom:6px}
+.stn{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.sth h4{font-size:19px;color:var(--green);margin:1px 0}
+.sth small{display:block;color:var(--mute);font-size:12.5px}
+.stw{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.stw b{font-size:13px;color:var(--deep)}
+.stw .pill{font-size:11px;font-weight:800;padding:2px 9px}
+.stw .pill.now{background:var(--lime);color:var(--deep)}.stw .pill.late{background:var(--ink);color:#fff}.stw .pill.lock{background:var(--green);color:#fff}.stw .pill.next{background:var(--tint);color:var(--forest)}
+.scard{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#F7FAF8;border:1.5px solid transparent;border-radius:10px;padding:10px 12px;cursor:pointer}
+.scard:hover{border-color:var(--teal)}.scard.sel{border-color:var(--green);background:var(--tint)}
+.scard b{display:block;font-weight:800;color:var(--deep);font-size:14px}
+.scard .sc{font-size:12.5px;color:var(--ink)}.scard .sc i{font-style:normal;font-weight:900;color:var(--green);font-size:15px}
+.scard .cd{float:right;font-size:11px;font-weight:800;border-radius:99px;padding:2px 8px;background:var(--tint);color:var(--forest);margin-top:1px}
+.scard.sel .cd{background:#fff}.scard .cd.zero{background:var(--ink);color:#fff}
+.scard small{display:block;color:var(--mute);font-size:11.5px;margin-top:3px;clear:both}
+#filldetail{margin-top:14px}
+@media(max-width:1000px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stages{grid-template-columns:1fr}}
 .ql{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .q{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;overflow:hidden}
 .q.late{border-left-color:var(--ink)}.q.now{border-left-color:var(--leaf)}.q.next{border-left-color:var(--teal)}.q.lock{border-left-color:var(--green)}
@@ -430,13 +451,13 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
           <h1>SUMMIT <span>New York</span></h1>
           <p class="sub">LAU Engine, in collaboration with the Debbane Enterprise Hub, New York.</p>
         </div>
-        <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>slots filled</span></div></div>
+        <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>guests confirmed</span></div></div>
       </div>
     </div>
   </header>
   <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
   <main class="wrap">
-    <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Contributors</button><button data-j="b-fill">To fill</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
+    <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Contributors</button><button data-j="b-fill">To confirm</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
   <h2>Where we are</h2>
   <div class="nowcard">
     <div><div class="k" id="now-k">Today</div><h3 id="now-title"></h3><p id="now-why"></p></div>
@@ -468,11 +489,10 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 
 
 <div class="bsec" id="b-fill">
-  <h2>What to fill</h2>
-  <div class="ctl"><span class="cl">Show the queue as of</span><span class="asof"></span></div>
-  <div class="ctl"><span class="cl">Lead</span><span id="fill-leads"></span><button type="button" class="chip" id="fill-empty" aria-pressed="false">Nobody on the list yet</button></div>
+  <h2>People and partners to confirm</h2>
   <div class="qstats" id="fillstats"></div>
-  <div id="fillbox"></div>
+  <div class="stages" id="fillbox"></div>
+  <div class="detail" id="filldetail" aria-live="polite"></div>
 </div>
 
 
@@ -598,18 +618,18 @@ var WEEKS=[
 var LAUHOST={show:1,vel:1};
 var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"IP firm, 1 lawyer, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
- {due:"2027-02-05",w:"Lock by early February: partner firms",items:[
+ {due:"2027-02-05",st:"Partners",sub:"Firms and venues the program depends on",w:"Lock by early February: partner firms",items:[
   {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Amster, Rothstein & Ebenstein, New York, through Charles Achkar. LAU's legal partner in New York and the only legal partner for SUMMIT."},
   {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
   {t:"Startup bank",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, Debbane Enterprise Hub Director",s:"show"},
   {t:"Velocity venue",due:"2027-01-29",need:1,got:0,note:"Held with the rooms and the hotel block, a week before the other partners.",lead:"Debbane Enterprise Hub Director",s:"vel"}]},
- {due:"2027-02-26",w:"Lock by end of February: hosts of the set pieces",items:[
+ {due:"2027-02-26",st:"Hosts",sub:"Who hosts each main event",w:"Lock by end of February: hosts of the set pieces",items:[
   {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"Debbane Enterprise Hub team",s:"buyer"},
   {t:"Scaled startup to visit",need:1,got:0,role:"Host a facility tour",lead:"Alumni Office",s:"visit"},
   {t:"Investor dinner host",need:1,got:0,role:"Co-host an event",lead:"Advancement",s:"dinner"},
   {t:"Velocity headline guest",need:1,got:0,role:"Velocity guest",lead:"Advancement",s:"vel"}]},
- {due:"2027-04-09",w:"Lock in March and April: people for the group sessions",items:[
+ {due:"2027-04-09",st:"Session guests",sub:"Speakers, investors and mentors",w:"Lock in March and April: people for the group sessions",items:[
   {t:"New York hosts",need:8,got:0,role:"Mentor",lead:"Alumni Office",s:"hosts"},
   {t:"Calibration panelists",need:3,got:0,role:"Pitch judge",lead:"Julius, Assistant Director, Debbane Enterprise Hub",s:"calib"},
   {t:"Showcase moderator and panel",need:4,got:0,role:"Speaker or panelist",lead:"Event lead",s:"show"},
@@ -618,7 +638,7 @@ var SLOTS=[
   {t:"Office-hours investors",need:8,got:0,role:"Investor office hours",lead:"Debbane Enterprise Hub team, with Evan",s:"office"},
   {t:"Operators",need:16,got:0,role:"Mentor",lead:"Alumni Office, Debbane Enterprise Hub team",s:"ops"},
   {t:"Investor dinner guests",need:8,got:0,role:"Possible investor in cohort",lead:"Debbane Enterprise Hub team",s:"dinner"}]},
- {due:"2027-04-15",w:"Freeze by mid-April: the one-to-one grid",items:[
+ {due:"2027-04-15",st:"Founder meetings",sub:"One-to-one meetings booked before travel",w:"Freeze by mid-April: the one-to-one grid",items:[
   {t:"Meetings booked before travel (6 per founder)",need:48,got:0,note:"Booking opens on February 26, once each founder has a target list of 20 names. The largest single job on the board.",lead:"Debbane Enterprise Hub team",s:null}]}
 ];
 var TEAM=[
@@ -730,30 +750,22 @@ function renderProgram(G){
   var gOpen;
   var GROUPS=[["late","Past the lock date",""],["now","Work on now","lock date within 60 days"],["next","Next up","61 to 120 days out"],["later","Later","more than 120 days out"],["lock","Locked",""]];
   drawFill=function(V,isToday){
-    var open=0,soon=0,late=0,nx=null,by={};
-    FLAT.forEach(function(x){var b=bucket(x.dueD,x.got>=x.need,V,isToday);x.b=b;
-      if(b[0]!=="lock"){open+=x.need-x.got;if(b[0]==="now")soon++;if(b[0]==="late")late++;if(!nx&&b[2]>=0)nx=x}
-      if(fillLead&&leadsOf(x.lead).indexOf(fillLead)<0)return;
-      if(fillEmpty&&(x.c.length||!(x.role||x.noTag)))return;
-      (by[b[0]]=by[b[0]]||[]).push(x)});
-    $("#fillstats").innerHTML="<div><b>"+open+"</b><span>places still open</span></div><div><b>"+soon+"</b><span>slots to lock within 60 days</span></div><div><b>"+late+"</b><span>"+(isToday?"past the lock date":"should be locked by then")+'</span></div><div class="nx"><span>Next lock date</span><b>'+(nx?esc(nx.t)+" · "+fd(nx.dueD)+", "+(nx.b[2]===0?"this day":"in "+days(nx.b[2])):"Nothing left to lock")+"</b></div>";
-    var first=null;GROUPS.forEach(function(g){if(!first&&by[g[0]]&&g[0]!=="lock"&&!(g[0]==="late"&&!isToday))first=g[0]});
-    gOpen=function(k){return grp[k]===undefined?(k===first||!!fillLead||fillEmpty):grp[k]};
-    var h=GROUPS.map(function(g){var L=by[g[0]];if(!L)return "";var op=gOpen(g[0]);
-      return '<button type="button" class="qh '+g[0]+(op?" open":"")+'" data-g="'+g[0]+'" aria-expanded="'+op+'">'+(g[0]==="late"&&!isToday?"Should be locked by this date":g[1])+" <i>"+L.length+(L.length===1?" slot":" slots")+(g[2]?" · "+g[2]:"")+"</i></button>"+(!op?"":'<ol class="ql">'+L.map(function(x){
-        var o=openSlot===x.i,cn=x.c.length;
-        var cl=x.noTag?"No matching role in the workbook yet":(x.role?(cn?cn+" on the list":"Nobody on the list yet"):"");
-        var ex="";
-        if(o){
-          ex='<div class="qx">'+(x.note?"<p>"+esc(x.note)+"</p>":"")+(x.s?"<p><b>For:</b> "+esc(S[x.s].t)+", "+esc(S[x.s].when)+". "+esc(S[x.s].why)+"</p>":"");
-          if(x.role&&!x.noTag){ex+="<h5>On the guest list with the role “"+esc(x.role)+"” ("+cn+")</h5>";
-            ex+=cn?'<ul class="cands">'+x.c.slice(0,12).map(function(g){return "<li><b>"+esc(g.Name)+"</b> <small>"+esc(g["Organization and role"]||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"No status")+"</small></li>"}).join("")+"</ul>"+(cn>12?"<p><small>and "+(cn-12)+" more in the guest list.</small></p>":""):"<p>No one on the guest list has this role yet.</p>"}
-          else if(x.noTag)ex+="<p>No matching role in the workbook yet.</p>";
-          ex+='<div class="act">'+(x.s?'<button type="button" class="chip" data-s="'+x.s+'">See the session in the program</button>':"")+"</div></div>"}
-        return '<li class="q '+x.b[0]+(o?" open":"")+'"><button type="button" class="qrow" data-i="'+x.i+'" aria-expanded="'+o+'"><span class="rk">'+x.rk+'</span><span class="qb"><b>'+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+(cl?" · "+cl:"")+'</small></span><span class="qn">'+x.got+" / "+x.need+"<small>confirmed</small></span>"+'<span class="qd"><b>Lock by '+fd(x.dueD)+'</b><span class="pill '+x.b[0]+'">'+x.b[1]+'</span></span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>")}).join("");
-    $("#fillbox").innerHTML=h||'<p class="note">Nothing matches these filters.</p>';
-    [].forEach.call(document.querySelectorAll("#fill-leads .chip"),function(c){c.classList.toggle("on",c.dataset.l===fillLead)});
-    $("#fill-empty").setAttribute("aria-pressed",fillEmpty);
+    var open=0,conf=0,nocand=0,nx=null;
+    FLAT.forEach(function(x){x.b=bucket(x.dueD,x.got>=x.need,V,isToday);open+=x.need-x.got;conf+=x.got;if((x.role||x.noTag)&&!x.c.length)nocand++;if(!nx&&x.got<x.need&&x.b[2]>=0)nx=x});
+    $("#fillstats").innerHTML="<div><b>"+(open+conf)+"</b><span>people and partners needed</span></div><div><b>"+conf+"</b><span>confirmed</span></div><div><b>"+nocand+"</b><span>roles with no candidate yet</span></div>"+'<div class="nx"><span>Next deadline</span><b>'+(nx?esc(nx.t)+" · "+fd(nx.dueD)+", "+(nx.b[2]===0?"this day":"in "+days(nx.b[2])):"All deadlines have passed")+"</b></div>";
+    $("#fillbox").innerHTML=SLOTS.map(function(g,gi){
+      var d=D(g.due),n=Math.round((d-V)/DAY),need=0,got=0;g.items.forEach(function(x){need+=x.need;got+=x.got});
+      var st=got>=need?["lock","Confirmed"]:(n<0?["late",isToday?"Overdue":"Deadline passed"]:(n<=60?["now","In "+days(n)]:["next","In "+days(n)]));
+      return '<div class="stage '+st[0]+'"><div class="sth"><span class="stn">Step '+(gi+1)+"</span><h4>"+esc(g.st)+"</h4><small>"+esc(g.sub)+'</small><div class="stw"><b>Confirm by '+fd(d)+'</b><span class="pill '+st[0]+'">'+st[1]+'</span></div><div class="pb"><i style="width:'+(got/need*100)+'%"></i></div><small>'+got+" of "+need+" confirmed</small></div>"+
+        g.items.map(function(x){var cn=x.c.length,hasRole=x.role&&!x.noTag;
+          return '<button type="button" class="scard'+(openSlot===x.i?" sel":"")+'" data-i="'+x.i+'"><b>'+esc(x.t)+'</b><span class="sc"><i>'+x.got+" of "+x.need+"</i> confirmed</span>"+(hasRole?'<span class="cd'+(cn?"":" zero")+'">'+(cn?cn+(cn===1?" candidate":" candidates"):"No candidate yet")+"</span>":(x.noTag?'<span class="cd zero">No candidate yet</span>':""))+"<small>"+esc(x.lead)+(x.due?" · by "+fd(x.dueD):"")+"</small></button>"}).join("")+"</div>"}).join("");
+    var el=$("#filldetail"),x=openSlot==null?null:FLAT[openSlot];
+    if(!x){el.className="detail";el.innerHTML="";return}
+    el.className="detail on";
+    var kp="";
+    if(x.role&&!x.noTag&&x.c.length)kp='<div class="kp"><b>Candidates on the guest list · '+x.c.length+"</b><ul>"+x.c.slice(0,8).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"")+"</small></li>"}).join("")+"</ul>"+(x.c.length>8?"<p>"+(x.c.length-8)+" more in the guest list.</p>":"")+"</div>";
+    else if(x.role||x.noTag)kp='<div class="kp"><b>Candidates on the guest list</b><p>No one yet.</p></div>';
+    el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+x.got+" of "+x.need+" confirmed · confirm by "+fd(x.dueD)+'</div><div class="dgrid">'+(x.s?"<div><b>For</b>"+esc(S[x.s].t)+", "+esc(S[x.s].when)+"</div><div><b>Why</b>"+esc(S[x.s].why)+"</div>":"")+"<div><b>Lead</b>"+esc(x.lead)+"</div>"+(x.note?"<div><b>Note</b>"+esc(x.note)+"</div>":"")+"</div>"+kp;
   };
   drawTeam=function(V,isToday){
     var rows=TEAM.map(function(t,ti){
@@ -769,10 +781,9 @@ function renderProgram(G){
     $("#teambox").innerHTML='<ol class="ql">'+rows.map(function(r,i){
       var t=r.t,o=openWho===t.id,cls=r.late?"late":(r.nx?r.nx.b[0]:"later");
       var ex="";
-      if(o){ex='<div class="qx"><h5>Owns, in date order</h5>'+(r.it.length?'<ol class="own">'+r.it.map(function(x){return '<li class="'+(x.done||(x.b[0]==="late"&&!isToday)?"gone":"")+'"><span class="dt">'+fd(x.d)+"</span><span><b>"+esc(x.t)+"</b><small>"+esc(x.k)+(x.lead.indexOf(",")>=0||/ with /.test(x.lead)?" · shared: "+esc(x.lead):"")+'</small></span><span class="pill '+x.b[0]+'">'+x.b[1]+"</span></li>"}).join("")+"</ol>":"<p>No dated item on the board yet.</p>")+"<h5>Standing responsibilities</h5><p>"+t.d.map(esc).join(" · ")+'</p><div class="act">'+(FLAT.some(function(x){return LEADS.filter(function(l){return l[0]===t.id})[0][2].test(x.lead)})?'<button type="button" class="chip" data-fl="'+t.id+'">Show their slots</button>':"")+"</div></div>"}
+      if(o){ex='<div class="qx"><h5>Owns, in date order</h5>'+(r.it.length?'<ol class="own">'+r.it.map(function(x){return '<li class="'+(x.done||(x.b[0]==="late"&&!isToday)?"gone":"")+'"><span class="dt">'+fd(x.d)+"</span><span><b>"+esc(x.t)+"</b><small>"+esc(x.k)+(x.lead.indexOf(",")>=0||/ with /.test(x.lead)?" · shared: "+esc(x.lead):"")+'</small></span><span class="pill '+x.b[0]+'">'+x.b[1]+"</span></li>"}).join("")+"</ol>":"<p>No dated item on the board yet.</p>")+"<h5>Standing responsibilities</h5><p>"+t.d.map(esc).join(" · ")+'</p><div class="act">'+"</div></div>"}
       return '<li class="q '+cls+(o?" open":"")+'"><button type="button" class="qrow" data-w="'+t.id+'" aria-expanded="'+o+'"><span class="rk">'+(i+1)+'</span><span class="qb"><b>'+esc(t.n)+(t.open?'<span class="tag">To appoint</span>':"")+"</b><small>"+esc(t.loc)+" · "+(r.nx?"Next: "+esc(r.nx.t):(r.late?"Nothing ahead, "+r.late+" item"+(r.late===1?"":"s")+" behind":"Nothing dated ahead"))+'</small></span><span class="qn">'+r.left+"<small>open items</small></span>"+'<span class="qd">'+(r.nx?"<b>"+fd(r.nx.d)+"</b>":"")+(r.late?'<span class="pill late">'+r.late+(isToday?" overdue":" should be done")+"</span>":(r.nx?'<span class="pill '+r.nx.b[0]+'">'+r.nx.b[1]+"</span>":""))+'</span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>";
   };
-  $("#fill-leads").innerHTML='<button type="button" class="chip" data-l="">Everyone</button>'+LEADS.filter(function(l){return FLAT.some(function(x){return l[2].test(x.lead)})}).map(function(l){return '<button type="button" class="chip" data-l="'+l[0]+'">'+l[1]+"</button>"}).join("");
   [].forEach.call(document.querySelectorAll(".asof"),function(el){el.innerHTML=ASOF.map(function(a,i){return '<button type="button" class="chip" data-a="'+i+'">'+a[0]+"</button>"}).join("")});
   function redraw(){draw(new Date(START.getTime()+ +scrub.value*DAY))}
   $("#s-program").addEventListener("click",function(e){
@@ -782,7 +793,7 @@ function renderProgram(G){
     if(b.dataset.a!==undefined){var a=ASOF[+b.dataset.a];setV(Math.max(0,Math.min(off(END),off(a[1]?D(a[1]):T0))));return}
     if(b.dataset.l!==undefined){fillLead=b.dataset.l;redraw();return}
     if(b.id==="fill-empty"){fillEmpty=!fillEmpty;redraw();return}
-    if(b.dataset.i!==undefined){openSlot=openSlot===+b.dataset.i?null:+b.dataset.i;redraw();return}
+    if(b.dataset.i!==undefined){openSlot=openSlot===+b.dataset.i?null:+b.dataset.i;redraw();if(openSlot!=null)$("#filldetail").scrollIntoView({behavior:"smooth",block:"nearest"});return}
     if(b.dataset.w!==undefined){openWho=openWho===b.dataset.w?null:b.dataset.w;redraw();return}
     if(b.dataset.fl!==undefined){fillLead=b.dataset.fl;fillEmpty=false;redraw();view("b-fill");window.scrollTo(0,$("#b-fill").offsetTop-70);return}
     if(b.dataset.s&&b.classList.contains("chip")){view("b-weeks");showS(b.dataset.s,true)}
