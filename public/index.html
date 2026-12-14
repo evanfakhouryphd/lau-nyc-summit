@@ -260,6 +260,13 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .detail h3{font-size:20px;color:var(--green)}
 .detail .when{color:var(--mute);font-weight:600;margin:2px 0 12px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 26px}
+.kp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.kp>b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:8px}
+.kp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.kp li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#FAFCFB}
+.kp li span{display:block;font-weight:800;color:var(--deep)}
+.kp li small{display:block;color:var(--mute);font-size:12px}
+.kp p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
 @media(max-width:900px){.cal{grid-template-columns:1fr}.day.blank{display:none}.day{min-height:0}.nowcard{grid-template-columns:1fr}}
 
@@ -630,14 +637,27 @@ var ASOF=[["Today",null],["End of January","2027-01-31"],["End of February","202
 function D(x){return new Date(x+"T12:00:00")}
 var START=D("2026-12-01"),END=D("2027-06-30"),ARRIVE=D("2027-06-07"),LEAVE=D("2027-06-23");
 function pct(d){return Math.max(0,Math.min(100,(d-START)/(END-START)*100))}
+/* session -> who on the guest list could take part: [column, value] pairs, any match counts */
+var SKEY={calib:[["Role(s)","Pitch judge"]],hosts:[["Role(s)","Mentor"]],clinic:[["Program use","Legal and IP"],["Program use","Banking and finance"]],show:[["Role(s)","Co-host an event"],["Program use","Founder speaker"]],lunch:[["Program use","Founder speaker"]],buyer:[["Role(s)","Host a facility tour"]],office:[["Role(s)","Investor office hours"]],ops:[["Program use","Selling in the US"]],visit:[["Role(s)","Host a facility tour"]],dinner:[["Program use","Investment readiness"],["Role(s)","Possible investor in cohort"]],vel:[["Program use","Headline guest"],["Role(s)","Velocity guest"]]};
+var GUESTS=[];
+function keyPeople(id){
+  var K=SKEY[id];if(!K)return "";
+  var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4},NY=/New York/i;
+  function has(g,c,v){return (g[c]||"").split(/\s*,\s*/).indexOf(v)>=0}
+  var L=GUESTS.filter(function(g){return g.Status!=="Declined"&&K.some(function(k){return has(g,k[0],k[1])})});
+  L.sort(function(a,b){function r(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(NY.test(g.Location||"")?0:3)+(ST[g.Status]==null?5:ST[g.Status])/10}return r(a)-r(b)});
+  if(!L.length)return '<div class="kp"><b>Potential key people</b><p>No one on the guest list yet.</p></div>';
+  return '<div class="kp"><b>Potential key people · '+L.length+" on the guest list</b><ul>"+L.slice(0,8).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"")+"</small></li>"}).join("")+"</ul>"+(L.length>8?"<p>"+(L.length-8)+" more in the guest list.</p>":"")+"</div>";
+}
 function showS(id,scroll){
   var x=S[id];if(!x)return;
   [].forEach.call(document.querySelectorAll("button.ev"),function(b){b.classList.toggle("sel",b.dataset.s===id)});
   var el=$("#detail");el.className="detail on";
-  el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+esc(x.when)+'</div><div class="dgrid"><div><b>Why it is here</b>'+esc(x.why)+"</div><div><b>How it runs</b>"+esc(x.how)+"</div><div><b>What it produces</b>"+esc(x.out)+"</div><div><b>Who to recruit</b>"+esc(x.need)+"</div><div><b>Lead</b>"+esc(x.lead)+"</div></div>";
+  el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+esc(x.when)+'</div><div class="dgrid"><div><b>Why it is here</b>'+esc(x.why)+"</div><div><b>How it runs</b>"+esc(x.how)+"</div><div><b>What it produces</b>"+esc(x.out)+"</div><div><b>Who to recruit</b>"+esc(x.need)+"</div><div><b>Lead</b>"+esc(x.lead)+"</div></div>"+keyPeople(id);
   if(scroll)el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function renderProgram(G){
+  GUESTS=G;
   var today=new Date();
   var T0=new Date();T0.setHours(12,0,0,0);
   var DAY=864e5,KIND={step:"Setup step",gate:"Founder gate",trip:"In New York"};
