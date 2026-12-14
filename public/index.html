@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>LAU SUMMIT New York: Team Hub</title>
-<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer sees a program board (runway, two-week calendar, slots to fill, leads), a searchable guest list, a startup pipeline and reference documents across four tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
+<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer sees a program board (timeline, program calendar, slots to fill, leads), a searchable guest list and a startup pipeline across three tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
 <style>
@@ -298,7 +298,7 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
       <div>
         <div class="k">LAU Engine and LAU New York · June 2027</div>
         <h1>SUMMIT<br><span>New York</span></h1>
-        <p>The team hub for the guest list, the Global Bridge pipeline and the program schedule.</p>
+        <p>The team hub for the program, the guest list and the Global Bridge pipeline.</p>
       </div>
       <form id="gf" autocomplete="off">
         <h2>Team access</h2>
@@ -367,14 +367,13 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
   <h2>4. Who leads what</h2>
   <p class="lead">One lead per piece of work. Leads marked "to appoint" are open roles; the rest are proposed and need to be agreed on the kick-off call.</p>
   <div class="team" id="teambox"></div>
-  <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Claude what has moved and the board is updated. The reasoning behind each choice is in the Core Program Shell, under Documents.</p>
+  <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Evan what has moved and the board is updated.</p>
 </div>
 </section>
     <section id="s-guests"></section>
     <section id="s-pipeline"></section>
-    <section id="s-docs"></section>
   </main>
-  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>A read-only copy for the SUMMIT teams. Contact details are for the named relationship owner to use. Changes are made in the master workbook and documents and appear here after the next daily refresh. <a href="#" id="lock">Lock this page</a></p></div></footer>
+  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>A read-only page for the SUMMIT teams. Each person on the guest list has one relationship owner, and only the owner makes contact. The guest list and the pipeline come from the master Excel workbook and update here each morning. <a href="#" id="lock">Lock this page</a></p></div></footer>
 </div>
 
 <script>
@@ -395,13 +394,12 @@ async function dec(file,pass){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-var DATA,DOCS;
+var DATA;
 async function open(pass,silent){
   var err=$("#err");
   try{
     if(!silent)err.textContent="Opening...";
-    var res=await Promise.all([dec("lists.enc.json",pass),dec("docs.enc.json",pass)]);
-    DATA=res[0];DOCS=res[1];
+    DATA=await dec("lists.enc.json",pass);
     store("summit-hub-pass",pass);
     $("#gate").style.display="none";$("#app").style.display="block";
     render();
@@ -434,7 +432,7 @@ var MILES=[
  {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
  {d:"2027-01-29",k:"step",t:"Appoint the matchmaker and event lead",lead:"Evan, LAU New York Director",why:"Booking 48 meetings by mid-April needs ten weeks of lead time.",done:"Two named people with an agreed scope"},
  {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"LAU New York",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
- {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
+ {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
  {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Matchmaker",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
  {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Matchmaker, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
  {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
@@ -448,9 +446,9 @@ var MILES=[
 ];
 var S={
  calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, LAU New York Assistant Director"},
- hosts:{t:"Welcome dinner and New York hosts",when:"Tue June 8, evening",why:"Each founder needs one local person on their side for the whole fortnight.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
+ hosts:{t:"Welcome dinner and New York hosts",when:"Tue June 8, evening",why:"Each founder needs one local person on their side for the whole trip.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
  clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (protecting IP in the US; company setup and contracts), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 startup lawyer for the setup briefing, introduced by the IP firm or the alumni network; 1 bank with a startup desk",lead:"LAU New York Director"},
- show:{t:"LAU Tech Week showcase",when:"Thu June 10, 17:30 to 20:30",why:"A room LAU controls inside Tech Week, with eight working days left to meet its contacts again.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
+ show:{t:"LAU Tech Week showcase",when:"Thu June 10, 17:30 to 20:30",why:"A room LAU controls inside Tech Week, with seven working days left to meet its contacts again.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
  lunch:{t:"Founder lunch",when:"Wed June 9, midday",why:"Founders learn most from someone two years ahead on the same road.",how:"One guest, one question (how the first US customers were won), no slides, 90 minutes.",out:"One practice each founder will copy",need:"1 Lebanese founder who built a US business",lead:"Evan"},
  buyer:{t:"Buyer afternoon",when:"Mon June 14, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"Matchmaker"},
  office:{t:"Investor office hours",when:"Tue June 15, morning",why:"A fast, low-pressure read on fit before any formal pitch.",how:"Investors come to LAU New York. 25-minute slots, four per founder. Feedback, not a contest.",out:"Which investors want a second meeting",need:"6 to 8 investors: seed and Series A funds, angels, venture arms",lead:"Matchmaker, with Evan"},
@@ -512,8 +510,8 @@ var SLOTS=[
   {t:"Meetings booked before travel (6 per founder)",need:48,got:0,lead:"Matchmaker",s:null}]}
 ];
 var TEAM=[
- {n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","Reports to the VP"]},
- {n:"LAU New York Director",loc:"New York",d:["US guest strategy and invitations","Partner firms: law, bank, co-host","Velocity venue and rooms"]},
+ {n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
+ {n:"LAU New York Director",loc:"New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
  {n:"Julius, LAU New York Assistant Director",loc:"New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
  {n:"Matchmaker",loc:"New York · to appoint",open:1,d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
  {n:"Event lead",loc:"New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
@@ -591,7 +589,7 @@ function renderProgram(G){
   $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
 }
 /* ---------- render ---------- */
-var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge pipeline"],["docs","Documents"]];
+var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge pipeline"]];
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
@@ -620,20 +618,6 @@ function render(){
     detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
-  /* documents */
-  var XL="https://lauedu74602-my.sharepoint.com/personal/evan_fakhoury_lau_edu_lb/_layouts/15/Doc.aspx?sourcedoc=%7BB0C66E7F-995E-41AE-9225-53034718D0CD%7D&file=LAU%20SUMMIT%20Master%20Guest%20and%20Contact%20List.xlsx&action=default";
-  $("#s-docs").innerHTML='<h2>Documents</h2><p class="lead">The working files behind this page, and the two reference documents in full. Master files open only for people they have been shared with.</p>'+
-    '<div class="grid2"><div class="card links"><h3>Master files</h3>'+
-      '<a href="'+esc(XL)+'" target="_blank" rel="noopener">Master guest and contact list <small>Excel, OneDrive</small></a>'+
-      '<a href="https://claude.ai/artifact/1ZE7sSok13s6zuQp6HGTdb" target="_blank" rel="noopener">Core program shell <small>the reasoning behind the board</small></a>'+
-      '<a href="https://claude.ai/artifact/MsLhBQBUf63cvvkqVnoWBw" target="_blank" rel="noopener">30/60/90-day action plan <small>document</small></a>'+
-      '<a href="'+esc(DOCS.schedule.url)+'" target="_blank" rel="noopener">SUMMIT benchmark and schedule <small>document</small></a>'+
-      '<a href="'+esc(DOCS.benchmark.url)+'" target="_blank" rel="noopener">Global Bridge benchmark <small>document</small></a></div>'+
-    '<div class="card"><h3>Working rules</h3><ul style="margin:0;padding-left:18px"><li>Each person has one relationship owner, and only the owner makes contact.</li><li>An email found through research is a lead, not a relationship. Check it and look for a warm introduction first.</li><li>Sponsorship conversations go through the Advancement Office.</li><li>Mornings in New York are kept for founders\' booked meetings.</li></ul></div></div>'+
-    '<div class="docsw"><button data-d="schedule" aria-pressed="true">SUMMIT benchmark and earlier schedule</button><button data-d="benchmark" aria-pressed="false">Global Bridge benchmark</button></div><div id="docbody"></div>';
-  function doc(k){var x=DOCS[k];$("#docbody").innerHTML='<div class="dochead"><h2>'+esc(x.title)+'</h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open the master document</a></div><div class="doc">'+x.html+"</div>";[].forEach.call(document.querySelectorAll(".docsw button"),function(b){b.setAttribute("aria-pressed",b.dataset.d===k)})}
-  $(".docsw").addEventListener("click",function(e){var b=e.target.closest("button");if(b)doc(b.dataset.d)});
-  doc("schedule");
   var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"program");
 }
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
