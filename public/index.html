@@ -569,13 +569,13 @@ function uniq(list,key,split){return tally(list,key,split).map(function(x){retur
 
 /* ---------- data: edit here ---------- */
 var MILES=[
- {d:"2026-12-18",k:"step",t:"Confirm the dates and the program structure",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by LAU Engine and the Debbane Enterprise Hub.",done:"Kick-off call held with the Debbane Enterprise Hub; June 8 to 22 confirmed with the VP; this page shared with every team"},
- {d:"2026-12-22",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and how much goes to events and travel. Meeting booking stays in house with the Debbane Enterprise Hub.",done:"Travel and housing policy written; budget split between events and travel"},
- {d:"2027-01-08",k:"step",t:"Choose the sector focus",lead:"Evan",why:"Shared sessions only work for everyone if the cohort shares a sector.",done:"Open cohort, or one to two sectors, decided"},
- {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, LAU Engine team",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
+ {d:"2027-01-07",k:"step",t:"Confirm the dates and the program structure",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by LAU Engine and the Debbane Enterprise Hub.",done:"Kick-off call held with the Debbane Enterprise Hub; June 8 to 22 confirmed with the VP; this page shared with every team"},
+ {d:"2027-01-14",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and how much goes to events and travel. Meeting booking stays in house with the Debbane Enterprise Hub.",done:"Travel and housing policy written; budget split between events and travel"},
+ {d:"2027-01-14",k:"step",t:"Choose the sector focus",lead:"Evan",why:"Shared sessions only work for everyone if the cohort shares a sector.",done:"Open cohort, or one to two sectors, decided"},
+ {d:"2027-01-29",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, LAU Engine team",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
  {d:"2027-01-29",k:"step",t:"Name who at the Debbane Enterprise Hub books the meetings and who runs the events",lead:"Debbane Enterprise Hub Director, with Evan",why:"Booking 48 meetings by mid-April needs ten weeks of lead time and protected hours each week.",done:"Named people on the Debbane Enterprise Hub team, with agreed hours and the target of six booked meetings per founder"},
  {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"Debbane Enterprise Hub",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
- {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, Debbane Enterprise Hub Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
+ {d:"2027-02-12",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, Debbane Enterprise Hub Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
  {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Debbane Enterprise Hub team",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
  {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Debbane Enterprise Hub team, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
  {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
@@ -629,12 +629,12 @@ var WEEKS=[
 var LAUHOST={show:1,vel:1};
 var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"IP firm, 1 lawyer, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
- {due:"2027-02-05",st:"Partners",sub:"Firms and venues the program depends on",w:"Lock by early February: partner firms",items:[
+ {due:"2027-02-12",st:"Partners",sub:"Firms and venues the program depends on",w:"Lock by mid-February: partner firms",items:[
   {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Amster, Rothstein & Ebenstein, New York, through Charles Achkar. LAU's legal partner in New York and the only legal partner for SUMMIT."},
   {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
   {t:"Startup bank",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, Debbane Enterprise Hub Director",s:"show"},
-  {t:"Velocity venue",due:"2027-01-29",need:1,got:0,note:"Held with the rooms and the hotel block, a week before the other partners.",lead:"Debbane Enterprise Hub Director",s:"vel"}]},
+  {t:"Velocity venue",due:"2027-01-29",need:1,got:0,note:"Held with the rooms and the hotel block, ahead of the other partners.",lead:"Debbane Enterprise Hub Director",s:"vel"}]},
  {due:"2027-02-26",st:"Hosts",sub:"Who hosts each main event",w:"Lock by end of February: hosts of the set pieces",items:[
   {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"Debbane Enterprise Hub team",s:"buyer"},
   {t:"Scaled startup to visit",need:1,got:0,role:"Host a facility tour",lead:"Alumni Office",s:"visit"},
