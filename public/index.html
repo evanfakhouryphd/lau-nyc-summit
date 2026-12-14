@@ -152,6 +152,7 @@ footer p{margin:0;flex:1 1 320px}
 @media print{#gate,.navbar,.tools{display:none!important}section{display:block!important}}
 
 /* program board */
+.slot .slotnote{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)}
 .nowcard .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--lime)}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .chips3{display:flex;gap:10px;flex-wrap:wrap}
@@ -433,7 +434,7 @@ var MILES=[
  {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
  {d:"2027-01-29",k:"step",t:"Appoint the matchmaker and event lead",lead:"Evan, LAU New York Director",why:"Booking 48 meetings by mid-April needs ten weeks of lead time.",done:"Two named people with an agreed scope"},
  {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"LAU New York",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
- {d:"2027-02-05",k:"step",t:"Sign partner firms: law, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission.",done:"Three written commitments"},
+ {d:"2027-02-05",k:"step",t:"Sign partner firms: IP law, corporate law, bank, Tech Week co-host",lead:"LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission.",done:"Four written commitments. The IP firm has a candidate; the corporate and venture firm is still to find"},
  {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Matchmaker",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
  {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Matchmaker, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
  {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
@@ -448,7 +449,7 @@ var MILES=[
 var S={
  calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, LAU New York Assistant Director"},
  hosts:{t:"Welcome dinner and New York hosts",when:"Tue June 8, evening",why:"Each founder needs one local person on their side for the whole fortnight.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
- clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts and banking stall pilots and rounds if left open.",how:"90-minute briefing, then 20-minute private slots with lawyers and a banker.",out:"A checklist per company",need:"1 law firm with a startup practice; 1 bank with a startup desk",lead:"LAU New York Director"},
+ clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (company setup and contracts; protecting IP in the US), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 corporate and venture firm for entities, contracts, financing and visas (to find); 1 bank with a startup desk",lead:"LAU New York Director"},
  show:{t:"LAU Tech Week showcase",when:"Thu June 10, 17:30 to 20:30",why:"A room LAU controls inside Tech Week, with eight working days left to meet its contacts again.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
  lunch:{t:"Founder lunch",when:"Wed June 9, midday",why:"Founders learn most from someone two years ahead on the same road.",how:"One guest, one question (how the first US customers were won), no slides, 90 minutes.",out:"One practice each founder will copy",need:"1 Lebanese founder who built a US business",lead:"Evan"},
  buyer:{t:"Buyer afternoon",when:"Mon June 14, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"Matchmaker"},
@@ -457,7 +458,7 @@ var S={
  ops:{t:"Operator roundtable",when:"Wed June 16, afternoon",why:"By week 2 each founder knows the real blocker: pricing, a first US hire, a sales channel.",how:"Each founder names one blocker in advance and rotates through 15-minute talks with the four most relevant operators. Drinks after.",out:"A fix or a referral per blocker; new advisers",need:"12 to 16 operators: heads of sales, partnerships, finance, people, product",lead:"Alumni Office, with the matchmaker"},
  visit:{t:"Scaled startup visit",when:"Thu June 17, afternoon",why:"Seeing how a diaspora founder hired, sold and raised in the US makes it concrete.",how:"Two hours at the company's office with the founder and two team leads.",out:"A contact inside a company one stage ahead",need:"1 scaled startup founded by an alumnus or diaspora founder",lead:"Alumni Office"},
  dinner:{t:"Investor dinner",when:"Mon June 21, evening",why:"Relationships with investors form at a table more than in a pitch.",how:"14 to 16 people seated by fit, at a private home or club. No presentations.",out:"Second-meeting commitments",need:"1 dinner host; 6 to 8 investors or senior executives",lead:"Advancement on the host, matchmaker on the guests"},
- desk:{t:"Deal desk",when:"Mon June 21, afternoon",why:"Live terms need a lawyer's eye before founders leave.",how:"Private slots with the clinic's lawyers on term sheets, pilot agreements and NDAs.",out:"Terms a founder can sign or counter",need:"The law firm from the clinic",lead:"LAU New York Director"},
+ desk:{t:"Deal desk",when:"Mon June 21, afternoon",why:"Live terms need a lawyer's eye before founders leave.",how:"Private slots with the clinic's lawyers: the corporate firm on term sheets and pilot agreements, the IP firm on licences and NDAs.",out:"Terms a founder can sign or counter",need:"Both law firms from the clinic",lead:"LAU New York Director"},
  vel:{t:"LAU Velocity",when:"Tue June 22, evening",why:"The university's evening and the closing night of the program, the day after the President arrives in New York. Founders invite everyone they met.",how:"About 300 guests. The cohort presents as one segment.",out:"New mentors, hosts, investors and partners signed up",need:"1 headline guest; venue; about 300 guests",lead:"Event lead, with Advancement"},
  close:{t:"Close-out",when:"Tue June 22, midday",why:"Without a written plan the trip ends at the airport.",how:"Each founder lists every live opportunity with a counterpart, a next step and a date.",out:"Signed 90-day plan; month-3 call in the diary",need:"1 follow-up owner per company",lead:"Evan"}
 };
@@ -485,10 +486,11 @@ var WEEKS=[
   ["Wed","23",[["free","Departures"]]],null,null,null,null]}
 ];
 var LAUHOST={show:1,vel:1};
-var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"Law firm, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"Law firm",vel:"Headline guest, venue",close:""};
+var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"2 law firms, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
  {w:"Lock by early February: partner firms",items:[
-  {t:"Law firm",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
+  {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked."},
+  {t:"Corporate and venture law firm",need:1,got:0,lead:"LAU New York Director",s:"clinic",note:"To find. Covers entities, contracts, financing and visas. Ask the IP firm for a referral."},
   {t:"Startup bank",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, LAU New York Director",s:"show"},
   {t:"Velocity venue",need:1,got:0,lead:"LAU New York Director",s:"vel"}]},
@@ -583,7 +585,7 @@ function renderProgram(G){
     if(x.s){got+=x.got;need+=x.need}
     var n=x.role?tagged(x.role):0;
     var c=x.noTag?'<span class="cand zero">Nobody on the list yet</span>':(x.role?'<span class="cand'+(n?"":" zero")+'">'+(n?n+" on the list ("+esc(x.role)+")":"Nobody on the list yet")+"</span>":"");
-    return '<div class="slot"><div class="top"><b>'+esc(x.t)+'</b><span class="num">'+x.got+" / "+x.need+'</span></div><div class="pb"><i style="width:'+(x.got/x.need*100)+'%"></i></div><small>Lead: '+esc(x.lead)+(x.s?" · for "+esc(S[x.s].t):"")+"</small>"+c+"</div>"}).join("")+"</div>"}).join("");
+    return '<div class="slot"><div class="top"><b>'+esc(x.t)+'</b><span class="num">'+x.got+" / "+x.need+'</span></div><div class="pb"><i style="width:'+(x.got/x.need*100)+'%"></i></div><small>Lead: '+esc(x.lead)+(x.s?" · for "+esc(S[x.s].t):"")+"</small>"+c+(x.note?'<small class="slotnote">'+esc(x.note)+"</small>":"")+"</div>"}).join("")+"</div>"}).join("");
   $("#c-slots").textContent=got+"/"+need;
   $("#teambox").innerHTML=TEAM.map(function(t){return '<div class="who'+(t.open?" open":"")+'"><h4>'+esc(t.n)+'</h4><div class="loc">'+esc(t.loc)+"</div><ul>"+t.d.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("");
   $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
