@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>LAU SUMMIT New York: Team Hub</title>
-<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer browses a searchable guest list, a startup pipeline, and the program schedule and benchmark documents across five tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
+<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer sees a program board (runway, two-week calendar, slots to fill, leads), a searchable guest list, a startup pipeline and reference documents across four tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
 <style>
@@ -150,6 +150,97 @@ footer p{margin:0;flex:1 1 320px}
   .bar{grid-template-columns:124px 1fr 26px}
 }
 @media print{#gate,.navbar,.tools{display:none!important}section{display:block!important}}
+
+/* program board */
+.nowcard .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--lime)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.chips3{display:flex;gap:10px;flex-wrap:wrap}
+.chips3 div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 16px;min-width:104px}
+.chips3 b{display:block;font-size:30px;font-weight:900;line-height:1;color:var(--lime)}
+.chips3 span{font-size:12px;font-weight:600}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.jump button{border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;border-radius:99px;padding:7px 14px;cursor:pointer}
+.jump button:hover{background:var(--green);color:#fff}
+.docsw{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}
+.docsw button{border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:700;border-radius:99px;padding:8px 16px;cursor:pointer}
+.docsw button[aria-pressed=true]{background:var(--green);color:#fff}
+
+.bsec{padding:10px 0 26px;scroll-margin-top:64px}
+.bsec>h2{font-size:26px;color:var(--green)}
+.nowcard{background:var(--green);color:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-bottom:16px}
+.nowcard h3{font-size:22px;margin:6px 0 8px}
+.nowcard p{margin:0;opacity:.94}
+.nowcard ul{margin:0;padding-left:18px}
+.nowcard li{margin:4px 0}
+.track{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px 14px}
+.months{display:grid;grid-template-columns:repeat(7,1fr);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rail{position:relative;height:12px;background:#E9EEEC;border-radius:6px;margin:8px 0 6px}
+.rail i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--teal))}
+.rail .today{position:absolute;top:-7px;width:4px;height:26px;background:var(--deep);border-radius:2px}
+.rail .today:after{content:"Today";position:absolute;top:-20px;left:-18px;font-size:11px;font-weight:800;color:var(--deep)}
+.rail .trip{position:absolute;top:0;bottom:0;background:var(--leaf);border-radius:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:20px}
+.step{border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-left:6px solid #CBD5D1;background:#fff}
+.step.doing{border-left-color:var(--leaf);background:#F7FBEF}
+.step.done{border-left-color:var(--green)}
+.step .n{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.step b{display:block;margin:3px 0 4px;color:var(--deep);font-weight:800}
+.step small{color:var(--mute);font-size:12.5px;display:block}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;background:#ECEFEE;color:var(--ink)}
+.tag.doing{background:var(--lime);color:var(--deep)}.tag.done{background:var(--green);color:#fff}
+
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.phase{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
+.phase b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--green);border-radius:99px;padding:3px 12px}
+.phase span{color:var(--mute);font-size:13.5px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.day.off{background:transparent;border-style:dashed}
+.day.blank{visibility:hidden}
+.day h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.day h4 b{color:var(--deep);font-weight:900}
+.ev{border-radius:9px;padding:6px 8px;font-size:12.5px;line-height:1.3;font-weight:600;background:#EEF1F0;color:var(--ink);border:0;text-align:left;width:100%;display:block}
+.ev small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.ev.meet{background:#EEF1F0}
+.ev.cohort{background:var(--tint);color:var(--forest)}
+.ev.lau{background:var(--green);color:#fff}
+.ev.tw{background:#DDF4EF;color:#00695A}
+.ev.free{background:transparent;color:#9AA5A2;font-weight:500;padding:2px 8px}
+button.ev{cursor:pointer;transition:transform .12s,box-shadow .12s}
+button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px var(--leaf)}
+.ev .need{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 7px;background:var(--lime);color:var(--deep)}
+.ev.lau .need{background:var(--lime)}
+.detail{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--leaf);border-radius:16px;padding:20px 22px;display:none}
+.detail.on{display:block}
+.detail h3{font-size:20px;color:var(--green)}
+.detail .when{color:var(--mute);font-weight:600;margin:2px 0 12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 26px}
+.dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
+@media(max-width:900px){.cal{grid-template-columns:1fr}.day.blank{display:none}.day{min-height:0}.nowcard{grid-template-columns:1fr}}
+
+
+.fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.slot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.slot .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.slot b{font-weight:800;color:var(--deep)}
+.slot .num{font-weight:900;color:var(--green);font-size:18px;white-space:nowrap}
+.pb{height:8px;border-radius:4px;background:#E9EEEC;margin:8px 0;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--green)}
+.slot small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.slot .cand{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;background:var(--tint);color:var(--forest)}
+.slot .cand.zero{background:#3A3E3F;color:#fff}
+.wave{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mute);margin:18px 0 8px}
+
+
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.who{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;border-top:6px solid var(--teal)}
+.who h4{font-size:16px;color:var(--green)}
+.who .loc{font-size:12px;font-weight:700;color:var(--mute);margin:2px 0 8px}
+.who ul{margin:0;padding-left:18px;font-size:13.5px}
+.who.open{border-top-color:var(--ink)}
+.note{color:var(--mute);font-size:12.5px;margin:18px 0 40px}
 </style>
 </head>
 <body>
@@ -178,22 +269,61 @@ footer p{margin:0;flex:1 1 320px}
     <div class="wrap">
       <div class="top">
         <img class="logo" src="lau-logo-white.png" alt="LAU, Lebanese American University">
-        <div class="upd"><b>Read-only</b><br><span id="upd"></span></div>
+        <div class="upd"><b>Team hub</b><br><span id="upd"></span></div>
       </div>
-      <div class="hero">
-        <div class="k">LAU Engine and LAU New York · Team Hub</div>
-        <h1>SUMMIT <span>New York</span></h1>
-        <p class="sub">Two weeks in New York around Tech Week, June 2027. Who we want in the room, which startups could apply, and how the program runs.</p>
+      <div class="hero hrow">
+        <div>
+          <div class="k">LAU Engine and LAU New York · June 3 to 17, 2027</div>
+          <h1>SUMMIT <span>New York</span></h1>
+          <p class="sub">One page for everyone working on the program: where we are, the two weeks, what to fill, who leads, the people and the startups.</p>
+        </div>
+        <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>slots filled</span></div></div>
       </div>
     </div>
   </header>
   <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
   <main class="wrap">
-    <section id="s-overview"></section>
+    <section id="s-program"><div class="jump"><button data-j="b-now">1. Where we are</button><button data-j="b-weeks">2. The two weeks</button><button data-j="b-fill">3. What to fill</button><button data-j="b-team">4. Who leads what</button></div><div class="bsec" id="b-now">
+  <h2>1. Where we are</h2>
+  <p class="lead">Nine setup steps take the program from an agreed shell to a booked two weeks. They are done in this order because each one unlocks the next.</p>
+  <div class="nowcard">
+    <div><div class="k">Now</div><h3 id="now-title"></h3><p id="now-why"></p></div>
+    <div><div class="k">This step is finished when</div><ul id="now-list"></ul></div>
+  </div>
+  <div class="track">
+    <div class="months"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span></div>
+    <div class="rail"><i id="rail-fill"></i><span class="trip" id="rail-trip"></span><span class="today" id="rail-today"></span></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</div>
+
+
+<div class="bsec" id="b-weeks">
+  <h2>2. The two weeks</h2>
+  <p class="lead">Every session is a card. Select a card with a lime tag to see why it exists, how it runs and who has to be recruited for it. Mornings are kept for each founder's own booked meetings.</p>
+  <div class="legend"><span style="--c:#EEF1F0">Founder's booked meetings</span><span style="--c:#E6F4EF">Cohort session</span><span style="--c:#006751">Event LAU hosts</span><span style="--c:#DDF4EF">Tech Week events</span><span style="--c:#C5E86C">People to recruit</span></div>
+  <div id="cal"></div>
+  <div class="detail" id="detail" aria-live="polite"></div>
+</div>
+
+
+<div class="bsec" id="b-fill">
+  <h2>3. What to fill</h2>
+  <p class="lead">The shell needs about 50 contributors, two partner firms and 48 booked meetings. Slots are grouped by when they must be locked. "On the list" counts people in the guest list tagged with a matching role, taken live from the master workbook. None is confirmed yet.</p>
+  <div id="fillbox"></div>
+</div>
+
+
+<div class="bsec" id="b-team">
+  <h2>4. Who leads what</h2>
+  <p class="lead">One lead per piece of work. Leads marked "to appoint" are open roles; the rest are proposed and need to be agreed on the kick-off call.</p>
+  <div class="team" id="teambox"></div>
+  <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Claude what has moved and the board is updated. The reasoning behind each choice is in the Core Program Shell, under Documents.</p>
+</div>
+</section>
     <section id="s-guests"></section>
     <section id="s-pipeline"></section>
-    <section id="s-schedule"></section>
-    <section id="s-benchmark"></section>
+    <section id="s-docs"></section>
   </main>
   <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>A read-only copy for the SUMMIT teams. Contact details are for the named relationship owner to use. Changes are made in the master workbook and documents and appear here after the next daily refresh. <a href="#" id="lock">Lock this page</a></p></div></footer>
 </div>
@@ -247,40 +377,144 @@ function bars(t){var mx=Math.max.apply(null,t.map(function(x){return x[1]}).conc
 function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals.map(function(v){return '<option>'+esc(v)+"</option>"}).join("")}
 function uniq(list,key,split){return tally(list,key,split).map(function(x){return x[0]}).sort()}
 
+/* ---------- data: edit here ---------- */
+var STEPS=[
+ {t:"Agree the shell",by:"Dec 18",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by Beirut and New York.",done:["Kick-off call held with LAU New York","June 3 to 17 confirmed with the VP","This board shared with every team"]},
+ {t:"Decide who pays and the budget split",by:"Dec 22",lead:"Evan with the VP",s:"next"},
+ {t:"Choose the sector focus",by:"Jan 8",lead:"Evan",s:"next"},
+ {t:"Appoint the matchmaker and event lead",by:"End of Jan",lead:"Evan, LAU New York Director",s:"later"},
+ {t:"Hold venues, rooms and the hotel block",by:"End of Jan",lead:"LAU New York",s:"later"},
+ {t:"Sign partner firms: law, bank, Tech Week co-host",by:"Early Feb",lead:"LAU New York Director",s:"later"},
+ {t:"Confirm hosts of the three set pieces",by:"End of Feb",lead:"Matchmaker, Advancement",s:"later"},
+ {t:"Recruit people for the group sessions",by:"Mar and Apr",lead:"Each relationship owner",s:"later"},
+ {t:"Freeze the meeting grid (go or no-go)",by:"Mid-April",lead:"Matchmaker",s:"later"}
+];
+var S={
+ calib:{t:"Pitch calibration",when:"Fri June 4, afternoon",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"LAU New York Assistant Director"},
+ hosts:{t:"Welcome dinner and New York hosts",when:"Fri June 4, evening",why:"Each founder needs one local person on their side for the whole fortnight.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
+ clinic:{t:"US setup clinic",when:"Mon June 7, morning",why:"Entity structure, contracts and banking stall pilots and rounds if left open.",how:"90-minute briefing, then 20-minute private slots with lawyers and a banker.",out:"A checklist per company",need:"1 law firm with a startup practice; 1 bank with a startup desk",lead:"LAU New York Director"},
+ show:{t:"LAU Tech Week showcase",when:"Tue June 8, 17:30 to 20:30",why:"A room LAU controls, early in the week so contacts can be met again before departure.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
+ lunch:{t:"Founder lunch",when:"Wed June 9, midday",why:"Founders learn most from someone two years ahead on the same road.",how:"One guest, one question (how the first US customers were won), no slides, 90 minutes.",out:"One practice each founder will copy",need:"1 Lebanese founder who built a US business",lead:"Evan"},
+ buyer:{t:"Buyer afternoon",when:"Wed June 9, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"Matchmaker"},
+ office:{t:"Investor office hours",when:"Thu June 10, morning",why:"A fast, low-pressure read on fit before any formal pitch.",how:"Investors come to LAU New York. 25-minute slots, four per founder. Feedback, not a contest.",out:"Which investors want a second meeting",need:"6 to 8 investors: seed and Series A funds, angels, venture arms",lead:"Matchmaker, with Evan"},
+ review:{t:"Midpoint review",when:"Fri June 11, midday",why:"Turns a week of contacts into a ranked list for week 2.",how:"Each founder reports meetings held, live opportunities and ten follow-ups to book.",out:"Week 2 meeting grid",need:"Nobody external",lead:"Evan"},
+ ops:{t:"Operator roundtable",when:"Mon June 14, afternoon",why:"By week 2 each founder knows the real blocker: pricing, a first US hire, a sales channel.",how:"Each founder names one blocker in advance and rotates through 15-minute talks with the four most relevant operators. Drinks after.",out:"A fix or a referral per blocker; new advisers",need:"12 to 16 operators: heads of sales, partnerships, finance, people, product",lead:"Alumni Office, with the matchmaker"},
+ visit:{t:"Scaled startup visit",when:"Tue June 15, afternoon",why:"Seeing how a diaspora founder hired, sold and raised in the US makes it concrete.",how:"Two hours at the company's office with the founder and two team leads.",out:"A contact inside a company one stage ahead",need:"1 scaled startup founded by an alumnus or diaspora founder",lead:"Alumni Office"},
+ dinner:{t:"Investor dinner",when:"Tue June 15, evening",why:"Relationships with investors form at a table more than in a pitch.",how:"14 to 16 people seated by fit, at a private home or club. No presentations.",out:"Second-meeting commitments",need:"1 dinner host; 6 to 8 investors or senior executives",lead:"Advancement on the host, matchmaker on the guests"},
+ desk:{t:"Deal desk",when:"Wed June 16, morning",why:"Live terms need a lawyer's eye before founders leave.",how:"Private slots with the clinic's lawyers on term sheets, pilot agreements and NDAs.",out:"Terms a founder can sign or counter",need:"The law firm from the clinic",lead:"LAU New York Director"},
+ vel:{t:"LAU Velocity",when:"Wed June 16, evening",why:"The university's evening. Late in the trip so founders can invite the people they met.",how:"About 300 guests. The cohort presents as one segment.",out:"New mentors, hosts, investors and partners signed up",need:"1 headline guest; venue; about 300 guests",lead:"Event lead, with Advancement"},
+ close:{t:"Close-out",when:"Thu June 17, afternoon",why:"Without a written plan the trip ends at the airport.",how:"Each founder lists every live opportunity with a counterpart, a next step and a date.",out:"Signed 90-day plan; month-3 call in the diary",need:"1 follow-up owner per company",lead:"Evan"}
+};
+var M=["meet","Booked meetings"],TW=["tw","Tech Week events"];
+var WEEKS=[
+ {p:"Phase 1 · Calibrate",d:"Land, agree each founder's plan and rebuild the pitch before anyone important hears it.",days:[null,null,null,
+  ["Thu","3",[["free","Arrivals"],["cohort","Hotel check-in"]]],
+  ["Fri","4",[["cohort","Orientation and goal sheets"],["s","calib"],["s","hosts"]]],
+  ["Sat","5",[["free","Free morning"],["cohort","Tech Week planning"]]],
+  ["Sun","6",[["free","Free"],["cohort","Revised pitches, 45 min"]]]]},
+ {p:"Phases 2 and 3 · Open doors, then test the offer",d:"Clear legal blockers, enter Tech Week, show the cohort, then put the offer in front of buyers and investors.",days:[
+  ["Mon","7",[["s","clinic"],M,TW]],
+  ["Tue","8",[M,["cohort","Pitch run-through"],["s","show"]]],
+  ["Wed","9",[M,["s","lunch"],["s","buyer"],TW]],
+  ["Thu","10",[["s","office"],M,TW]],
+  ["Fri","11",[M,["s","review"],["cohort","Follow-ups sent"]]],
+  ["Sat","12",[["tw","Optional Tech Week events"]]],
+  ["Sun","13",[["free","Free"]]]]},
+ {p:"Phases 4 and 5 · Convert, then commit",d:"Second meetings at the other side's office, help on real blockers, the dinner, Velocity, and a written plan before the flight.",days:[
+  ["Mon","14",[["meet","Second meetings"],["s","ops"]]],
+  ["Tue","15",[["meet","Second meetings"],["s","visit"],["s","dinner"]]],
+  ["Wed","16",[["meet","Second meetings"],["s","desk"],["cohort","Velocity rehearsal"],["s","vel"]]],
+  ["Thu","17",[["meet","Final meetings"],["s","close"],["cohort","Closing dinner"]]],
+  ["Fri","18",[["free","Departures. Juneteenth observed"]]],null,null]}
+];
+var LAUHOST={show:1,vel:1};
+var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"Law firm, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"Law firm",vel:"Headline guest, venue",close:""};
+var SLOTS=[
+ {w:"Lock by early February: partner firms",items:[
+  {t:"Law firm",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
+  {t:"Startup bank",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
+  {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, LAU New York Director",s:"show"},
+  {t:"Velocity venue",need:1,got:0,lead:"LAU New York Director",s:"vel"}]},
+ {w:"Lock by end of February: hosts of the set pieces",items:[
+  {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"Matchmaker",s:"buyer"},
+  {t:"Scaled startup to visit",need:1,got:0,role:"Host a facility tour",lead:"Alumni Office",s:"visit"},
+  {t:"Investor dinner host",need:1,got:0,role:"Co-host an event",lead:"Advancement",s:"dinner"},
+  {t:"Velocity headline guest",need:1,got:0,role:"Velocity guest",lead:"Advancement",s:"vel"}]},
+ {w:"Lock in March and April: people for the group sessions",items:[
+  {t:"New York hosts",need:8,got:0,role:"Mentor",lead:"Alumni Office",s:"hosts"},
+  {t:"Calibration panelists",need:3,got:0,role:"Pitch judge",lead:"LAU New York Assistant Director",s:"calib"},
+  {t:"Showcase moderator and panel",need:4,got:0,role:"Speaker or panelist",lead:"Event lead",s:"show"},
+  {t:"Lunch guest founder",need:1,got:0,role:"Speaker or panelist",lead:"Evan",s:"lunch"},
+  {t:"Buyers and channel partners",need:5,got:0,noTag:1,lead:"Matchmaker",s:"buyer"},
+  {t:"Office-hours investors",need:8,got:0,role:"Investor office hours",lead:"Matchmaker, with Evan",s:"office"},
+  {t:"Operators",need:16,got:0,role:"Mentor",lead:"Alumni Office, matchmaker",s:"ops"},
+  {t:"Investor dinner guests",need:8,got:0,role:"Possible investor in cohort",lead:"Matchmaker",s:"dinner"}]},
+ {w:"Freeze by mid-April: the one-to-one grid",items:[
+  {t:"Meetings booked before travel (6 per founder)",need:48,got:0,lead:"Matchmaker",s:null}]}
+];
+var TEAM=[
+ {n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","Reports to the VP"]},
+ {n:"LAU New York Director",loc:"New York",d:["US guest strategy and invitations","Partner firms: law, bank, co-host","Velocity venue and rooms"]},
+ {n:"LAU New York Assistant Director",loc:"New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
+ {n:"Matchmaker",loc:"New York · to appoint",open:1,d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
+ {n:"Event lead",loc:"New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
+ {n:"Advancement Office",loc:"Beirut and New York",d:["Dinner host and headline guest","Sponsors","Trustee and donor names"]},
+ {n:"Alumni Office",loc:"Beirut and New York",d:["Eight New York hosts","Operators for the roundtable","Scaled alumni startup to visit"]},
+ {n:"Coordinator",loc:"LAU Engine",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
+];
+
+function D(x){return new Date(x+"T12:00:00")}
+var START=D("2026-12-01"),END=D("2027-06-30"),ARRIVE=D("2027-06-03"),LEAVE=D("2027-06-18");
+function pct(d){return Math.max(0,Math.min(100,(d-START)/(END-START)*100))}
+function showS(id,scroll){
+  var x=S[id];if(!x)return;
+  [].forEach.call(document.querySelectorAll("button.ev"),function(b){b.classList.toggle("sel",b.dataset.s===id)});
+  var el=$("#detail");el.className="detail on";
+  el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+esc(x.when)+'</div><div class="dgrid"><div><b>Why it is here</b>'+esc(x.why)+"</div><div><b>How it runs</b>"+esc(x.how)+"</div><div><b>What it produces</b>"+esc(x.out)+"</div><div><b>Who to recruit</b>"+esc(x.need)+"</div><div><b>Lead</b>"+esc(x.lead)+"</div></div>";
+  if(scroll)el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function renderProgram(G){
+  var today=new Date();
+  $("#c-days").textContent=Math.max(0,Math.ceil((ARRIVE-today)/864e5));
+  $("#c-step").textContent=STEPS.filter(function(x){return x.s==="done"}).length+"/"+STEPS.length;
+  var cur=STEPS.filter(function(x){return x.s==="doing"})[0]||STEPS[0];
+  $("#now-title").textContent="Step "+(STEPS.indexOf(cur)+1)+": "+cur.t;
+  $("#now-why").textContent=(cur.why||"")+" Lead: "+cur.lead+". Due "+cur.by+".";
+  $("#now-list").innerHTML=(cur.done||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  $("#rail-fill").style.width=pct(today)+"%";
+  $("#rail-today").style.left="calc("+pct(today)+"% - 2px)";
+  $("#rail-trip").style.left=pct(ARRIVE)+"%";$("#rail-trip").style.width=(pct(LEAVE)-pct(ARRIVE))+"%";
+  var LAB={doing:"In progress",done:"Done",next:"Next",later:"Later"};
+  $("#steps").innerHTML=STEPS.map(function(x,i){return '<div class="step '+x.s+'"><div class="n"><span>Step '+(i+1)+" · by "+esc(x.by)+'</span><span class="tag '+x.s+'">'+LAB[x.s]+"</span></div><b>"+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+"</small></div>"}).join("");
+  $("#cal").innerHTML=WEEKS.map(function(w){
+    return '<div class="phase"><b>'+esc(w.p)+"</b><span>"+esc(w.d)+'</span></div><div class="cal">'+w.days.map(function(d){
+      if(!d)return '<div class="day blank"></div>';
+      var off=d[2].every(function(e){return e[0]==="free"||e[0]==="tw"});
+      return '<div class="day'+(off?" off":"")+'"><h4><span>'+d[0]+"</span><b>June "+d[1]+"</b></h4>"+d[2].map(function(e){
+        if(e[0]==="s"){var x=S[e[1]];return '<button class="ev '+(LAUHOST[e[1]]?"lau":"cohort")+'" data-s="'+e[1]+'">'+esc(x.t)+(SHORT[e[1]]?'<br><span class="need">'+esc(SHORT[e[1]])+"</span>":"")+"</button>"}
+        return '<div class="ev '+e[0]+'">'+esc(e[1])+"</div>"}).join("")+"</div>"}).join("")+"</div>"}).join("");
+  $("#cal").addEventListener("click",function(e){var b=e.target.closest("button.ev");if(b)showS(b.dataset.s,true)});
+  showS("show",false);
+  function tagged(role){return G.filter(function(g){return (g["Role(s)"]||"").split(/\s*,\s*/).indexOf(role)>=0}).length}
+  var got=0,need=0;
+  $("#fillbox").innerHTML=SLOTS.map(function(g){return '<div class="wave">'+esc(g.w)+'</div><div class="fill">'+g.items.map(function(x){
+    if(x.s){got+=x.got;need+=x.need}
+    var n=x.role?tagged(x.role):0;
+    var c=x.noTag?'<span class="cand zero">Nobody on the list yet</span>':(x.role?'<span class="cand'+(n?"":" zero")+'">'+(n?n+" on the list ("+esc(x.role)+")":"Nobody on the list yet")+"</span>":"");
+    return '<div class="slot"><div class="top"><b>'+esc(x.t)+'</b><span class="num">'+x.got+" / "+x.need+'</span></div><div class="pb"><i style="width:'+(x.got/x.need*100)+'%"></i></div><small>Lead: '+esc(x.lead)+(x.s?" · for "+esc(S[x.s].t):"")+"</small>"+c+"</div>"}).join("")+"</div>"}).join("");
+  $("#c-slots").textContent=got+"/"+need;
+  $("#teambox").innerHTML=TEAM.map(function(t){return '<div class="who'+(t.open?" open":"")+'"><h4>'+esc(t.n)+'</h4><div class="loc">'+esc(t.loc)+"</div><ul>"+t.d.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div>"}).join("");
+  $(".jump").addEventListener("click",function(e){var b=e.target.closest("button");if(b)document.getElementById(b.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})});
+}
 /* ---------- render ---------- */
-var TABS=[["overview","Overview"],["guests","Guest list"],["pipeline","Global Bridge pipeline"],["schedule","Program schedule"],["benchmark","Global Bridge benchmark"]];
+var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge pipeline"],["docs","Documents"]];
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
-  $("#upd").textContent="Updated "+fdate(DATA.updated);
+  $("#upd").textContent="Lists updated "+fdate(DATA.updated);
   $("#nav").innerHTML=TABS.map(function(t){return '<button role="tab" id="t-'+t[0]+'" data-t="'+t[0]+'">'+t[1]+"</button>"}).join("");
   $("#nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.t)});
-
-  /* overview */
-  var named=P.filter(function(p){return !/^Founders to identify/.test(p.Company)});
-  var warm=G.filter(function(g){return g.Status==="Interested"||g.Status==="Confirmed"}).length;
-  $("#s-overview").innerHTML=
-    '<h2>Where things stand</h2><p class="lead">SUMMIT New York runs in June 2027 around New York Tech Week. Global Bridge is the online program that feeds it. This hub shows who the teams want in the room, which startups could apply, and the program design.</p>'+
-    '<div class="stats">'+
-      '<div class="stat"><b>'+G.length+'</b><span>people and organizations on the guest list</span></div>'+
-      '<div class="stat"><b>'+warm+'</b><span>interested or confirmed</span></div>'+
-      '<div class="stat"><b>'+G.filter(function(g){return g.Priority==="A"}).length+'</b><span>priority A guests</span></div>'+
-      '<div class="stat"><b>'+named.length+'</b><span>startups in the Global Bridge pipeline</span></div>'+
-      '<div class="stat"><b>'+P.filter(function(p){return p["LAU alumnus"]==="LAU"}).length+'</b><span>pipeline startups founded by LAU alumni</span></div>'+
-    '</div>'+
-    '<div class="grid2">'+
-      '<div class="card"><h3>Guest list by status</h3>'+bars(tally(G,"Status"))+'</div>'+
-      '<div class="card"><h3>What guests can do for SUMMIT</h3>'+bars(tally(G,"Role(s)",true))+'</div>'+
-      '<div class="card"><h3>Guest list by relationship owner</h3>'+bars(tally(G,"Relationship owner"))+'</div>'+
-      '<div class="card"><h3>Pipeline by fit</h3>'+bars(tally(P,"Fit"))+'</div>'+
-      '<div class="card links"><h3>Master files</h3>'+
-        '<a href="https://lauedu74602-my.sharepoint.com/personal/evan_fakhoury_lau_edu_lb/_layouts/15/Doc.aspx?sourcedoc=%7BB0C66E7F-995E-41AE-9225-53034718D0CD%7D&amp;file=LAU%20SUMMIT%20Master%20Guest%20and%20Contact%20List.xlsx&amp;action=default" target="_blank" rel="noopener">Master guest and contact list <small>Excel, OneDrive</small></a>'+
-        '<a href="https://claude.ai/artifact/MsLhBQBUf63cvvkqVnoWBw" target="_blank" rel="noopener">30/60/90-day action plan <small>document</small></a>'+
-        '<a href="'+esc(DOCS.schedule.url)+'" target="_blank" rel="noopener">SUMMIT benchmark and schedule <small>document</small></a>'+
-        '<a href="'+esc(DOCS.benchmark.url)+'" target="_blank" rel="noopener">Global Bridge benchmark <small>document</small></a>'+
-        '<p class="s" style="color:var(--mute);font-size:13px;margin:10px 0 0">The master files open only for people they have been shared with. Edits are made there.</p></div>'+
-      '<div class="card"><h3>Working rules</h3><ul style="margin:0;padding-left:18px"><li>Each person has one relationship owner, and only the owner makes contact.</li><li>An email found through research is a lead, not a relationship. Check it and look for a warm introduction first.</li><li>Sponsorship conversations go through the Advancement Office.</li></ul></div>'+
-    '</div>';
+  renderProgram(G);
 
   /* guests */
   table("#s-guests",G,{
@@ -302,13 +536,21 @@ function render(){
     detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
-  /* docs */
-  [["schedule","Program schedule and SUMMIT benchmark"],["benchmark","Global Bridge benchmark"]].forEach(function(d){
-    var x=DOCS[d[0]];
-    $("#s-"+d[0]).innerHTML='<div class="dochead"><h2>'+esc(x.title||d[1])+'</h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open the master document</a></div><div class="doc">'+x.html+"</div>";
-  });
-
-  var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"overview");
+  /* documents */
+  var XL="https://lauedu74602-my.sharepoint.com/personal/evan_fakhoury_lau_edu_lb/_layouts/15/Doc.aspx?sourcedoc=%7BB0C66E7F-995E-41AE-9225-53034718D0CD%7D&file=LAU%20SUMMIT%20Master%20Guest%20and%20Contact%20List.xlsx&action=default";
+  $("#s-docs").innerHTML='<h2>Documents</h2><p class="lead">The working files behind this page, and the two reference documents in full. Master files open only for people they have been shared with.</p>'+
+    '<div class="grid2"><div class="card links"><h3>Master files</h3>'+
+      '<a href="'+esc(XL)+'" target="_blank" rel="noopener">Master guest and contact list <small>Excel, OneDrive</small></a>'+
+      '<a href="https://claude.ai/artifact/1ZE7sSok13s6zuQp6HGTdb" target="_blank" rel="noopener">Core program shell <small>the reasoning behind the board</small></a>'+
+      '<a href="https://claude.ai/artifact/MsLhBQBUf63cvvkqVnoWBw" target="_blank" rel="noopener">30/60/90-day action plan <small>document</small></a>'+
+      '<a href="'+esc(DOCS.schedule.url)+'" target="_blank" rel="noopener">SUMMIT benchmark and schedule <small>document</small></a>'+
+      '<a href="'+esc(DOCS.benchmark.url)+'" target="_blank" rel="noopener">Global Bridge benchmark <small>document</small></a></div>'+
+    '<div class="card"><h3>Working rules</h3><ul style="margin:0;padding-left:18px"><li>Each person has one relationship owner, and only the owner makes contact.</li><li>An email found through research is a lead, not a relationship. Check it and look for a warm introduction first.</li><li>Sponsorship conversations go through the Advancement Office.</li><li>Mornings in New York are kept for founders\' booked meetings.</li></ul></div></div>'+
+    '<div class="docsw"><button data-d="schedule" aria-pressed="true">SUMMIT benchmark and earlier schedule</button><button data-d="benchmark" aria-pressed="false">Global Bridge benchmark</button></div><div id="docbody"></div>';
+  function doc(k){var x=DOCS[k];$("#docbody").innerHTML='<div class="dochead"><h2>'+esc(x.title)+'</h2><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open the master document</a></div><div class="doc">'+x.html+"</div>";[].forEach.call(document.querySelectorAll(".docsw button"),function(b){b.setAttribute("aria-pressed",b.dataset.d===k)})}
+  $(".docsw").addEventListener("click",function(e){var b=e.target.closest("button");if(b)doc(b.dataset.d)});
+  doc("schedule");
+  var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"program");
 }
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
 function table(sel,list,c){

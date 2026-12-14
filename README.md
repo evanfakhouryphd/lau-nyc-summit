@@ -1,6 +1,6 @@
 # LAU SUMMIT New York: Team Hub
 
-Read-only hub for the SUMMIT teams, hosted on Vercel from the `public/` folder.
+One page for the SUMMIT teams, hosted on Vercel from the `public/` folder: the program board, the guest list, the Global Bridge pipeline and the reference documents.
 
 - `public/index.html` is the page. `public/lists.enc.json` and `public/docs.enc.json` hold the data, encrypted with the team passcode (AES-256-GCM). The passcode is not stored in this repository.
 - `public/meta.json` records what the data was built from, so a refresh can tell whether anything changed.
