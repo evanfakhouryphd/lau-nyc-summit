@@ -266,6 +266,17 @@ button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
 .kp li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#FAFCFB}
 .kp li span{display:block;font-weight:800;color:var(--deep)}
 .kp li small{display:block;color:var(--mute);font-size:12px}
+.detail>p{margin:0 0 4px;max-width:760px}
+.mt{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.mtype{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:12px 14px;background:#FAFCFB}
+.mtype.gap{border-top-color:var(--ink)}
+.mtype h5{font-size:15px;color:var(--green);display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.mtype h5 span{font-weight:900;color:var(--deep)}
+.mtype p{font-size:12.5px;color:var(--ink);margin:0 0 4px}
+.mtype ul{list-style:none;margin:8px 0 4px;padding:0;display:block}
+.mtype li{border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 0;background:none}
+.mtype li span{font-size:13px}
+.mtype>small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
 .kp p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
 @media(max-width:900px){
@@ -630,7 +641,7 @@ var S={
  vel:{t:"LAU Velocity",when:"Tue June 22, evening",why:"The university's evening and the closing night of the program, the day after the President arrives in New York. Founders invite everyone they met.",how:"About 300 guests. The cohort presents as one segment.",out:"New mentors, hosts, investors and partners signed up",need:"1 headline guest; venue; about 300 guests",lead:"Event lead, with Advancement"},
  close:{t:"Close-out",when:"Tue June 22, midday",why:"Without a written plan the trip ends at the airport.",how:"Each founder lists every live opportunity with a counterpart, a next step and a date.",out:"Signed 90-day plan; month-3 call in the diary",need:"1 follow-up owner per company",lead:"Evan"}
 };
-var M=["meet","Booked meetings"],TW=["tw","Tech Week events"];
+var M=["meet","Founder meetings"],TW=["tw","Tech Week events"];
 var WEEKS=[
  {k:"Week 1",r:"June 7 to 13",p:"Calibrate and open doors",days:[
   ["Mon","7",[["free","Arrivals. Tech Week opens"]]],
@@ -706,6 +717,25 @@ function keyPeople(id){
   if(!L.length)return '<div class="kp"><b>Potential key people</b><p>No one on the guest list yet.</p></div>';
   return '<div class="kp"><b>Potential key people · '+L.length+" on the guest list</b><ul>"+L.slice(0,8).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"")+"</small></li>"}).join("")+"</ul>"+(L.length>8?"<p>"+(L.length-8)+" more in the guest list.</p>":"")+"</div>";
 }
+/* founder meetings: the kinds of one-to-one meeting, and who on the guest list fits each */
+var MTYPES=[
+ {t:"Customer or pilot",why:"A company that could buy or run a pilot.",out:"A pilot, a trial or a clear no.",f:function(g){return g.Category==="Corporate"&&!/Legal/.test(g["Program use"]||"")||/Host a facility tour/.test(g["Role(s)"]||"")&&g.Category!=="Founder"},none:"No buyers on the list yet. These names depend on each founder's sector."},
+ {t:"Investor",why:"A one-to-one with a fund or an angel who invests at the founder's stage.",out:"A second meeting, or the reason it is a no.",f:function(g){return /Investment readiness/.test(g["Program use"]||"")}},
+ {t:"Expert advice",why:"Someone who knows a blocker in depth: banking, legal, or selling to US companies.",out:"One blocker removed or one decision made.",f:function(g){return /Banking and finance|Legal and IP|Selling in the US/.test(g["Program use"]||"")}},
+ {t:"Founder one stage ahead",why:"A founder who built the same kind of company in the US.",out:"A mentor, and introductions to their customers or investors.",f:function(g){return g.Category==="Founder"&&/Founder speaker/.test(g["Program use"]||"")}},
+ {t:"Door opener",why:"A network or a connector. Not a meeting about the company itself.",out:"Two or three named introductions.",f:function(g){return /Introductions|Partner organization/.test(g["Program use"]||"")}}
+];
+function showMeet(b,scroll){
+  [].forEach.call(document.querySelectorAll("button.ev"),function(x){x.classList.toggle("sel",x===b)});
+  var PR={A:0,B:1,C:2},NY=/New York/i,el=$("#detail"),label=b.dataset.t;
+  function rank(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(NY.test(g.Location||"")?0:3)}
+  var note=label==="Second meetings"?"Follow-up meetings with the people who showed interest in the first two weeks, held at their office.":(label==="Final meetings"?"Last follow-ups before the close-out. Every open conversation gets an owner and a date.":"One-to-one meetings between a founder and one person, 30 to 45 minutes, booked before travel. Six per founder, 48 in total, each with one stated goal.");
+  el.className="detail on";
+  el.innerHTML="<h3>"+esc(label)+'</h3><div class="when">'+esc(b.dataset.d)+", morning</div><p>"+note+'</p><div class="kp"><b>Five kinds of meeting</b><div class="mt">'+MTYPES.map(function(m){
+    var L=GUESTS.filter(function(g){return g.Status!=="Declined"&&m.f(g)}).sort(function(x,y){return rank(x)-rank(y)});
+    return '<div class="mtype'+(L.length?"":" gap")+'"><h5>'+m.t+"<span>"+L.length+"</span></h5><p>"+m.why+"</p><p><b>Result:</b> "+m.out+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+"</ul>"+(L.length>4?"<small>"+(L.length-4)+" more in the guest list</small>":""):"<small>"+(m.none||"No one on the list yet.")+"</small>")+"</div>"}).join("")+"</div></div>";
+  if(scroll)el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
 function showS(id,scroll){
   var x=S[id];if(!x)return;
   [].forEach.call(document.querySelectorAll("button.ev"),function(b){b.classList.toggle("sel",b.dataset.s===id)});
@@ -770,8 +800,9 @@ function renderProgram(G){
       var off=d[2].every(function(e){return e[0]==="free"||e[0]==="tw"});
       return '<div class="day'+(off?" off":"")+(d[2].length===1&&d[2][0][1]==="Free"?" nil":"")+'" style="--n:'+d[2].length+'"><h4><span>'+d[0]+"</span><b>June "+d[1]+"</b></h4>"+d[2].map(function(e){
         if(e[0]==="s"){var x=S[e[1]];return '<button class="ev '+(LAUHOST[e[1]]?"lau":"cohort")+'" data-s="'+e[1]+'">'+esc(x.t)+(SHORT[e[1]]?'<br><span class="need">'+esc(SHORT[e[1]])+"</span>":"")+"</button>"}
+        if(e[0]==="meet")return '<button class="ev meet" data-s="meet" data-t="'+esc(e[1])+'" data-d="'+d[0]+" June "+d[1]+'">'+esc(e[1])+"</button>";
         return '<div class="ev '+e[0]+'">'+esc(e[1])+"</div>"}).join("")+"</div>"}).join("")+"</div>"}).join("");
-  $("#cal").addEventListener("click",function(e){var b=e.target.closest("button.ev");if(b)showS(b.dataset.s,true)});
+  $("#cal").addEventListener("click",function(e){var b=e.target.closest("button.ev");if(!b)return;if(b.dataset.s==="meet")showMeet(b,true);else showS(b.dataset.s,true)});
   showS("show",false);
   function tagged(role){return G.filter(function(g){return (g["Role(s)"]||"").split(/\s*,\s*/).indexOf(role)>=0})}
   var FLAT=[];SLOTS.forEach(function(g){g.items.forEach(function(x){x.dueD=D(x.due||g.due);x.c=x.role&&!x.noTag?tagged(x.role):[];FLAT.push(x)})});
