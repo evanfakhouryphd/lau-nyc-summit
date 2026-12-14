@@ -397,7 +397,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
       <div>
         <div class="k">Lebanese American University · June 2027</div>
         <h1>SUMMIT<br><span>New York</span></h1>
-        <p>An LAU program run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. This is the team board for the program, the guest list and the Global Bridge pipeline.</p>
+        <p>LAU Engine, in collaboration with the Debbane Enterprise Hub, New York.</p>
       </div>
       <form id="gf" autocomplete="off">
         <h2>Team access</h2>
@@ -421,7 +421,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
         <div>
           <div class="k">Lebanese American University · June 8 to 22, 2027 (tentative)</div>
           <h1>SUMMIT <span>New York</span></h1>
-          <p class="sub">Run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. One page for everyone working on the program: where we are, the New York program, what to fill, who leads, the people and the startups.</p>
+          <p class="sub">LAU Engine, in collaboration with the Debbane Enterprise Hub, New York.</p>
         </div>
         <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>slots filled</span></div></div>
       </div>
@@ -429,9 +429,8 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
   </header>
   <div class="navbar"><div class="wrap"><nav id="nav" role="tablist"></nav></div></div>
   <main class="wrap">
-    <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Who can help</button><button data-j="b-fill">To fill</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
+    <section id="s-program"><div class="jump" role="tablist"><button data-j="b-now">Now</button><button data-j="b-weeks">Program</button><button data-j="b-help">Contributors</button><button data-j="b-fill">To fill</button><button data-j="b-team">Leads</button></div><div class="bsec" id="b-now">
   <h2>Where we are</h2>
-  <p class="lead">Drag the marker along the timeline to see what comes due next at any date. Only the next steps are listed.</p>
   <div class="nowcard">
     <div><div class="k" id="now-k">Today</div><h3 id="now-title"></h3><p id="now-why"></p></div>
     <div class="nowstats"><div><b id="ns-days">0</b><span>days to arrival</span></div><div><b id="ns-due">0</b><span>due within 30 days</span></div><div><b id="ns-behind">0</b><span id="ns-behind-l">overdue</span></div></div>
@@ -449,7 +448,6 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 
 <div class="bsec" id="b-weeks">
   <h2>The New York program: June 8 to 22</h2>
-  <p class="lead">Every session is a card. Select a card with a lime tag to see why it exists, how it runs and who has to be recruited for it. Mornings are kept for each founder's own booked meetings.</p>
   <div class="legend"><span style="--c:#EEF1F0">Founder's booked meetings</span><span style="--c:#E6F4EF">Cohort session</span><span style="--c:#006751">Event LAU hosts</span><span style="--c:#DDF4EF">Tech Week events</span><span style="--c:#C5E86C">People to recruit</span></div>
   <div id="cal"></div>
   <div class="detail" id="detail" aria-live="polite"></div>
@@ -457,35 +455,30 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 
 
 <div class="bsec" id="b-help">
-  <h2>Who can help with what</h2>
-  <p class="lead">The people on the guest list, grouped by what the program needs from them. Each card shows the first names to approach. Open the full group to see why each person, and what to ask.</p>
+  <h2>Contributors by program need</h2>
   <div class="needs" id="helpbox"></div>
 </div>
 
 
 <div class="bsec" id="b-fill">
   <h2>What to fill</h2>
-  <p class="lead">Only what to work on now is open. Select a later group to open it, or a row to see what it is for and who could fill it.</p>
   <div class="ctl"><span class="cl">Show the queue as of</span><span class="asof"></span></div>
   <div class="ctl"><span class="cl">Lead</span><span id="fill-leads"></span><button type="button" class="chip" id="fill-empty" aria-pressed="false">Nobody on the list yet</button></div>
   <div class="qstats" id="fillstats"></div>
   <div id="fillbox"></div>
-  <p class="note">First edition: start with who LAU already knows and who they can introduce. "On the list" counts people in the guest list tagged with a matching role, read from the master workbook each morning. Nobody is confirmed yet.</p>
 </div>
 
 
 <div class="bsec" id="b-team">
   <h2>Who leads what</h2>
-  <p class="lead">Ordered by who has the nearest deadline. Select a lead to see what they own. Leads marked "to appoint" are open roles.</p>
   <div class="ctl"><span class="cl">Show the workload as of</span><span class="asof"></span></div>
   <div id="teambox"></div>
-  <p class="note">Statuses and leads on this board are a first proposal dated December 14, 2026. Tell Evan what has moved and the board is updated.</p>
 </div>
 </section>
     <section id="s-guests"></section>
     <section id="s-pipeline"></section>
   </main>
-  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York is a Lebanese American University program, run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. This is a read-only page for the SUMMIT teams. Each person on the guest list has one relationship owner, and only the owner makes contact. The guest list and the pipeline come from the master Excel workbook and update here each morning. <a href="#" id="lock">Lock this page</a></p></div></footer>
+  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York. Lebanese American University: LAU Engine, in collaboration with the Debbane Enterprise Hub, New York. Only the relationship owner contacts a guest. <a href="#" id="lock">Lock this page</a></p></div></footer>
 </div>
 
 <script>
@@ -541,7 +534,7 @@ var MILES=[
  {d:"2026-12-18",k:"step",t:"Agree the shell",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by LAU Engine and the Debbane Enterprise Hub.",done:"Kick-off call held with the Debbane Enterprise Hub; June 8 to 22 confirmed with the VP; this page shared with every team"},
  {d:"2026-12-22",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and how much goes to events and travel. Meeting booking stays in house with the Debbane Enterprise Hub.",done:"Travel and housing policy written; budget split between events and travel"},
  {d:"2027-01-08",k:"step",t:"Choose the sector focus",lead:"Evan",why:"Shared sessions only work for everyone if the cohort shares a sector.",done:"Open cohort, or one to two sectors, decided"},
- {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
+ {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, LAU Engine team",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
  {d:"2027-01-29",k:"step",t:"Name who at the Debbane Enterprise Hub books the meetings and who runs the events",lead:"Debbane Enterprise Hub Director, with Evan",why:"Booking 48 meetings by mid-April needs ten weeks of lead time and protected hours each week.",done:"Named people on the Debbane Enterprise Hub team, with agreed hours and the target of six booked meetings per founder"},
  {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"Debbane Enterprise Hub",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
  {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, Debbane Enterprise Hub Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
@@ -551,7 +544,7 @@ var MILES=[
  {d:"2027-04-09",k:"gate",t:"Submit the Tech Week event",lead:"Event lead",why:"Estimated date: the 2025 deadline fell about eight weeks before Tech Week. Recheck when submissions open.",done:"Showcase submitted with the co-host"},
  {d:"2027-04-15",k:"step",t:"Go or no-go: freeze the meeting grid",lead:"Debbane Enterprise Hub team, Evan",why:"A founder flies only with six meetings booked and a visa in hand or in reach.",done:"Final eight confirmed; reserves told; flights booked"},
  {d:"2027-05-28",k:"gate",t:"Ready to fly",lead:"Evan",why:"Teaching happens before the flight, so New York time goes to meetings.",done:"Three online sessions and a first online pitch calibration done; US-format deck and one-page brief per founder"},
- {d:"2027-06-07",k:"trip",t:"Arrival in New York",lead:"Coordinator",why:"The program starts Tuesday June 8, the second day of Tech Week.",done:"Everyone checked in at one hotel"},
+ {d:"2027-06-07",k:"trip",t:"Arrival in New York",lead:"LAU Engine team",why:"The program starts Tuesday June 8, the second day of Tech Week.",done:"Everyone checked in at one hotel"},
  {d:"2027-06-10",k:"trip",t:"LAU Tech Week showcase",lead:"Event lead",why:"The cohort's first public room, early enough to follow up.",done:"Five follow-ups per founder"},
  {d:"2027-06-22",k:"trip",t:"Close-out",lead:"Evan",why:"Every live opportunity gets an owner and a date before the flight home.",done:"Signed 90-day plan per founder"},
  {d:"2027-06-22",k:"trip",t:"LAU Velocity",lead:"Event lead, Advancement",why:"The closing night, with the President in New York from June 21.",done:"New supporters signed up on the night"}
@@ -599,7 +592,7 @@ var LAUHOST={show:1,vel:1};
 var SHORT={calib:"3 panelists",hosts:"8 hosts",clinic:"IP firm, 1 lawyer, bank",show:"Co-host, panel, 100 guests",lunch:"1 guest founder",buyer:"Host, 4 to 5 buyers",office:"6 to 8 investors",ops:"12 to 16 operators",visit:"1 host startup",dinner:"Host, 6 to 8 guests",desk:"2 law firms",vel:"Headline guest, venue",close:""};
 var SLOTS=[
  {due:"2027-02-05",w:"Lock by early February: partner firms",items:[
-  {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked. The only legal partner."},
+  {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Amster, Rothstein & Ebenstein, New York, through Charles Achkar. LAU's legal partner in New York and the only legal partner for SUMMIT."},
   {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
   {t:"Startup bank",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"clinic"},
   {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, Debbane Enterprise Hub Director",s:"show"},
@@ -622,17 +615,17 @@ var SLOTS=[
   {t:"Meetings booked before travel (6 per founder)",need:48,got:0,note:"Booking opens on February 26, once each founder has a target list of 20 names. The largest single job on the board.",lead:"Debbane Enterprise Hub team",s:null}]}
 ];
 var TEAM=[
- {id:"evan",n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
+ {id:"evan",n:"Evan, Director of LAU Engine",loc:"Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
  {id:"dir",n:"Debbane Enterprise Hub Director",loc:"LAU New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
  {id:"jul",n:"Julius, Assistant Director, Debbane Enterprise Hub",loc:"LAU New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
  {id:"team",n:"Debbane Enterprise Hub team: meeting booking",loc:"LAU New York · person to name",d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
  {id:"event",n:"Event lead",loc:"LAU New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
  {id:"adv",n:"Advancement Office",loc:"Beirut and New York",d:["Dinner host and headline guest","Sponsors","Trustee and donor names"]},
  {id:"alum",n:"Alumni Office",loc:"Beirut and New York",d:["Eight New York hosts","Operators for the roundtable","Scaled alumni startup to visit"]},
- {id:"coord",n:"Coordinator",loc:"LAU Engine",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
+ {id:"coord",n:"LAU Engine team",loc:"Beirut and Byblos",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
 ];
 
-var LEADS=[["evan","Evan",/Evan/],["dir","Hub Director",/Hub Director|^Debbane Enterprise Hub$/],["jul","Julius",/Julius/],["team","Hub team",/Hub team/],["event","Event lead",/Event lead/],["adv","Advancement",/Advancement/],["alum","Alumni Office",/Alumni/],["coord","Coordinator",/Coordinator/]];
+var LEADS=[["evan","Evan",/Evan/],["dir","Hub Director",/Hub Director|^Debbane Enterprise Hub$/],["jul","Julius",/Julius/],["team","Hub team",/Hub team/],["event","Event lead",/Event lead/],["adv","Advancement",/Advancement/],["alum","Alumni Office",/Alumni/],["coord","LAU Engine team",/LAU Engine team/]];
 var ASOF=[["Today",null],["End of January","2027-01-31"],["End of February","2027-02-28"],["End of March","2027-03-31"],["End of April","2027-04-30"],["End of May","2027-05-31"]];
 function D(x){return new Date(x+"T12:00:00")}
 var START=D("2026-12-01"),END=D("2027-06-30"),ARRIVE=D("2027-06-07"),LEAVE=D("2027-06-23");
@@ -734,8 +727,8 @@ function renderProgram(G){
         if(o){
           ex='<div class="qx">'+(x.note?"<p>"+esc(x.note)+"</p>":"")+(x.s?"<p><b>For:</b> "+esc(S[x.s].t)+", "+esc(S[x.s].when)+". "+esc(S[x.s].why)+"</p>":"");
           if(x.role&&!x.noTag){ex+="<h5>On the guest list with the role “"+esc(x.role)+"” ("+cn+")</h5>";
-            ex+=cn?'<ul class="cands">'+x.c.slice(0,12).map(function(g){return "<li><b>"+esc(g.Name)+"</b> <small>"+esc(g["Organization and role"]||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"No status")+"</small></li>"}).join("")+"</ul>"+(cn>12?"<p><small>and "+(cn-12)+" more in the guest list.</small></p>":""):"<p>Nobody carries this role yet. Give people this role in the master workbook and they appear here after the next morning refresh.</p>"}
-          else if(x.noTag)ex+="<p>The workbook has no role for this group yet. Add one and tag the people, and they are counted here.</p>";
+            ex+=cn?'<ul class="cands">'+x.c.slice(0,12).map(function(g){return "<li><b>"+esc(g.Name)+"</b> <small>"+esc(g["Organization and role"]||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"No status")+"</small></li>"}).join("")+"</ul>"+(cn>12?"<p><small>and "+(cn-12)+" more in the guest list.</small></p>":""):"<p>No one on the guest list has this role yet.</p>"}
+          else if(x.noTag)ex+="<p>No matching role in the workbook yet.</p>";
           ex+='<div class="act">'+(x.s?'<button type="button" class="chip" data-s="'+x.s+'">See the session in the program</button>':"")+"</div></div>"}
         return '<li class="q '+x.b[0]+(o?" open":"")+'"><button type="button" class="qrow" data-i="'+x.i+'" aria-expanded="'+o+'"><span class="rk">'+x.rk+'</span><span class="qb"><b>'+esc(x.t)+"</b><small>Lead: "+esc(x.lead)+(cl?" · "+cl:"")+'</small></span><span class="qn">'+x.got+" / "+x.need+"<small>confirmed</small></span>"+'<span class="qd"><b>Lock by '+fd(x.dueD)+'</b><span class="pill '+x.b[0]+'">'+x.b[1]+'</span></span><i class="cv"></i></button>'+ex+"</li>"}).join("")+"</ol>")}).join("");
     $("#fillbox").innerHTML=h||'<p class="note">Nothing matches these filters.</p>';
@@ -784,7 +777,7 @@ function renderProgram(G){
   var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4};
   $("#helpbox").innerHTML=NEEDS.map(function(n){
     var L=G.filter(function(g){return (g["Program use"]||"").split(/\s*,\s*/).indexOf(n[0])>=0}).sort(function(a,b){return (PR[a.Priority]==null?3:PR[a.Priority])-(PR[b.Priority]==null?3:PR[b.Priority])||(ST[a.Status]==null?5:ST[a.Status])-(ST[b.Status]==null?5:ST[b.Status])});
-    return '<div class="ncard'+(L.length?"":" gap")+'"><h4>'+n[1]+"<span>"+L.length+"</span></h4><p>"+n[2]+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><b>"+esc(g.Name)+"</b><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+'</ul><button type="button" class="chip" data-use="'+esc(n[0])+'">See all '+L.length+" and what to ask</button>":"<ul><li><b>Nobody on the guest list yet</b><small>Route: Amster, Rothstein &amp; Ebenstein through Charles Achkar for IP, and one startup lawyer introduced by them, LebNet or LIFE.</small></li></ul>")+"</div>"}).join("");
+    return '<div class="ncard'+(L.length?"":" gap")+'"><h4>'+n[1]+"<span>"+L.length+"</span></h4><p>"+n[2]+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><b>"+esc(g.Name)+"</b><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+'</ul><button type="button" class="chip" data-use="'+esc(n[0])+'">View all '+L.length+"</button>":"<ul><li><b>No one on the guest list yet</b></li></ul>")+"</div>"}).join("");
   $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
 }
 /* ---------- render ---------- */
@@ -799,10 +792,10 @@ function render(){
 
   /* guests */
   var TG=table("#s-guests",G,{
-    add:{list:"guests",btn:"Add a person",title:"Add a person to the guest list",sub:"Anyone with the team passcode can add a name. It shows on this page at once and is written into the Excel workbook the next morning.",
+    add:{list:"guests",btn:"Add a person",title:"Add a person to the guest list",sub:"New entries are added to the Excel workbook the next morning.",
       dupe:function(v){return G.some(function(o){return (o.Name||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
-    title:"Guest list",lead:"One row per person or organization SUMMIT wants in New York. Select a row for contact details, next step and notes.",
+    title:"Guest list",lead:"",
     search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
     filters:[["Program use","Any use in the program",true],["Category","All categories"],["Status","All statuses"],["Relationship owner","All owners"],["Priority","All priorities"]],
     head:["Name","Category","Status","Owner","Priority","Use in the program","Location"],
@@ -812,10 +805,10 @@ function render(){
 
   /* pipeline */
   var TP=table("#s-pipeline",P,{
-    add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"Anyone with the team passcode can add a startup. It shows on this page at once and is written into the Excel workbook the next morning.",
+    add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"New entries are added to the Excel workbook the next morning.",
       dupe:function(v){return P.some(function(o){return (o.Company||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Company","text","req"],["Founder(s)","text"],["Email","email"],["Website","text"],["What it does","text","","",1],["LAU alumnus","select"],["Fit","select"],["Status","select","","To research"],["Notes","area"]]},
-    title:"Global Bridge pipeline",lead:"Startups with Lebanese founders that could apply to Global Bridge at their current stage. Filter by LAU alumnus to see LAU-founded companies first.",
+    title:"Global Bridge pipeline",lead:"",
     search:function(o){return [o.Company,o["Founder(s)"],o["What it does"],o["Based in"],o.Education,o.Notes,o["Stage and funding"],o.Email].join(" ")},
     filters:[["LAU alumnus","LAU or not"],["Fit","Any fit"],["Status","All statuses"]],
     head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
@@ -832,7 +825,7 @@ function render(){
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
 function table(sel,list,c){
   var el=$(sel);
-  el.innerHTML='<div class="headrow"><div><h2>'+c.title+'</h2><p class="lead">'+c.lead+'</p></div>'+(c.add?'<button type="button" class="addbtn">+ '+c.add.btn+"</button>":"")+'</div><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
+  el.innerHTML='<div class="headrow"><div><h2>'+c.title+"</h2>"+(c.lead?'<p class="lead">'+c.lead+"</p>":"")+"</div>"+(c.add?'<button type="button" class="addbtn">+ '+c.add.btn+"</button>":"")+'</div><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
     c.filters.map(function(f,i){return '<select data-i="'+i+'" aria-label="'+esc(f[0])+'">'+opts(f[1],uniq(list,f[0],f[2]))+"</select>"}).join("")+
     '<button type="button">Clear</button></div><div class="count"></div><div class="tbl"><table class="d"><thead><tr>'+c.head.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody></tbody></table></div>";
   var q=$("input",el),sels=[].slice.call(el.querySelectorAll("select")),tb=$("tbody",el),openI=-1;
@@ -842,7 +835,7 @@ function table(sel,list,c){
       if(term&&c.search(o).toLowerCase().indexOf(term)<0)return;
       for(var k=0;k<sels.length;k++){var v=sels[k].value,f=c.filters[k];if(!v)continue;var cur=o[f[0]]||"Unassigned";if(f[2]?cur.split(/\s*,\s*/).indexOf(v)<0:cur!==v)return}
       n++;out+='<tr class="r'+(i===openI?" open":"")+(o._new?" isnew":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
-      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". It goes into the Excel workbook at the next morning refresh; the remaining fields are filled in there.</p>":"")+c.detail(o)+"</td></tr>";
+      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". Not yet in the Excel workbook.</p>":"")+c.detail(o)+"</td></tr>";
     });
     tb.innerHTML=out||'<tr><td colspan="'+c.head.length+'" class="s" style="padding:24px">Nothing matches these filters.</td></tr>';
     $(".count",el).textContent=n+" of "+list.length+" shown";
@@ -866,7 +859,7 @@ async function api(fn,body){
 }
 function fromEntry(e){var o={};for(var k in e.data)o[k]=e.data[k];o._new={by:e.added_by,at:e.created_at||""};return o}
 function toast(t){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}
-var CH={guests:{Category:["Investor","Founder","Executive","Corporate","University","Ecosystem organization","Diaspora network","Media"],Status:["To research","To approach","Approached","Interested","Confirmed","Declined"],"Relationship owner":["Evan","Michael","Barbar","Advancement","Alumni","Other","Elie Badr","President's cabinet","Julius"]},
+var CH={guests:{Category:["Investor","Founder","Executive","Corporate","University","Ecosystem organization","Diaspora network","Media"],Status:["To research","To approach","Approached","Interested","Confirmed","Declined"],"Relationship owner":["Evan","Michael","Barbar","Advancement","Alumni","Other","President's cabinet","Julius"]},
         pipeline:{"LAU alumnus":["LAU","Not LAU","Not known"],Fit:["Strong","Possible","Confirm stage","Not a fit"],Status:["To research","To approach","Invited","Applied","Accepted","Declined"]}};
 function choices(list,col){var c=DATA.choices&&DATA.choices[list]&&DATA.choices[list][col];return c&&c.length?c:CH[list][col]}
 function addForm(a,done){
@@ -891,7 +884,7 @@ function addForm(a,done){
     if(by.value.trim().length<2){err.textContent="Enter your name so the team knows who added this.";return}
     if(a.dupe(data[first])&&!d.dataset.ok){d.dataset.ok=1;err.textContent="\u201C"+data[first]+"\u201D is already on the list. Select Add again to add it anyway.";return}
     sub.disabled=true;err.textContent="";
-    try{var r=await api("summit_add",{p_list:a.list,p_by:by.value.trim(),p_data:data});store("summit-hub-name",by.value.trim());done(fromEntry(r));close();toast("Added. It shows here now and goes into the Excel workbook tomorrow morning.")}
+    try{var r=await api("summit_add",{p_list:a.list,p_by:by.value.trim(),p_data:data});store("summit-hub-name",by.value.trim());done(fromEntry(r));close();toast("Added. It will be in the Excel workbook tomorrow morning.")}
     catch(x){err.textContent=x.message;sub.disabled=false}
   });
   d.showModal();$("[data-k]",d).focus();
