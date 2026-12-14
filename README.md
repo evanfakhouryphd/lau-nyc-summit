@@ -1,6 +1,6 @@
-# LAU SUMMIT New York: Team Hub
+# LAU SUMMIT New York: Team Board
 
-One page for the SUMMIT teams, hosted on Vercel from the `public/` folder: the program board, the guest list, the Global Bridge pipeline and the reference documents.
+LAU SUMMIT New York is a Lebanese American University program, run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. This is one page for the SUMMIT teams, hosted on Vercel from the `public/` folder: the program board, the guest list and the Global Bridge pipeline.
 
 - `public/index.html` is the page. `public/lists.enc.json` holds the list data, encrypted with the team passcode (AES-256-GCM). The passcode is not stored in this repository.
 - `public/meta.json` records what the data was built from, so a refresh can tell whether anything changed.

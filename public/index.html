@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>LAU SUMMIT New York: Team Hub</title>
-<meta name="claude:search" content="A read-only team hub for a university startup immersion program in New York. After entering a team passcode, a viewer sees a program board (timeline, program calendar, slots to fill, leads), a searchable guest list and a startup pipeline across three tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
+<title>LAU SUMMIT New York: Team Board</title>
+<meta name="claude:search" content="A read-only team board for a university startup immersion program in New York. After entering a team passcode, a viewer sees a program board (timeline, program calendar, slots to fill, leads), a searchable guest list and a startup pipeline across three tabs. LAU dark green header with the university logo, white cards, filterable tables with expandable rows. Also called a shared master page or program portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
 <style>
@@ -296,15 +296,15 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
     <img class="logo" src="lau-logo-white.png" alt="LAU, Lebanese American University">
     <div class="mid">
       <div>
-        <div class="k">LAU Engine and LAU New York · June 2027</div>
+        <div class="k">Lebanese American University · June 2027</div>
         <h1>SUMMIT<br><span>New York</span></h1>
-        <p>The team hub for the program, the guest list and the Global Bridge pipeline.</p>
+        <p>An LAU program run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. This is the team board for the program, the guest list and the Global Bridge pipeline.</p>
       </div>
       <form id="gf" autocomplete="off">
         <h2>Team access</h2>
-        <p>Enter the team passcode to open the hub.</p>
+        <p>Enter the team passcode to open the board.</p>
         <input id="pw" type="password" placeholder="Passcode" aria-label="Passcode" autofocus>
-        <button type="submit">Open the hub</button>
+        <button type="submit">Open the board</button>
         <div class="err" id="err" role="alert"></div>
       </form>
     </div>
@@ -316,13 +316,13 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
     <div class="wrap">
       <div class="top">
         <img class="logo" src="lau-logo-white.png" alt="LAU, Lebanese American University">
-        <div class="upd"><b>Team hub</b><br><span id="upd"></span></div>
+        <div class="upd"><b>Team board</b><br><span id="upd"></span></div>
       </div>
       <div class="hero hrow">
         <div>
-          <div class="k">LAU Engine and LAU New York · June 8 to 22, 2027 (tentative)</div>
+          <div class="k">Lebanese American University · June 8 to 22, 2027 (tentative)</div>
           <h1>SUMMIT <span>New York</span></h1>
-          <p class="sub">One page for everyone working on the program: where we are, the New York program, what to fill, who leads, the people and the startups.</p>
+          <p class="sub">Run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. One page for everyone working on the program: where we are, the New York program, what to fill, who leads, the people and the startups.</p>
         </div>
         <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>slots filled</span></div></div>
       </div>
@@ -373,7 +373,7 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
     <section id="s-guests"></section>
     <section id="s-pipeline"></section>
   </main>
-  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>A read-only page for the SUMMIT teams. Each person on the guest list has one relationship owner, and only the owner makes contact. The guest list and the pipeline come from the master Excel workbook and update here each morning. <a href="#" id="lock">Lock this page</a></p></div></footer>
+  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York is a Lebanese American University program, run by LAU Engine in collaboration with the Debbane Enterprise Hub in New York. This is a read-only page for the SUMMIT teams. Each person on the guest list has one relationship owner, and only the owner makes contact. The guest list and the pipeline come from the master Excel workbook and update here each morning. <a href="#" id="lock">Lock this page</a></p></div></footer>
 </div>
 
 <script>
@@ -405,7 +405,7 @@ async function open(pass,silent){
     render();
   }catch(e){
     store("summit-hub-pass",null);
-    if(!silent)err.textContent=e.message==="load"?"The hub could not load its data. Try again in a minute.":"That passcode did not work.";
+    if(!silent)err.textContent=e.message==="load"?"The board could not load its data. Try again in a minute.":"That passcode did not work.";
   }
 }
 $("#gf").addEventListener("submit",function(e){e.preventDefault();open($("#pw").value.trim())});
@@ -426,18 +426,18 @@ function uniq(list,key,split){return tally(list,key,split).map(function(x){retur
 
 /* ---------- data: edit here ---------- */
 var MILES=[
- {d:"2026-12-18",k:"step",t:"Agree the shell",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by Beirut and New York.",done:"Kick-off call held with LAU New York; June 8 to 22 confirmed with the VP; this page shared with every team"},
- {d:"2026-12-22",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and how much goes to events and travel. Meeting booking stays in house with LAU New York.",done:"Travel and housing policy written; budget split between events and travel"},
+ {d:"2026-12-18",k:"step",t:"Agree the shell",lead:"Evan",s:"doing",why:"Nothing can be booked or pitched to a partner until the dates, phases and day structure are agreed by LAU Engine and the Debbane Enterprise Hub.",done:"Kick-off call held with the Debbane Enterprise Hub; June 8 to 22 confirmed with the VP; this page shared with every team"},
+ {d:"2026-12-22",k:"step",t:"Decide who pays and the budget split",lead:"Evan with the VP",why:"It sets the cohort size and how much goes to events and travel. Meeting booking stays in house with the Debbane Enterprise Hub.",done:"Travel and housing policy written; budget split between events and travel"},
  {d:"2027-01-08",k:"step",t:"Choose the sector focus",lead:"Evan",why:"Shared sessions only work for everyone if the cohort shares a sector.",done:"Open cohort, or one to two sectors, decided"},
  {d:"2027-01-22",k:"gate",t:"Provisional selection and visa applications",lead:"Evan, Coordinator",why:"US visas are the longest lead-time item for Lebanese passport holders.",done:"Four or five companies chosen with one objective each; visa applications filed"},
- {d:"2027-01-29",k:"step",t:"Name who in LAU New York books the meetings and who runs the events",lead:"LAU New York Director, with Evan",why:"Booking 48 meetings by mid-April needs ten weeks of lead time and protected hours each week.",done:"Named people on the LAU New York team, with agreed hours and the target of six booked meetings per founder"},
- {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"LAU New York",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
- {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, LAU New York Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
- {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"LAU New York team",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
- {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"LAU New York team, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
+ {d:"2027-01-29",k:"step",t:"Name who at the Debbane Enterprise Hub books the meetings and who runs the events",lead:"Debbane Enterprise Hub Director, with Evan",why:"Booking 48 meetings by mid-April needs ten weeks of lead time and protected hours each week.",done:"Named people on the Debbane Enterprise Hub team, with agreed hours and the target of six booked meetings per founder"},
+ {d:"2027-01-29",k:"step",t:"Hold venues, rooms and the hotel block",lead:"Debbane Enterprise Hub",why:"Venues and rooms run out first.",done:"Velocity venue held for June 22; LAU New York rooms reserved; hotel quotes in"},
+ {d:"2027-02-05",k:"step",t:"Confirm the partners: IP law firm, bank, Tech Week co-host",lead:"Evan, Debbane Enterprise Hub Director",why:"Each takes weeks to approve internally, and the co-host is needed for the Tech Week submission. Start with existing relationships and the introductions they can make.",done:"Three written commitments, starting with the firms LAU already knows"},
+ {d:"2027-02-26",k:"gate",t:"Target list per founder",lead:"Debbane Enterprise Hub team",why:"Meetings are booked against names, not categories.",done:"20 named targets per founder; first introduction requests sent"},
+ {d:"2027-02-26",k:"step",t:"Confirm hosts of the three set pieces",lead:"Debbane Enterprise Hub team, Advancement",why:"A host commits a room and a date, and the guests follow the host.",done:"Buyer afternoon, startup visit and investor dinner each have a host"},
  {d:"2027-04-09",k:"step",t:"Recruit people for the group sessions",lead:"Each relationship owner",why:"The right people depend on which founders travel and what each one needs.",done:"Panelists, investors, operators, lunch guest and New York hosts confirmed"},
  {d:"2027-04-09",k:"gate",t:"Submit the Tech Week event",lead:"Event lead",why:"Estimated date: the 2025 deadline fell about eight weeks before Tech Week. Recheck when submissions open.",done:"Showcase submitted with the co-host"},
- {d:"2027-04-15",k:"step",t:"Go or no-go: freeze the meeting grid",lead:"LAU New York team, Evan",why:"A founder flies only with six meetings booked and a visa in hand or in reach.",done:"Final eight confirmed; reserves told; flights booked"},
+ {d:"2027-04-15",k:"step",t:"Go or no-go: freeze the meeting grid",lead:"Debbane Enterprise Hub team, Evan",why:"A founder flies only with six meetings booked and a visa in hand or in reach.",done:"Final eight confirmed; reserves told; flights booked"},
  {d:"2027-05-28",k:"gate",t:"Ready to fly",lead:"Evan",why:"Teaching happens before the flight, so New York time goes to meetings.",done:"Three online sessions and a first online pitch calibration done; US-format deck and one-page brief per founder"},
  {d:"2027-06-07",k:"trip",t:"Arrival in New York",lead:"Coordinator",why:"The program starts Tuesday June 8, the second day of Tech Week.",done:"Everyone checked in at one hotel"},
  {d:"2027-06-10",k:"trip",t:"LAU Tech Week showcase",lead:"Event lead",why:"The cohort's first public room, early enough to follow up.",done:"Five follow-ups per founder"},
@@ -445,18 +445,18 @@ var MILES=[
  {d:"2027-06-22",k:"trip",t:"LAU Velocity",lead:"Event lead, Advancement",why:"The closing night, with the President in New York from June 21.",done:"New supporters signed up on the night"}
 ];
 var S={
- calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, LAU New York Assistant Director"},
+ calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, Assistant Director, Debbane Enterprise Hub"},
  hosts:{t:"Welcome dinner and New York hosts",when:"Tue June 8, evening",why:"Each founder needs one local person on their side for the whole trip.",how:"Dinner at or near LAU New York. Each founder is seated with their host.",out:"One host per founder",need:"8 hosts from the alumni and diaspora community",lead:"Alumni Office"},
- clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (protecting IP in the US; company setup and contracts), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 startup lawyer for the setup briefing, introduced by the IP firm or the alumni network; 1 bank with a startup desk",lead:"LAU New York Director"},
+ clinic:{t:"US setup clinic",when:"Tue June 8, afternoon",why:"Entity structure, contracts, IP and banking stall pilots and rounds if left open.",how:"Two short briefings (protecting IP in the US; company setup and contracts), then 20-minute private slots with the lawyers and a banker.",out:"A checklist per company",need:"1 IP firm (candidate: Amster, Rothstein & Ebenstein, through Charles Achkar); 1 startup lawyer for the setup briefing, introduced by the IP firm or the alumni network; 1 bank with a startup desk",lead:"Debbane Enterprise Hub Director"},
  show:{t:"LAU Tech Week showcase",when:"Thu June 10, 17:30 to 20:30",why:"A room LAU controls inside Tech Week, with seven working days left to meet its contacts again.",how:"20-minute panel, 10 minutes of questions, eight 2-minute pitches, reception.",out:"Guest list captured; five follow-ups per founder",need:"1 venture co-host, 1 sponsor, 1 moderator, 3 panelists, about 100 guests",lead:"Event lead, with Evan on the co-host"},
  lunch:{t:"Founder lunch",when:"Wed June 9, midday",why:"Founders learn most from someone two years ahead on the same road.",how:"One guest, one question (how the first US customers were won), no slides, 90 minutes.",out:"One practice each founder will copy",need:"1 Lebanese founder who built a US business",lead:"Evan"},
- buyer:{t:"Buyer afternoon",when:"Mon June 14, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"LAU New York team"},
- office:{t:"Investor office hours",when:"Tue June 15, morning",why:"A fast, low-pressure read on fit before any formal pitch.",how:"Investors come to LAU New York. 25-minute slots, four per founder. Feedback, not a contest.",out:"Which investors want a second meeting",need:"6 to 8 investors: seed and Series A funds, angels, venture arms",lead:"LAU New York team, with Evan"},
+ buyer:{t:"Buyer afternoon",when:"Mon June 14, afternoon",why:"Founders rarely hear how a large company decides to buy. Buyer feedback fixes price and pilot terms before investors are met.",how:"Host explains its buying process for an hour. Each founder then gets 5 minutes and 10 minutes of direct feedback.",out:"Sharper pilot offer; the right internal owner named",need:"1 host company; 4 to 5 buyers and channel partners",lead:"Debbane Enterprise Hub team"},
+ office:{t:"Investor office hours",when:"Tue June 15, morning",why:"A fast, low-pressure read on fit before any formal pitch.",how:"Investors come to LAU New York. 25-minute slots, four per founder. Feedback, not a contest.",out:"Which investors want a second meeting",need:"6 to 8 investors: seed and Series A funds, angels, venture arms",lead:"Debbane Enterprise Hub team, with Evan"},
  review:{t:"Midpoint review",when:"Thu June 17, midday",why:"Turns ten days of contacts into a ranked list for the final two days.",how:"Each founder reports meetings held, live opportunities and ten follow-ups to book.",out:"Meeting grid for June 21 and 22",need:"Nobody external",lead:"Evan"},
- ops:{t:"Operator roundtable",when:"Wed June 16, afternoon",why:"By week 2 each founder knows the real blocker: pricing, a first US hire, a sales channel.",how:"Each founder names one blocker in advance and rotates through 15-minute talks with the four most relevant operators. Drinks after.",out:"A fix or a referral per blocker; new advisers",need:"12 to 16 operators: heads of sales, partnerships, finance, people, product",lead:"Alumni Office, with the LAU New York team"},
+ ops:{t:"Operator roundtable",when:"Wed June 16, afternoon",why:"By week 2 each founder knows the real blocker: pricing, a first US hire, a sales channel.",how:"Each founder names one blocker in advance and rotates through 15-minute talks with the four most relevant operators. Drinks after.",out:"A fix or a referral per blocker; new advisers",need:"12 to 16 operators: heads of sales, partnerships, finance, people, product",lead:"Alumni Office, with the Debbane Enterprise Hub team"},
  visit:{t:"Scaled startup visit",when:"Thu June 17, afternoon",why:"Seeing how a diaspora founder hired, sold and raised in the US makes it concrete.",how:"Two hours at the company's office with the founder and two team leads.",out:"A contact inside a company one stage ahead",need:"1 scaled startup founded by an alumnus or diaspora founder",lead:"Alumni Office"},
- dinner:{t:"Investor dinner",when:"Mon June 21, evening",why:"Relationships with investors form at a table more than in a pitch.",how:"14 to 16 people seated by fit, at a private home or club. No presentations.",out:"Second-meeting commitments",need:"1 dinner host; 6 to 8 investors or senior executives",lead:"Advancement on the host, LAU New York team on the guests"},
- desk:{t:"Deal desk",when:"Mon June 21, afternoon",why:"Live terms need a lawyer's eye before founders leave.",how:"Private slots with the clinic's lawyers: the corporate firm on term sheets and pilot agreements, the IP firm on licences and NDAs.",out:"Terms a founder can sign or counter",need:"Both law firms from the clinic",lead:"LAU New York Director"},
+ dinner:{t:"Investor dinner",when:"Mon June 21, evening",why:"Relationships with investors form at a table more than in a pitch.",how:"14 to 16 people seated by fit, at a private home or club. No presentations.",out:"Second-meeting commitments",need:"1 dinner host; 6 to 8 investors or senior executives",lead:"Advancement on the host, Debbane Enterprise Hub team on the guests"},
+ desk:{t:"Deal desk",when:"Mon June 21, afternoon",why:"Live terms need a lawyer's eye before founders leave.",how:"Private slots with the clinic's lawyers: the corporate firm on term sheets and pilot agreements, the IP firm on licences and NDAs.",out:"Terms a founder can sign or counter",need:"Both law firms from the clinic",lead:"Debbane Enterprise Hub Director"},
  vel:{t:"LAU Velocity",when:"Tue June 22, evening",why:"The university's evening and the closing night of the program, the day after the President arrives in New York. Founders invite everyone they met.",how:"About 300 guests. The cohort presents as one segment.",out:"New mentors, hosts, investors and partners signed up",need:"1 headline guest; venue; about 300 guests",lead:"Event lead, with Advancement"},
  close:{t:"Close-out",when:"Tue June 22, midday",why:"Without a written plan the trip ends at the airport.",how:"Each founder lists every live opportunity with a counterpart, a next step and a date.",out:"Signed 90-day plan; month-3 call in the diary",need:"1 follow-up owner per company",lead:"Evan"}
 };
@@ -489,32 +489,32 @@ var SLOTS=[
  {w:"Lock by early February: partner firms",items:[
   {t:"IP law firm",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"Candidate: Amster, Rothstein & Ebenstein (New York IP boutique). Existing LAU relationship; not yet asked. The only legal partner."},
   {t:"Startup lawyer for the setup briefing",need:1,got:0,lead:"Evan, through Charles Achkar",s:"clinic",note:"One lawyer for two hours on entities, contracts and raising in the US. A guest, not a partner firm. Ask the IP firm or the alumni network for an introduction."},
-  {t:"Startup bank",need:1,got:0,lead:"LAU New York Director",s:"clinic"},
-  {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, LAU New York Director",s:"show"},
-  {t:"Velocity venue",need:1,got:0,lead:"LAU New York Director",s:"vel"}]},
+  {t:"Startup bank",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"clinic"},
+  {t:"Tech Week co-host (venture firm)",need:1,got:0,role:"Co-host an event",lead:"Evan, Debbane Enterprise Hub Director",s:"show"},
+  {t:"Velocity venue",need:1,got:0,lead:"Debbane Enterprise Hub Director",s:"vel"}]},
  {w:"Lock by end of February: hosts of the set pieces",items:[
-  {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"LAU New York team",s:"buyer"},
+  {t:"Buyer afternoon host company",need:1,got:0,role:"Host a facility tour",lead:"Debbane Enterprise Hub team",s:"buyer"},
   {t:"Scaled startup to visit",need:1,got:0,role:"Host a facility tour",lead:"Alumni Office",s:"visit"},
   {t:"Investor dinner host",need:1,got:0,role:"Co-host an event",lead:"Advancement",s:"dinner"},
   {t:"Velocity headline guest",need:1,got:0,role:"Velocity guest",lead:"Advancement",s:"vel"}]},
  {w:"Lock in March and April: people for the group sessions",items:[
   {t:"New York hosts",need:8,got:0,role:"Mentor",lead:"Alumni Office",s:"hosts"},
-  {t:"Calibration panelists",need:3,got:0,role:"Pitch judge",lead:"Julius, LAU New York Assistant Director",s:"calib"},
+  {t:"Calibration panelists",need:3,got:0,role:"Pitch judge",lead:"Julius, Assistant Director, Debbane Enterprise Hub",s:"calib"},
   {t:"Showcase moderator and panel",need:4,got:0,role:"Speaker or panelist",lead:"Event lead",s:"show"},
   {t:"Lunch guest founder",need:1,got:0,role:"Speaker or panelist",lead:"Evan",s:"lunch"},
-  {t:"Buyers and channel partners",need:5,got:0,noTag:1,lead:"LAU New York team",s:"buyer"},
-  {t:"Office-hours investors",need:8,got:0,role:"Investor office hours",lead:"LAU New York team, with Evan",s:"office"},
-  {t:"Operators",need:16,got:0,role:"Mentor",lead:"Alumni Office, LAU New York team",s:"ops"},
-  {t:"Investor dinner guests",need:8,got:0,role:"Possible investor in cohort",lead:"LAU New York team",s:"dinner"}]},
+  {t:"Buyers and channel partners",need:5,got:0,noTag:1,lead:"Debbane Enterprise Hub team",s:"buyer"},
+  {t:"Office-hours investors",need:8,got:0,role:"Investor office hours",lead:"Debbane Enterprise Hub team, with Evan",s:"office"},
+  {t:"Operators",need:16,got:0,role:"Mentor",lead:"Alumni Office, Debbane Enterprise Hub team",s:"ops"},
+  {t:"Investor dinner guests",need:8,got:0,role:"Possible investor in cohort",lead:"Debbane Enterprise Hub team",s:"dinner"}]},
  {w:"Freeze by mid-April: the one-to-one grid",items:[
-  {t:"Meetings booked before travel (6 per founder)",need:48,got:0,lead:"LAU New York team",s:null}]}
+  {t:"Meetings booked before travel (6 per founder)",need:48,got:0,lead:"Debbane Enterprise Hub team",s:null}]}
 ];
 var TEAM=[
  {n:"Evan, Program Director",loc:"LAU Engine, Beirut and Byblos",d:["Owns the shell and every cohort session","Selects and prepares the startups","Leads his own diaspora contacts","IP law firm and guest lawyer, through Charles Achkar","Reports to the VP"]},
- {n:"LAU New York Director",loc:"New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
- {n:"Julius, LAU New York Assistant Director",loc:"New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
- {n:"LAU New York team: meeting booking",loc:"New York · person to name",d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
- {n:"Event lead",loc:"New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
+ {n:"Debbane Enterprise Hub Director",loc:"LAU New York",d:["US guest strategy and invitations","Bank and Tech Week co-host","Velocity venue and rooms"]},
+ {n:"Julius, Assistant Director, Debbane Enterprise Hub",loc:"LAU New York",d:["Calibration panel","Upkeep of the master list","Supports the meeting grid"]},
+ {n:"Debbane Enterprise Hub team: meeting booking",loc:"LAU New York · person to name",d:["Books 48 meetings by mid-April","Buyer afternoon, office hours, dinner guests","Runs the grid daily in June"]},
+ {n:"Event lead",loc:"LAU New York · to appoint",open:1,d:["Tech Week showcase","LAU Velocity","Run of show for both"]},
  {n:"Advancement Office",loc:"Beirut and New York",d:["Dinner host and headline guest","Sponsors","Trustee and donor names"]},
  {n:"Alumni Office",loc:"Beirut and New York",d:["Eight New York hosts","Operators for the roundtable","Scaled alumni startup to visit"]},
  {n:"Coordinator",loc:"LAU Engine",d:["Visas and travel","Hotel, rooms, catering","The contact tracker"]}
