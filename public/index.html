@@ -233,28 +233,28 @@ button.qh.open:after{content:"Close"}
 .tag.doing{background:var(--lime);color:var(--deep)}.tag.done{background:var(--green);color:#fff}
 
 
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font-size:12.5px;font-weight:600;color:var(--mute)}
-.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.phase{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}
-.phase b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--green);border-radius:99px;padding:3px 12px}
-.phase span{color:var(--mute);font-size:13.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 4px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c);border:1.5px solid var(--b,var(--c))}
+.phase{margin:26px 0 10px;padding-left:12px;border-left:4px solid var(--leaf)}
+.phase span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal)}
+.phase h3{font-size:19px;line-height:1.25;color:var(--green);font-weight:800}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:150px;display:flex;flex-direction:column;gap:6px}
-.day.off{background:transparent;border-style:dashed}
+.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:132px;display:flex;flex-direction:column;gap:6px}
+.day.off{background:transparent;border-color:transparent}
 .day.blank{visibility:hidden}
-.day h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
-.day h4 b{color:var(--deep);font-weight:900}
-.ev{border-radius:9px;padding:6px 8px;font-size:12.5px;line-height:1.3;font-weight:600;background:#EEF1F0;color:var(--ink);border:0;text-align:left;width:100%;display:block}
-.ev small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
-.ev.meet{background:#EEF1F0}
+.day h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.day h4 b{color:var(--deep);font-weight:800;letter-spacing:0;text-transform:none;font-size:13px}
+.day.off h4{border-bottom-color:transparent}
+.ev{border-radius:8px;padding:7px 9px;font-size:12.5px;line-height:1.3;font-weight:600;background:#EEF1F0;color:var(--ink);border:0;text-align:left;width:100%;display:block;font-family:inherit}
+.ev.meet{background:#EEF1F0;color:#5A6362;font-weight:500}
 .ev.cohort{background:var(--tint);color:var(--forest)}
 .ev.lau{background:var(--green);color:#fff}
-.ev.tw{background:#DDF4EF;color:#00695A}
-.ev.free{background:transparent;color:#9AA5A2;font-weight:500;padding:2px 8px}
-button.ev{cursor:pointer;transition:transform .12s,box-shadow .12s}
-button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px var(--leaf)}
-.ev .need{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;border-radius:99px;padding:1px 7px;background:var(--lime);color:var(--deep)}
-.ev.lau .need{background:var(--lime)}
+.ev.tw{background:#fff;color:#00695A;box-shadow:inset 0 0 0 1.5px #9ADFD0}
+.ev.free{background:transparent;color:#9AA5A2;font-weight:500;padding:0 2px;font-size:12px}
+button.ev{cursor:pointer;transition:box-shadow .12s}
+button.ev:hover{box-shadow:0 0 0 2px var(--teal)}
+button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
+.ev .need{display:block;margin-top:2px;font-size:11px;font-weight:600;opacity:.75}
 .detail{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--leaf);border-radius:16px;padding:20px 22px;display:none}
 .detail.on{display:block}
 .detail h3{font-size:20px;color:var(--green)}
@@ -268,7 +268,18 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .kp li small{display:block;color:var(--mute);font-size:12px}
 .kp p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
-@media(max-width:900px){.cal{grid-template-columns:1fr}.day.blank{display:none}.day{min-height:0}.nowcard{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .cal{grid-template-columns:1fr;gap:6px}.day.blank,.day.nil{display:none}
+  .day{min-height:0;display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px 12px;padding:10px 12px;align-items:start}
+  .day h4{grid-column:1;grid-row:1/span var(--n,1);flex-direction:column;gap:1px;border:0;padding:2px 0 0;margin:0}
+  .day h4 b{font-size:14px}
+  .day>.ev{grid-column:2}
+  .day.off{border-color:var(--line);border-style:dashed}
+  .nowcard{grid-template-columns:1fr}
+  .jump{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-left:-4px;padding:2px 4px 6px;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump button{white-space:nowrap;flex:0 0 auto}
+}
 
 
 .fill{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -475,8 +486,8 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 </div>
 
 <div class="bsec" id="b-weeks">
-  <h2>The New York program: June 8 to 22</h2>
-  <div class="legend"><span style="--c:#EEF1F0">Founder's booked meetings</span><span style="--c:#E6F4EF">Cohort session</span><span style="--c:#006751">Event LAU hosts</span><span style="--c:#DDF4EF">Tech Week events</span><span style="--c:#C5E86C">People to recruit</span></div>
+  <h2>The New York program</h2>
+  <div class="legend"><span style="--c:#E3E8E6">Founder meetings</span><span style="--c:#BFE5D9">Cohort session</span><span style="--c:#006751">LAU event</span><span style="--c:#fff;--b:#00AB8E">Tech Week</span></div>
   <div id="cal"></div>
   <div class="detail" id="detail" aria-live="polite"></div>
 </div>
@@ -594,7 +605,7 @@ var S={
 };
 var M=["meet","Booked meetings"],TW=["tw","Tech Week events"];
 var WEEKS=[
- {p:"Phases 1 and 2 · Calibrate, then open doors",d:"Arrive Monday June 7. Tuesday fixes the pitch and the legal blockers, then Tech Week: meetings, events and the LAU showcase.",days:[
+ {k:"Week 1",r:"June 7 to 13",p:"Calibrate and open doors",days:[
   ["Mon","7",[["free","Arrivals. Tech Week opens"]]],
   ["Tue","8",[["cohort","Orientation and goal sheets"],["s","calib"],["s","clinic"],["s","hosts"]]],
   ["Wed","9",[M,["s","lunch"],TW]],
@@ -602,7 +613,7 @@ var WEEKS=[
   ["Fri","11",[M,["cohort","Week 1 review; follow-ups sent"]]],
   ["Sat","12",[["tw","Optional Tech Week events"]]],
   ["Sun","13",[["free","Free"]]]]},
- {p:"Phase 3 · Test the offer",d:"Tech Week is over and calendars reopen. Put the offer in front of buyers, then investors, then operators, and rank what came back.",days:[
+ {k:"Week 2",r:"June 14 to 20",p:"Test the offer",days:[
   ["Mon","14",[M,["s","buyer"]]],
   ["Tue","15",[["s","office"],M]],
   ["Wed","16",[M,["s","ops"]]],
@@ -610,7 +621,7 @@ var WEEKS=[
   ["Fri","18",[["free","Juneteenth observed: offices closed. Team builds the final grid"]]],
   ["Sat","19",[["free","Free"]]],
   ["Sun","20",[["free","Free"]]]]},
- {p:"Phases 4 and 5 · Convert, then commit",d:"Second meetings at the other side's office, the dinner, a written plan, and LAU Velocity as the closing night with the President in New York.",days:[
+ {k:"Week 3",r:"June 21 to 23",p:"Convert and commit",days:[
   ["Mon","21",[["meet","Second meetings"],["s","dinner"]]],
   ["Tue","22",[["meet","Final meetings"],["s","close"],["cohort","Velocity rehearsal"],["s","vel"]]],
   ["Wed","23",[["free","Departures"]]],null,null,null,null]}
@@ -722,10 +733,10 @@ function renderProgram(G){
   $("#rail").addEventListener("dblclick",function(){setV(off(T0))});
   setV(Math.max(0,Math.min(off(END),off(T0))));
   $("#cal").innerHTML=WEEKS.map(function(w){
-    return '<div class="phase"><b>'+esc(w.p)+"</b><span>"+esc(w.d)+'</span></div><div class="cal">'+w.days.map(function(d){
+    return '<div class="phase"><span>'+esc(w.k)+" · "+esc(w.r)+"</span><h3>"+esc(w.p)+'</h3></div><div class="cal">'+w.days.map(function(d){
       if(!d)return '<div class="day blank"></div>';
       var off=d[2].every(function(e){return e[0]==="free"||e[0]==="tw"});
-      return '<div class="day'+(off?" off":"")+'"><h4><span>'+d[0]+"</span><b>June "+d[1]+"</b></h4>"+d[2].map(function(e){
+      return '<div class="day'+(off?" off":"")+(d[2].length===1&&d[2][0][1]==="Free"?" nil":"")+'" style="--n:'+d[2].length+'"><h4><span>'+d[0]+"</span><b>June "+d[1]+"</b></h4>"+d[2].map(function(e){
         if(e[0]==="s"){var x=S[e[1]];return '<button class="ev '+(LAUHOST[e[1]]?"lau":"cohort")+'" data-s="'+e[1]+'">'+esc(x.t)+(SHORT[e[1]]?'<br><span class="need">'+esc(SHORT[e[1]])+"</span>":"")+"</button>"}
         return '<div class="ev '+e[0]+'">'+esc(e[1])+"</div>"}).join("")+"</div>"}).join("")+"</div>"}).join("");
   $("#cal").addEventListener("click",function(e){var b=e.target.closest("button.ev");if(b)showS(b.dataset.s,true)});
