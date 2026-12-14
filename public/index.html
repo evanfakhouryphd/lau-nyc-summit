@@ -149,7 +149,30 @@ footer p{margin:0;flex:1 1 320px}
   .doc{padding:22px 16px}
   .bar{grid-template-columns:124px 1fr 26px}
 }
-@media print{#gate,.navbar,.tools{display:none!important}section{display:block!important}}
+.headrow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.addbtn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
+.addbtn:hover{background:var(--forest)}
+.newtag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:1px 8px;margin-left:8px;background:var(--lime);color:var(--deep);vertical-align:2px}
+tr.r.isnew td:first-child{box-shadow:inset 5px 0 0 var(--leaf)}
+dialog.add{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:92vh;box-shadow:0 24px 70px rgba(19,50,43,.35);color:var(--ink)}
+dialog.add::backdrop{background:rgba(19,50,43,.55)}
+dialog.add form{padding:26px 28px 22px}
+dialog.add h3{font-size:22px;color:var(--green);margin-bottom:4px}
+dialog.add p.sub{color:var(--mute);font-size:13.5px;margin:0 0 16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fgrid label{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--forest)}
+.fgrid label.w{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink)}
+.fgrid textarea{min-height:76px;resize:vertical}
+.fgrid input:focus,.fgrid select:focus,.fgrid textarea:focus{outline:0;border-color:var(--green)}
+.fbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
+.fbar .ferr{margin-right:auto;color:var(--ink);font-weight:700;font-size:13.5px}
+.fbar button{padding:11px 18px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.fbar button[type=submit]{background:var(--green);color:#fff}
+.fbar button:disabled{opacity:.6;cursor:wait}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:92vw}
+@media(max-width:620px){.fgrid{grid-template-columns:1fr}}
+@media print{#gate,.navbar,.tools,.addbtn{display:none!important}section{display:block!important}}
 
 /* program board */
 .slot .slotnote{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)}
@@ -245,9 +268,9 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .ctl .cl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--mute);margin-right:4px;min-width:150px}
 .ctl>span:not(.cl){display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;cursor:pointer}
-.chip:hover{border-color:var(--green);color:var(--green)}
-.chip.on,.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+button.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;cursor:pointer}
+button.chip:hover{border-color:var(--green);color:var(--green)}
+button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .qstats{display:grid;grid-template-columns:repeat(3,minmax(0,170px)) 1fr;gap:10px;margin:14px 0 6px}
 .qstats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .qstats b{display:block;font-size:26px;font-weight:900;line-height:1.1;color:var(--green)}
@@ -273,8 +296,8 @@ button.ev:hover,button.ev.sel{transform:translateY(-1px);box-shadow:0 0 0 2px va
 .qn small{display:block;font-size:10.5px;font-weight:700;color:var(--mute)}
 .qd{text-align:right}
 .qd b{display:block;font-size:13px;font-weight:800;color:var(--deep)}
-.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;background:#ECEFEE;color:var(--ink);white-space:nowrap}
-.pill.now{background:var(--lime);color:var(--deep)}.pill.late{background:var(--ink);color:#fff}.pill.lock{background:var(--green);color:#fff}.pill.next{background:var(--tint);color:var(--forest)}
+.q .pill{font-size:11px;font-weight:800;padding:2px 9px}
+.q .pill.now{background:var(--lime);color:var(--deep)}.q .pill.late{background:var(--ink);color:#fff}.q .pill.lock{background:var(--green);color:#fff}.q .pill.next{background:var(--tint);color:var(--forest)}
 .cv{width:9px;height:9px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);transition:transform .15s;justify-self:center}
 .q.open .cv{transform:rotate(-135deg)}
 .qx{display:none;padding:2px 16px 16px 60px;font-size:13.5px}
@@ -456,12 +479,12 @@ async function dec(file,pass){
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
-var DATA;
+var DATA,PASS;
 async function open(pass,silent){
   var err=$("#err");
   try{
     if(!silent)err.textContent="Opening...";
-    DATA=await dec("lists.enc.json",pass);
+    DATA=await dec("lists.enc.json",pass);PASS=pass;
     store("summit-hub-pass",pass);
     $("#gate").style.display="none";$("#app").style.display="block";
     render();
@@ -731,31 +754,40 @@ function render(){
   renderProgram(G);
 
   /* guests */
-  table("#s-guests",G,{
+  var TG=table("#s-guests",G,{
+    add:{list:"guests",btn:"Add a person",title:"Add a person to the guest list",sub:"Anyone with the team passcode can add a name. It shows on this page at once and is written into the Excel workbook the next morning.",
+      dupe:function(v){return G.some(function(o){return (o.Name||"").toLowerCase()===v.toLowerCase()})},
+      fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
     title:"Guest list",lead:"One row per person or organization SUMMIT wants in New York. Select a row for contact details, next step and notes.",
     search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email].join(" ")},
     filters:[["Category","All categories"],["Status","All statuses"],["Relationship owner","All owners"],["Priority","All priorities"],["Role(s)","All roles",true]],
     head:["Name","Category","Status","Owner","Priority","Can do for SUMMIT","Location"],
-    row:function(o){return '<td><div class="n">'+esc(o.Name)+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Role(s)"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
+    row:function(o){return '<td><div class="n">'+esc(o.Name)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Role(s)"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
     detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
   });
 
   /* pipeline */
-  table("#s-pipeline",P,{
+  var TP=table("#s-pipeline",P,{
+    add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"Anyone with the team passcode can add a startup. It shows on this page at once and is written into the Excel workbook the next morning.",
+      dupe:function(v){return P.some(function(o){return (o.Company||"").toLowerCase()===v.toLowerCase()})},
+      fields:[["Company","text","req"],["Founder(s)","text"],["Email","email"],["Website","text"],["What it does","text","","",1],["LAU alumnus","select"],["Fit","select"],["Status","select","","To research"],["Notes","area"]]},
     title:"Global Bridge pipeline",lead:"Startups with Lebanese founders that could apply to Global Bridge at their current stage. Filter by LAU alumnus to see LAU-founded companies first.",
     search:function(o){return [o.Company,o["Founder(s)"],o["What it does"],o["Based in"],o.Education,o.Notes,o["Stage and funding"],o.Email].join(" ")},
     filters:[["LAU alumnus","LAU or not"],["Fit","Any fit"],["Status","All statuses"]],
     head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
-    row:function(o){return '<td><div class="n">'+esc(o.Company)+'</div><div class="s">'+esc(o["Founder(s)"])+"</div></td><td>"+esc(o["What it does"])+"</td><td>"+esc(o["Stage and funding"])+"</td><td>"+esc(o["Based in"])+"</td><td>"+pill(o["LAU alumnus"])+"</td><td>"+pill(o.Fit)+"</td><td>"+pill(o.Status)+"</td>"},
+    row:function(o){return '<td><div class="n">'+esc(o.Company)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Founder(s)"])+"</div></td><td>"+esc(o["What it does"])+"</td><td>"+esc(o["Stage and funding"])+"</td><td>"+esc(o["Based in"])+"</td><td>"+pill(o["LAU alumnus"])+"</td><td>"+pill(o.Fit)+"</td><td>"+pill(o.Status)+"</td>"},
     detail:function(o){return dl([["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
+  api("summit_pending",{}).then(function(L){(L||[]).forEach(function(e){var pl=e.list==="pipeline",nm=String(e.data[pl?"Company":"Name"]||"").toLowerCase(),st="Added on the site by "+e.added_by;
+      if((pl?P:G).some(function(o){return !o._new&&String(o[pl?"Company":"Name"]||"").toLowerCase()===nm&&String(o[pl?"Notes":"Source of name"]||"").indexOf(st)>=0}))return;
+      (pl?TP:TG).add(fromEntry(e))})}).catch(function(){});
   var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"program");
 }
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
 function table(sel,list,c){
   var el=$(sel);
-  el.innerHTML="<h2>"+c.title+'</h2><p class="lead">'+c.lead+'</p><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
+  el.innerHTML='<div class="headrow"><div><h2>'+c.title+'</h2><p class="lead">'+c.lead+'</p></div>'+(c.add?'<button type="button" class="addbtn">+ '+c.add.btn+"</button>":"")+'</div><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
     c.filters.map(function(f,i){return '<select data-i="'+i+'" aria-label="'+esc(f[0])+'">'+opts(f[1],uniq(list,f[0],f[2]))+"</select>"}).join("")+
     '<button type="button">Clear</button></div><div class="count"></div><div class="tbl"><table class="d"><thead><tr>'+c.head.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody></tbody></table></div>";
   var q=$("input",el),sels=[].slice.call(el.querySelectorAll("select")),tb=$("tbody",el),openI=-1;
@@ -764,8 +796,8 @@ function table(sel,list,c){
     list.forEach(function(o,i){
       if(term&&c.search(o).toLowerCase().indexOf(term)<0)return;
       for(var k=0;k<sels.length;k++){var v=sels[k].value,f=c.filters[k];if(!v)continue;var cur=o[f[0]]||"Unassigned";if(f[2]?cur.split(/\s*,\s*/).indexOf(v)<0:cur!==v)return}
-      n++;out+='<tr class="r'+(i===openI?" open":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
-      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+c.detail(o)+"</td></tr>";
+      n++;out+='<tr class="r'+(i===openI?" open":"")+(o._new?" isnew":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
+      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". It goes into the Excel workbook at the next morning refresh; the remaining fields are filled in there.</p>":"")+c.detail(o)+"</td></tr>";
     });
     tb.innerHTML=out||'<tr><td colspan="'+c.head.length+'" class="s" style="padding:24px">Nothing matches these filters.</td></tr>';
     $(".count",el).textContent=n+" of "+list.length+" shown";
@@ -774,7 +806,50 @@ function table(sel,list,c){
   $("button",$(".tools",el)).addEventListener("click",function(){q.value="";sels.forEach(function(s){s.value=""});draw()});
   function tog(e){if(e.target.closest("a"))return;var r=e.target.closest("tr.r");if(!r)return;var i=+r.dataset.i;openI=openI===i?-1:i;draw()}
   tb.addEventListener("click",tog);tb.addEventListener("keydown",function(e){if(e.key==="Enter")tog(e)});
+  if(c.add)$(".addbtn",el).addEventListener("click",function(){addForm(c.add,function(o){list.unshift(o);if(openI>=0)openI++;draw()})});
   draw();
+  return {add:function(o){list.unshift(o);if(openI>=0)openI++;draw()}};
+}
+/* ---------- adding from the site ---------- */
+var API="https://zwhjmqyizqhycoqdhhay.supabase.co/rest/v1/rpc/",KEY="sb_publishable_wxgJNaPL5Va_qyb5ht1HeA_WEsOP3u8";
+async function api(fn,body){
+  body.p_pass=PASS;
+  var r;try{r=await fetch(API+fn,{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify(body)})}catch(e){throw new Error("The entry could not be sent. Check the connection and try again.")}
+  var j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(j&&j.message?j.message:"The entry could not be saved. Try again in a minute.");
+  return j;
+}
+function fromEntry(e){var o={};for(var k in e.data)o[k]=e.data[k];o._new={by:e.added_by,at:e.created_at||""};return o}
+function toast(t){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}
+var CH={guests:{Category:["Investor","Founder","Executive","Corporate","University","Ecosystem organization","Diaspora network","Media"],Status:["To research","To approach","Approached","Interested","Confirmed","Declined"],"Relationship owner":["Evan","Michael","Barbar","Advancement","Alumni","Other","Elie Badr","President's cabinet","Julius"]},
+        pipeline:{"LAU alumnus":["LAU","Not LAU","Not known"],Fit:["Strong","Possible","Confirm stage","Not a fit"],Status:["To research","To approach","Invited","Applied","Accepted","Declined"]}};
+function choices(list,col){var c=DATA.choices&&DATA.choices[list]&&DATA.choices[list][col];return c&&c.length?c:CH[list][col]}
+function addForm(a,done){
+  var d=document.createElement("dialog");d.className="add";
+  d.innerHTML='<form method="dialog" novalidate><h3>'+a.title+'</h3><p class="sub">'+a.sub+'</p><div class="fgrid">'+a.fields.map(function(f){
+    var id="af-"+f[0].replace(/[^a-z]/gi,""),req=f[2]==="req",ctl;
+    if(f[1]==="select")ctl='<select id="'+id+'" data-k="'+esc(f[0])+'"><option value="">Choose</option>'+choices(a.list,f[0]).map(function(v){return "<option"+(v===f[3]?" selected":"")+">"+esc(v)+"</option>"}).join("")+"</select>";
+    else if(f[1]==="area")ctl='<textarea id="'+id+'" data-k="'+esc(f[0])+'" maxlength="1500"></textarea>';
+    else ctl='<input id="'+id+'" data-k="'+esc(f[0])+'" type="'+f[1]+'" maxlength="300"'+(req?" required":"")+' autocomplete="off">';
+    return '<label class="'+(f[1]==="area"||f[4]?"w":"")+'" for="'+id+'">'+esc(f[5]||f[0])+(req?" *":"")+ctl+"</label>"}).join("")+
+    '<label class="w" for="af-by">Your name *<input id="af-by" type="text" maxlength="80" required autocomplete="name"></label></div><div class="fbar"><span class="ferr" role="alert"></span><button type="button" class="cancel">Cancel</button><button type="submit">Add to the list</button></div></form>';
+  document.body.appendChild(d);
+  var by=$("#af-by",d),err=$(".ferr",d),sub=$("button[type=submit]",d);by.value=store("summit-hub-name")||"";
+  function close(){d.close();d.remove()}
+  d.addEventListener("input",function(){err.textContent=""});
+  $(".cancel",d).addEventListener("click",close);d.addEventListener("cancel",function(e){e.preventDefault();close()});
+  $("form",d).addEventListener("submit",async function(e){
+    e.preventDefault();var data={},first=a.fields[0][0];
+    [].forEach.call(d.querySelectorAll("[data-k]"),function(x){if(x.value.trim())data[x.dataset.k]=x.value.trim()});
+    if(!data[first]){err.textContent=(a.fields[0][5]||first)+" is needed.";return}
+    if(data.Email&&!/^\S+@\S+\.\S+$/.test(data.Email)){err.textContent="That email address does not look right.";return}
+    if(by.value.trim().length<2){err.textContent="Enter your name so the team knows who added this.";return}
+    if(a.dupe(data[first])&&!d.dataset.ok){d.dataset.ok=1;err.textContent="\u201C"+data[first]+"\u201D is already on the list. Select Add again to add it anyway.";return}
+    sub.disabled=true;err.textContent="";
+    try{var r=await api("summit_add",{p_list:a.list,p_by:by.value.trim(),p_data:data});store("summit-hub-name",by.value.trim());done(fromEntry(r));close();toast("Added. It shows here now and goes into the Excel workbook tomorrow morning.")}
+    catch(x){err.textContent=x.message;sub.disabled=false}
+  });
+  d.showModal();$("[data-k]",d).focus();
 }
 })();
 </script>

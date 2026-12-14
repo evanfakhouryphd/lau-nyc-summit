@@ -20,7 +20,21 @@ def table(name):
     body = [r[:n] + [None] * (n - len(r[:n])) for r in rows[1:]]
     body = [r for r in body if any(r)]
     return {"cols": cols, "rows": body}
+def choices(name):
+    """Dropdown lists set on the sheet's columns, keyed by column header."""
+    from openpyxl.utils import range_boundaries
+    ws = load_workbook(src)[name]
+    out = {}
+    for dv in ws.data_validations.dataValidation:
+        f = dv.formula1 or ""
+        if dv.type != "list" or not (f.startswith('"') and f.endswith('"')): continue
+        for rng in str(dv.sqref).split():
+            head = ws.cell(row=1, column=range_boundaries(rng)[0]).value
+            if head: out[str(head).strip()] = [x.strip() for x in f[1:-1].split(",") if x.strip()]
+    return out
 d = {"sheetRevision": hashlib.sha256(open(src, "rb").read()).hexdigest(),
      "guests": table("Guest list"), "pipeline": table("Global Bridge pipeline")}
+try: d["choices"] = {"guests": choices("Guest list"), "pipeline": choices("Global Bridge pipeline")}
+except Exception as e: print("dropdown lists not read:", e)
 json.dump(d, open(out, "w"), ensure_ascii=False)
 print("guests", len(d["guests"]["rows"]), "x", len(d["guests"]["cols"]), "| pipeline", len(d["pipeline"]["rows"]), "x", len(d["pipeline"]["cols"]), "|", d["sheetRevision"][:12])

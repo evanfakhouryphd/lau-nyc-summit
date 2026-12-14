@@ -7,3 +7,11 @@ LAU SUMMIT New York is a Lebanese American University program, run by LAU Engine
 - `tools/` holds the build scripts: `xlsx2lists.py` (Excel master to list data), `encrypt.mjs` and `build.sh`.
 
 The master file is the Excel workbook in OneDrive. The program board content lives in `public/index.html`. A daily scheduled task rebuilds the data from it and pushes to `main`, and Vercel redeploys on each push. Do not edit the data files by hand.
+
+## Adding people from the site
+
+The Guest list and Global Bridge pipeline tabs have an add form. An entry is sent to two database functions
+(`summit_add`, `summit_pending`) in the "Engine" Supabase project, which accept it only with the team passcode
+(checked against a one-way hash; the passcode is not stored anywhere in this repository or in the database).
+Entries wait in the private `summit.entries` table and show on the site marked "New". The daily refresh writes
+them into the master workbook with `tools/append_rows.py` (append only), marks them merged, and rebuilds the lists.
