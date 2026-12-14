@@ -280,6 +280,15 @@ button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
 .mtype li{border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 0;background:none}
 .mtype li span{font-size:13px}
 .mtype>small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.roles{display:grid;gap:0}
+.rolerow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px 16px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.rolerow:first-child{border-top:0;padding-top:0}
+.rl span{display:block;font-weight:800;color:var(--deep);font-size:14px}
+.rl small{color:var(--mute);font-size:12px}
+.rolerow.gap .rl span{color:var(--ink)}
+.rolerow ul{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.rolerow li.none{border-style:dashed;background:none}
+@media(max-width:700px){.rolerow{grid-template-columns:1fr}}
 .kp p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
 @media(max-width:900px){
@@ -710,30 +719,62 @@ function D(x){return new Date(x+"T12:00:00")}
 var START=D("2026-12-01"),END=D("2027-06-30"),ARRIVE=D("2027-06-07"),LEAVE=D("2027-06-23");
 function pct(d){return Math.max(0,Math.min(100,(d-START)/(END-START)*100))}
 /* session -> who on the guest list could take part: [column, value] pairs, any match counts */
-var SKEY={calib:[["Role(s)","Pitch judge"]],hosts:[["Role(s)","Mentor"]],clinic:[["Program use","Legal and IP"],["Program use","Banking and finance"]],show:[["Role(s)","Co-host an event"],["Program use","Founder speaker"],["Program use","Partner organization"]],lunch:[["Program use","Founder speaker"]],buyer:[["Role(s)","Host a facility tour"]],office:[["Role(s)","Investor office hours"]],ops:[["Program use","Selling in the US"]],visit:[["Role(s)","Host a facility tour"]],campus:[["Program use","Partner organization"]],dinner:[["Program use","Investment readiness"],["Role(s)","Possible investor in cohort"]],vel:[["Program use","Headline guest"],["Role(s)","Velocity guest"]]};
-/* sessions that need a company or a founder, not a university or a network */
-var SNOT={buyer:/University|Diaspora network|Ecosystem organization/,visit:/University|Diaspora network|Ecosystem organization|Investor/,campus:/Founder|Investor|Diaspora network/,hosts:/University/,show:/Investor/};
+/* who each session needs, role by role, and which guests fit each role */
+function _has(g,c,v){return (g[c]||"").split(/\s*,\s*/).indexOf(v)>=0}
+var F={
+  use:function(v){return function(g){return _has(g,"Program use",v)}},
+  role:function(v){return function(g){return _has(g,"Role(s)",v)}},
+  ny:function(g){return /New York/i.test(g.Location||"")},
+  near:function(g){return /New York|New Jersey|Philadelphia/i.test(g.Location||"")},
+  angel:function(g){return _has(g,"Program use","Investment readiness")&&/angel/i.test([g["Organization and role"],g["Why them, and the ask"],g["Role at SUMMIT"]].join(" "))},
+  vc:function(g){return _has(g,"Program use","Investment readiness")&&g.Category==="Investor"&&!F.angel(g)},
+  inv:function(g){return _has(g,"Program use","Investment readiness")},
+  founder:function(g){return g.Category==="Founder"&&_has(g,"Program use","Founder speaker")},
+  industry:function(g){return (g.Category==="Corporate"||g.Category==="Executive")&&!_has(g,"Program use","Legal and IP")},
+  partner:function(g){return g.Category==="University"&&_has(g,"Program use","Partner organization")},
+  network:function(g){return g.Category==="Diaspora network"||g.Category==="Ecosystem organization"},
+  legal:function(g){return _has(g,"Program use","Legal and IP")},
+  bank:function(g){return _has(g,"Program use","Banking and finance")},
+  and:function(){var a=arguments;return function(g){for(var i=0;i<a.length;i++)if(!a[i](g))return false;return true}},
+  or:function(){var a=arguments;return function(g){for(var i=0;i<a.length;i++)if(a[i](g))return true;return false}},
+  not:function(f){return function(g){return !f(g)}}
+};
+var SKEY={
+ calib:[["Venture investor",1,F.vc],["Angel investor",1,F.angel],["Founder who raised in the US",1,F.and(F.founder,F.or(F.role("Pitch judge"),F.ny))]],
+ hosts:[["New York founders and operators",6,F.and(function(g){return g.Category==="Founder"},F.ny)],["Networks that can name hosts",2,F.network]],
+ clinic:[["IP lawyer",1,F.legal],["Banker or finance network",1,F.and(F.bank,function(g){return g.Category!=="Founder"})],["Founder in regulated finance",1,F.and(F.bank,function(g){return g.Category==="Founder"})]],
+ show:[["Co-host: venture firm",1,F.or(F.role("Co-host an event"),F.and(F.vc,F.ny))],["Moderator",1,F.and(F.founder,F.ny,F.role("Speaker or panelist"))],["Panel: investor",1,F.and(F.inv,function(g){return g.Category==="Investor"})],["Panel: founder",1,F.founder],["Panel: industry",1,F.industry],["Partner institutions as guests",3,F.partner]],
+ lunch:[["Guest founder in New York",1,F.and(F.founder,F.ny)],["Alternates",2,F.and(F.founder,F.not(F.ny))]],
+ buyer:[["Host company",1,F.and(F.role("Host a facility tour"),F.ny,function(g){return g.Category==="Founder"})],["Buyers and channel partners",4,F.industry]],
+ office:[["Venture funds",4,F.vc],["Angel investors",3,F.angel]],
+ ops:[["Founders who sell to US companies",8,F.use("Selling in the US")],["Finance and compliance",3,F.bank],["Legal",1,F.legal]],
+ campus:[["Host institution near New York",1,F.and(F.partner,F.near)],["Other partner institutions",3,F.and(F.partner,F.not(F.near))]],
+ visit:[["Host startup in New York",1,F.and(function(g){return g.Category==="Founder"},F.ny,F.or(F.role("Host a facility tour"),F.founder))]],
+ dinner:[["Host",1,F.or(F.role("Co-host an event"),F.and(F.vc,F.ny))],["Venture funds",3,F.vc],["Angel investors",2,F.angel],["Finance",1,F.and(F.bank,function(g){return g.Category!=="Founder"})]],
+ vel:[["Headline guest",1,F.use("Headline guest")],["Investors and supporters",3,F.and(F.role("Velocity guest"),F.not(F.use("Headline guest")))],["Partner institutions",3,F.partner]]
+};
 var PICKS=null;
 function pickAll(){
-  var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4},NY=/New York|New Jersey/i,used={},pool={};
-  function has(g,c,v){return (g[c]||"").split(/\s*,\s*/).indexOf(v)>=0}
-  function base(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(NY.test(g.Location||"")?0:3)+(ST[g.Status]==null?5:ST[g.Status])/10}
-  Object.keys(SKEY).forEach(function(id){pool[id]=GUESTS.filter(function(g){return g.Status!=="Declined"&&!(SNOT[id]&&SNOT[id].test(g.Category||""))&&SKEY[id].some(function(k){return has(g,k[0],k[1])})})});
+  var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4},used={},jobs=[];
+  function base(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(F.near(g)?0:3)+(ST[g.Status]==null?5:ST[g.Status])/10}
   PICKS={};
-  /* fill the sessions with the fewest candidates first; someone already suggested elsewhere moves down the list */
-  Object.keys(pool).sort(function(a,b){return pool[a].length-pool[b].length}).forEach(function(id){
-    var L=pool[id].slice().sort(function(a,b){return ((used[a.Name]||0)*25+base(a))-((used[b.Name]||0)*25+base(b))});
-    L.slice(0,6).forEach(function(g){used[g.Name]=(used[g.Name]||0)+1});
-    PICKS[id]=L});
+  Object.keys(SKEY).forEach(function(id){PICKS[id]=[];SKEY[id].forEach(function(r,i){
+    jobs.push({id:id,i:i,r:r,pool:GUESTS.filter(function(g){return g.Status!=="Declined"&&r[2](g)})})})});
+  /* smallest pools first; a person already suggested elsewhere moves down, and is not repeated inside one session */
+  jobs.sort(function(a,b){return a.pool.length-b.pool.length}).forEach(function(j){
+    var taken={};PICKS[j.id].forEach(function(x){if(x)x.show.forEach(function(g){taken[g.Name]=1})});
+    var L=j.pool.filter(function(g){return !taken[g.Name]}).sort(function(a,b){return ((used[a.Name]||0)*6+base(a))-((used[b.Name]||0)*6+base(b))});
+    var show=L.slice(0,Math.min(4,Math.max(2,j.r[1])));
+    show.forEach(function(g){used[g.Name]=(used[g.Name]||0)+1});
+    PICKS[j.id][j.i]={label:j.r[0],need:j.r[1],total:j.pool.length,show:show}});
 }
-var GUESTS=[];
 function keyPeople(id){
   if(!SKEY[id])return "";
   if(!PICKS)pickAll();
-  var L=PICKS[id]||[];
-  if(!L.length)return '<div class="kp"><b>Suggested people</b><p>No one on the guest list yet.</p></div>';
-  return '<div class="kp"><b>Suggested people · '+Math.min(6,L.length)+" of "+L.length+" who fit</b><ul>"+L.slice(0,6).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"")+"</small></li>"}).join("")+"</ul></div>";
+  return '<div class="kp"><b>Who this session needs, and who fits</b><div class="roles">'+PICKS[id].map(function(r){
+    return '<div class="rolerow'+(r.show.length?"":" gap")+'"><div class="rl"><span>'+esc(r.label)+"</span><small>Need "+r.need+" · "+r.total+" on the list</small></div><ul>"+(r.show.length?r.show.map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+"</small></li>"}).join(""):'<li class="none"><small>No one on the list yet</small></li>')+"</ul></div>"}).join("")+"</div></div>";
 }
+var GUESTS=[];
 /* founder meetings: the kinds of one-to-one meeting, and who on the guest list fits each */
 var MTYPES=[
  {t:"Customer or pilot",why:"A company that could buy or run a pilot.",out:"A pilot, a trial or a clear no.",f:function(g){return g.Category==="Corporate"&&!/Legal/.test(g["Program use"]||"")||/Host a facility tour/.test(g["Role(s)"]||"")&&g.Category!=="Founder"},none:"No buyers on the list yet. These names depend on each founder's sector."},
