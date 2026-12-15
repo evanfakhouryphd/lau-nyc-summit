@@ -48,7 +48,7 @@ DATES = [("Jan 2027", "Dates and program confirmed", "all"), ("Feb 26", "Hosts a
 def build(d):
     S = []
     # 1 cover
-    S.append(eyebrow("LAU SUMMIT", "New York", "June 8 to 22, 2027") + f'<h1 data-r style="--i:1">{t(d["cover"])}</h1>'
+    S.append(eyebrow("LAU SUMMIT", "New York", "June 8 to 22, 2027", "By invitation") + f'<h1 data-r style="--i:1">{t(d["cover"])}</h1>'
              f'<p class="sub wide" data-r style="--i:2">{t(d["sub"])}</p>'
              '<div class="clocklabel" data-r style="--i:3">First morning in New York</div>'
              '<div class="clock" id="clock" data-r style="--i:3"><div><b>0</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div></div>')
@@ -63,6 +63,10 @@ def build(d):
     # 4 what you get
     S.append(eyebrow(d["tag"], "What you get") + f'<h2 data-r style="--i:1">{t(d["gets_title"])}</h2>'
              + track([card(f"0{i+1}", h, p) for i, (h, p) in enumerate(d["gets"])]))
+    # the room: who else is there
+    S.append(eyebrow("The room", "By invitation only") + '<h2 data-r style="--i:1">And then there is <em>the room.</em></h2>'
+             f'<p class="sub wide" data-r style="--i:2">{t(d.get("room_sub", ROOM_SUB))}</p>'
+             + track([card(f"0{i+1}", h, p) for i, (h, p) in enumerate(d["room"])], "Who you meet"))
     # 5 the standard
     S.append(eyebrow("The standard") + '<h2 data-r style="--i:1">Built to end in <em>signed deals.</em></h2>'
              '<p class="sub wide" data-r style="--i:2">Each company sets one goal before it flies. LAU reports progress at three months and at nine.</p>'
@@ -91,7 +95,7 @@ def build(d):
              '<p class="sub wide" data-r style="--i:3">SUMMIT is run by LAU Engine in collaboration with the Debbane Enterprise Hub at LAU New York, in Midtown Manhattan.</p>')
     # 10 velocity
     S.append(eyebrow("June 22", "The closing night") + '<h2 data-r style="--i:1">LAU <em>Velocity.</em></h2>'
-             '<p class="sub wide" data-r style="--i:2">One evening in New York with the President of LAU. Founders, investors, executives, alumni and partners in the same room.</p>'
+             '<p class="sub wide" data-r style="--i:2">An invitation-only evening in New York with the President of LAU. Founders, investors, executives, alumni and partners in the same room, once a year.</p>'
              f'<div class="seats" data-r style="--i:3">{t(d["vel"])}</div>')
     # 11 the calendar
     rows = "".join(f'<div class="{"me" if k in d["dates"] else ""}" data-r style="--i:{i+2}"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for i, (a, b, k) in enumerate(DATES))
@@ -107,9 +111,11 @@ def build(d):
     body = "\n".join(f'<section class="slide">{s}</section>' for s in S)
     return TPL.replace("__LABEL__", html.escape(d["label"])).replace("__TAG__", html.escape(d["tag"])).replace("__SLIDES__", body)
 
+ROOM_SUB = "Invitation only, once a year. The founders are the reason to come. The people beside you are the reason to stay."
 COMMON_INVEST_WEEKS = "Investors come in at three points. Everything else prepares the founders for them."
 DECKS = {
-"vc": dict(label="For venture investors", tag="Venture investors",
+"vc": dict(room=[('Co-investors', 'Funds and angels looking at the same companies. Rounds get built at this table.'), ('Operators who have scaled', 'Founders who built in the US. Your next CEO, board member or scout.'), ('Corporate leaders', 'Executives who become customers and partners for your portfolio.'), ("LAU's leadership", 'The President and leadership of a university with a campus in New York.')],
+    label="For venture investors", tag="Venture investors",
     cover="See them *first.*", sub="Eight Lebanese-built companies, selected and prepared, in New York for two weeks in June 2027.",
     why_title="Why this is worth *your hour.*", why=[
         ("Filtered before you meet them", "Each company has come through an accelerator or is already in market, and has been through a pitch calibration with US investors."),
@@ -130,7 +136,8 @@ DECKS = {
     urg_title="The room is *small by design.*", dates=["guest", "brief"], seats="Six to eight investors at office hours. Eight seats at the dinner.",
     close="Take a seat at *the table.*", close_sub="Tell us which sessions fit your calendar. We will send the company briefs in April.", subject="venture investor"),
 
-"angel": dict(label="For angel investors", tag="Angel investors",
+"angel": dict(room=[('Venture funds', 'The investors who lead the rounds you seed. Meet them before you need them.'), ('Other angels', 'People to share deals and diligence with, in New York and across the diaspora.'), ('Founders who have scaled', 'Operators worth backing again, or building with.'), ('Corporate leaders', 'Executives who can open a market for the companies you back.')],
+    label="For angel investors", tag="Angel investors",
     cover="Back them *early.*", sub="Meet eight founders at the moment a first US cheque changes the company.",
     why_title="Why angels matter *most here.*", why=[
         ("Small rounds, real leverage", "These companies raise modest first rounds. One cheque and one introduction move them further now than at any later stage."),
@@ -151,7 +158,8 @@ DECKS = {
     urg_title="A few seats, *by design.*", dates=["guest", "brief"], seats="Three angel seats at office hours. One on the calibration panel.",
     close="Be the first cheque *they remember.*", close_sub="Tell us which sessions fit your calendar. We will send the company briefs in April.", subject="angel investor"),
 
-"finance": dict(label="For banks, finance and professional firms", tag="Banking and finance",
+"finance": dict(room=[('Investors', 'Funds and angels whose portfolio companies need a bank and advisors.'), ('Founders who have scaled', 'Later-stage companies with larger needs than the cohort.'), ('Corporate leaders', 'Executives from industry, in a room small enough to talk.'), ("LAU's leadership and alumni", 'A New York community of professionals and decision makers.')],
+    label="For banks, finance and professional firms", tag="Banking and finance",
     cover="Open the *US door.*", sub="Eight companies arrive in June needing an account, a structure and a first conversation with US finance.",
     why_title="Why it pays to be *in the room.*", why=[
         ("Clients on day one", "The cohort sets up US entities and accounts in the same two weeks. The firm in the room is the firm they call."),
@@ -172,7 +180,8 @@ DECKS = {
     urg_title="One partner *per role.*", dates=["host", "guest"], seats="One banking partner. Three finance seats at the roundtable.",
     close="Be their first call *in New York.*", close_sub="Tell us who should lead for your firm and we will fix the dates.", subject="banking and finance"),
 
-"sponsor": dict(label="For partners and sponsors", tag="Partners and sponsors",
+"sponsor": dict(room=[('Investors', 'Venture funds and angels from New York and the diaspora.'), ('Executives', 'Corporate and finance leaders who came for the founders and stay for the room.'), ('Founders who have scaled', 'The names the diaspora follows.'), ("LAU's leadership", 'The President, the leadership and the alumni community in New York.')],
+    label="For partners and sponsors", tag="Partners and sponsors",
     cover="Put your name on *the room.*", sub="In June 2027, LAU gathers New York's Lebanese founders, investors and alumni around eight companies.",
     why_title="Why partners *choose this.*", why=[
         ("The audience", "Founders, investors, executives and LAU's leadership, at the showcase during New York Tech Week and again at LAU Velocity."),
@@ -193,7 +202,8 @@ DECKS = {
     urg_title="Roles are agreed *by February.*", dates=["host"], seats="One partner per event. Partnership terms are set with LAU.",
     close="Stand behind *the founders.*", close_sub="Tell us which part of SUMMIT you want to make yours. We will bring the right people from LAU to the conversation.", subject="partnership"),
 
-"founder": dict(label="For founders who made the move", tag="Founders",
+"founder": dict(room=[('Investors', 'Funds and angels, in a setting where nobody is pitching you.'), ('Other founders', 'Peers at your stage and beyond. Partnerships and hires start here.'), ('Corporate leaders', 'Buyers and partners for your own company.'), ('Talent', 'Eight teams and a community of alumni engineers and operators.')],
+    label="For founders who made the move", tag="Founders",
     cover="You made the move. *Show them how.*", sub="Eight founders from LAU are attempting what you did. Two hours of your time changes their two weeks.",
     why_title="Why it has to be *you.*", why=[
         ("You are the proof", "A founder from Lebanon who built in the US is the one person they will believe."),
@@ -214,7 +224,8 @@ DECKS = {
     urg_title="A few seats, *each one visible.*", dates=["host", "guest"], seats="One lunch host. One moderator. Three panel seats.",
     close="Be the founder *you needed.*", close_sub="Tell us which one fits. We will work around your calendar.", subject="founder"),
 
-"industry": dict(label="For industry and corporate leaders", tag="Industry",
+"industry": dict(room=[('Other industry leaders', 'Peers from adjacent sectors, in a room built for conversation.'), ('Investors', 'Funds that know where your sector is going and who is building it.'), ('Founders who have scaled', 'Suppliers, partners and future executives for your own organization.'), ('Universities', 'Research and talent, through LAU and its partner institutions.')],
+    label="For industry and corporate leaders", tag="Industry",
     cover="See it *before your competitors.*", sub="Eight startups come to New York in June 2027 with products ready for a pilot.",
     why_title="Why give it *an afternoon.*", why=[
         ("Pilots, not pitches", "Each company arrives with a defined offer and a pilot it can start within weeks."),
@@ -235,7 +246,8 @@ DECKS = {
     urg_title="The shortlist goes out *in April.*", dates=["host", "brief"], seats="Four to five buyers. One host company.",
     close="Find the product *you would have built.*", close_sub="Tell us your sector and the problems on your desk. We will match the companies.", subject="industry"),
 
-"academic": dict(label="For universities and innovation institutions", tag="Universities",
+"academic": dict(room=[('Investors', 'Funds and angels who back research that reaches the market.'), ('Industry leaders', 'Companies looking for research partners and graduates.'), ('Founders', 'People who turned university work into companies.'), ('Other institutions', "Innovation and research leaders from LAU's partner universities.")],
+    label="For universities and innovation institutions", tag="Universities",
     cover="Two institutions. *One room.*", sub="LAU's startup cohort is in New York for two weeks in June 2027. Your innovation office and ours should meet.",
     why_title="Why open *your doors.*", why=[
         ("A partner on the ground", "LAU is chartered by the New York State Board of Regents and has a campus in Manhattan."),
@@ -256,7 +268,8 @@ DECKS = {
     urg_title="One host campus. *Decided by February.*", dates=["host", "guest"], seats="One host institution. Three guest institutions.",
     close="Let our founders *meet yours.*", close_sub="Tell us who leads innovation at your institution. We will propose a visit and a first joint step.", subject="university partnership"),
 
-"network": dict(label="For diaspora networks and ecosystem organizations", tag="Networks",
+"network": dict(room=[('Investors', 'Funds and angels your members want to meet.'), ('Industry and finance leaders', 'Executives who rarely share one room with founders.'), ('Founders who have scaled', 'The members you most want active in your network.'), ('Other networks', 'Diaspora and ecosystem organizations working toward the same end.')],
+    label="For diaspora networks and ecosystem organizations", tag="Networks",
     cover="Your members. *Our founders.*", sub="Eight companies come to New York in June 2027. Your network decides how far they get.",
     why_title="Why we come *to you first.*", why=[
         ("You hold the introductions", "Every meeting that matters starts with someone your members already trust."),
@@ -277,7 +290,8 @@ DECKS = {
     urg_title="Hosts are named *by February.*", dates=["host", "guest"], seats="Eight hosts, one per founder. One co-host for the showcase.",
     close="Bring your network *to the table.*", close_sub="Tell us who should speak for your organization. We will share the plan and the names we need.", subject="network partnership"),
 
-"alumni": dict(label="For LAU alumni in New York", tag="LAU alumni",
+"alumni": dict(room=[('Fellow alumni', "LAU graduates across New York's finance, technology, medicine and law."), ('Investors and executives', 'They came for the founders. You are in the same room.'), ('Founders', 'Alumni who built companies here, and the eight who are about to.'), ("LAU's leadership", "The President and the university's New York team.")],
+    label="For LAU alumni in New York", tag="LAU alumni",
     cover="Your university is *coming to New York.*", sub="Eight LAU founders. Two weeks in June 2027. Be the person they know in the city.",
     why_title="Why it starts *with you.*", why=[
         ("One introduction", "The right name from the right person is worth more than a month of cold emails."),
@@ -298,7 +312,9 @@ DECKS = {
     urg_title="Eight hosts. *One each.*", dates=["host"], seats="Eight hosts, one per founder. Named by February 26.",
     close="Be the person they *know in New York.*", close_sub="Tell us your field and where you work. We will match you with a founder.", subject="alumni host"),
 
-"startups": dict(label="For founders who want a place in the cohort", tag="Apply",
+"startups": dict(room=[('Investors', 'Venture funds and angels who came to meet you.'), ('Buyers', 'Corporate and industry leaders with budgets and problems to solve.'), ('Founders who made the move', 'People who did it before you and will take your call.'), ("LAU's New York community", 'Alumni and leadership who open doors long after June.')],
+    room_sub="Invitation only, once a year. Everyone in the room came to meet companies like yours.",
+    label="For founders who want a place in the cohort", tag="Apply",
     cover="Your company, *in New York.*", sub="Two weeks in June 2027. Meetings booked before you land. One goal: a signed deal.",
     why_title="Why founders *want this.*", why=[
         ("Meetings, not a tour", "Six meetings booked for you before you fly, with buyers, investors and experts chosen for your company."),
