@@ -1061,7 +1061,7 @@ function renderProgram(G){
   $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
 }
 /* ---------- render ---------- */
-var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"],["decks","Decks"]];
+var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"],["decks","Deck"]];
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 async function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
@@ -1100,8 +1100,8 @@ async function render(){
     detail:function(o){return dl([["Use in SUMMIT",esc(o["Use in SUMMIT"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
-  var DK=[["investors","Investors: venture funds and angels","See them first."],["industry","Industry and finance","See it before your competitors."],["founder","Founders who made the move","You made the move. Show them how."],["academic","Universities and innovation institutions","Two institutions. One room."],["alumni","LAU alumni in New York","Your university is coming to New York."],["network","Diaspora networks","Your members. Our founders."],["sponsor","Partners and sponsors","Put your name on the room."]];
-  $("#s-decks").innerHTML='<div class="headrow"><h2>Decks</h2></div><div class="dkgrid">'+DK.map(function(d){var u=location.origin+"/decks/"+d[0]+".html";
+  var DK=[["summit","Everyone we invite","New York, by invitation."]];
+  $("#s-decks").innerHTML='<div class="headrow"><h2>The SUMMIT deck</h2></div><div class="dkgrid">'+DK.map(function(d){var u=location.origin+"/decks/"+d[0]+".html";
     return '<div class="dk"><span>For</span><h4>'+d[1]+"</h4><p>"+d[2]+'</p><div class="dka"><a href="/decks/'+d[0]+'.html" target="_blank" rel="noopener">Open deck</a><button type="button" data-u="'+u+'">Copy link</button></div></div>'}).join("")+"</div>";
   $("#s-decks").addEventListener("click",function(e){var b=e.target.closest("button[data-u]");if(!b)return;
     (navigator.clipboard?navigator.clipboard.writeText(b.dataset.u):Promise.reject()).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},1800)},function(){prompt("Copy this link",b.dataset.u)})});

@@ -20,22 +20,57 @@
   "redirects": [
     {
       "source": "/decks/vc.html",
-      "destination": "/decks/investors.html",
+      "destination": "/decks/summit.html",
       "permanent": false
     },
     {
       "source": "/decks/angel.html",
-      "destination": "/decks/investors.html",
+      "destination": "/decks/summit.html",
       "permanent": false
     },
     {
       "source": "/decks/finance.html",
-      "destination": "/decks/industry.html",
+      "destination": "/decks/summit.html",
       "permanent": false
     },
     {
       "source": "/decks/startups.html",
-      "destination": "/",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/investors.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/industry.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/founder.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/academic.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/alumni.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/network.html",
+      "destination": "/decks/summit.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/sponsor.html",
+      "destination": "/decks/summit.html",
       "permanent": false
     }
   ]

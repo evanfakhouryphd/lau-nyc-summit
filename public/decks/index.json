@@ -1,44 +1,8 @@
 [
  {
-  "key": "investors",
-  "label": "For investors: venture funds and angels",
-  "tag": "Investors",
-  "line": "See them first."
- },
- {
-  "key": "sponsor",
-  "label": "For partners and sponsors",
-  "tag": "Partners and sponsors",
-  "line": "Put your name on the room."
- },
- {
-  "key": "founder",
-  "label": "For founders who made the move",
-  "tag": "Founders",
-  "line": "You made the move. Show them how."
- },
- {
-  "key": "industry",
-  "label": "For industry, corporate and finance leaders",
-  "tag": "Industry and finance",
-  "line": "See it before your competitors."
- },
- {
-  "key": "academic",
-  "label": "For universities and innovation institutions",
-  "tag": "Universities",
-  "line": "Two institutions. One room."
- },
- {
-  "key": "network",
-  "label": "For diaspora networks and ecosystem organizations",
-  "tag": "Networks",
-  "line": "Your members. Our founders."
- },
- {
-  "key": "alumni",
-  "label": "For LAU alumni in New York",
-  "tag": "LAU alumni",
-  "line": "Your university is coming to New York."
+  "key": "summit",
+  "label": "The invitation",
+  "tag": "By invitation",
+  "line": "New York, by invitation."
  }
 ]
