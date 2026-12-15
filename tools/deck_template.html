@@ -82,15 +82,15 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
 .track{display:flex;gap:clamp(12px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(22px,6vw,96px) 14px;scrollbar-width:none;cursor:grab;scroll-behavior:smooth}
 .track::-webkit-scrollbar{display:none}
 .track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
-.card{flex:0 0 clamp(250px,27vw,400px);scroll-snap-align:start;scroll-margin-left:clamp(22px,6vw,96px);min-height:clamp(210px,32vh,330px);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(10px);display:flex;flex-direction:column;transition:transform .35s,border-color .35s,background .35s;user-select:none}
+.card{flex:1 0 clamp(200px,15vw,400px);max-width:440px;scroll-snap-align:start;scroll-margin-left:clamp(22px,6vw,96px);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));backdrop-filter:blur(10px);display:flex;flex-direction:column;transition:transform .35s,border-color .35s,background .35s;user-select:none}
 .card:hover{transform:translateY(-6px);border-color:var(--lime);background:linear-gradient(160deg,rgba(197,232,108,.14),rgba(255,255,255,.03))}
 .card .n{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--mint);text-transform:uppercase}
-.card h3{font-size:clamp(21px,2vw,30px);font-weight:800;line-height:1.12;margin:auto 0 10px;letter-spacing:-.01em}
+.card h3{font-size:clamp(21px,2vw,30px);font-weight:800;line-height:1.12;margin:16px 0 10px;letter-spacing:-.01em}
 .card p{font-size:clamp(14px,1.1vw,16px);line-height:1.5;color:#C8D6D2}
 .card ul{list-style:none;margin-top:4px}
 .card li{font-size:clamp(13.5px,1.05vw,15.5px);line-height:1.4;color:#D6E2DE;padding:7px 0;border-top:1px solid var(--line)}
 .card li b{color:var(--lime);font-weight:800}
-.card.wk{min-height:0}.card.wk h3{margin:14px 0 10px}
+.card.wk h3{margin:14px 0 10px}
 .card.hl{border-color:var(--lime);background:linear-gradient(160deg,rgba(197,232,108,.2),rgba(0,103,81,.25))}
 .card .when{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--bg);background:var(--lime);border-radius:99px;padding:4px 11px;margin-bottom:6px}
 .hnav{display:flex;align-items:center;gap:12px;padding:0 clamp(22px,6vw,96px);margin-top:6px}
@@ -132,8 +132,7 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
   .points{grid-template-columns:1fr;gap:18px}
   .goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goals small{margin-bottom:14px}
-  .card{flex-basis:80vw;min-height:230px}
-  .card.wk{min-height:0}
+  .card{flex:0 0 80vw;max-width:none}
   .dates div{grid-template-columns:96px 1fr;gap:12px}
   .ghost{bottom:70px;opacity:.7}
   .clock div{min-width:0;flex:1 1 0;padding:12px 10px 10px}
@@ -144,8 +143,9 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
   .sub{font-size:clamp(16px,1.45vw,20px);margin-top:12px}
   .eyebrow{margin-bottom:12px}
   .hwrap{margin-top:18px}
-  .card{min-height:200px;padding:18px 20px}
-  .card.wk{min-height:0}.card.wk h3{font-size:21px;margin:10px 0 6px}
+  .card{padding:18px 20px}
+  .card h3{margin-top:12px}
+  .card.wk h3{font-size:21px;margin:10px 0 6px}
   .card li{padding:5px 0;font-size:13px}
   .stats{margin-top:26px}.points{margin-top:24px}.goals{margin-top:22px}
   .dates{margin-top:20px}.dates div{padding:8px 0}
@@ -198,7 +198,10 @@ __SLIDES__
     function upd(){var max=t.scrollWidth-t.clientWidth,p=max>0?t.scrollLeft/max:0,vis=Math.min(1,t.clientWidth/t.scrollWidth);
       bar.style.width=(vis*100)+"%";bar.style.transform="translateX("+(p*(1/vis-1)*100)+"%)";pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft>max-4;w.querySelector(".hnav").style.visibility=max>4?"visible":"hidden"}
     pv.onclick=function(){t.scrollBy({left:-step(),behavior:"smooth"})};nx.onclick=function(){t.scrollBy({left:step(),behavior:"smooth"})};
-    t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",upd);upd();
+    /* titles in one row share a height, so the text under them starts on one line */
+    function eq(){var hs=[].slice.call(t.querySelectorAll(".card h3")),m=0;hs.forEach(function(h){h.style.minHeight=""});hs.forEach(function(h){m=Math.max(m,h.offsetHeight)});hs.forEach(function(h){h.style.minHeight=m+"px"});upd()}
+    t.addEventListener("scroll",upd,{passive:true});window.addEventListener("resize",eq);eq();
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(eq);
     var down=false,sx=0,sl=0,moved=false;
     t.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=t.scrollLeft});
     window.addEventListener("pointermove",function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;t.classList.add("drag")}t.scrollLeft=sl-dx});
