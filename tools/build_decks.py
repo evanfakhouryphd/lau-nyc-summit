@@ -24,9 +24,9 @@ def track(cards, label="Swipe"):
 def card(n, h, p="", when="", items=None, hl=False, cls=""):
     body = f"<p>{t(p)}</p>" if p else ""
     if items: body += "<ul>" + "".join(f"<li>{t(x)}</li>" for x in items) + "</ul>"
-    return (f'<div class="card{" hl" if hl else ""}{cls}"><span class="n">{html.escape(n)}</span>'
-            + (f'<span class="when" style="margin-top:14px">{html.escape(when)}</span>' if when else "")
-            + f"<h3>{t(h)}</h3>{body}</div>")
+    return (f'<div class="card{" hl" if hl else ""}{cls}"><div class="chead"><span class="n">{html.escape(n)}</span>'
+            + (f'<span class="when">{html.escape(when)}</span>' if when else "")
+            + f"</div><h3>{t(h)}</h3>{body}</div>")
 
 WEEKS = [
     ("Week 1 · June 8 to 13", "Calibrate and open doors", ["pitch", "setup", "hosts", "lunch", "show", "campus"]),
