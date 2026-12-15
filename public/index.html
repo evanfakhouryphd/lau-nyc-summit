@@ -322,6 +322,11 @@ button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
 .kp .rolecard li span,.kp ul.plain li span{font-size:14px}
 .kp .rolecard li small,.kp ul.plain li small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kp .rolecard li.none{border-top:0;padding:0}
+.rel{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.rel i{font-style:normal;font-size:11px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:99px;border:1px solid #BFD5CD;color:var(--forest);background:#fff}
+.rel i:first-child{background:var(--green);border-color:var(--green);color:#fff}
+.rel i.no{background:#ECEFEE;border-color:#ECEFEE;color:var(--ink)}
+.rel i.k{border:0;background:none;padding:3px 2px 3px 0;color:var(--mute);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
 .rolecard>small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
 .kp ul.plain{columns:2;column-gap:28px}.kp ul.plain li{break-inside:avoid}
 @media(max-width:700px){.kp ul.plain{columns:1}.dfacts>div,.dfacts>div+div{padding:8px 0;border-left:0}.dfacts>div+div{border-top:1px solid var(--line)}.dhead{padding:14px 16px}.dbody{padding:16px}}
@@ -902,7 +907,7 @@ var SKEY={
 var PICKS=null;
 function pickAll(){
   var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4},used={},jobs=[];
-  function base(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(F.near(g)?0:3)+(ST[g.Status]==null?5:ST[g.Status])/10}
+  function base(g){return (/^No agreement/i.test(g["LAU relationship"]||"")?40:0)+(PR[g.Priority]==null?3:PR[g.Priority])*10+(F.near(g)?0:3)+(ST[g.Status]==null?5:ST[g.Status])/10}
   PICKS={};
   Object.keys(SKEY).forEach(function(id){PICKS[id]=[];SKEY[id].forEach(function(r,i){
     jobs.push({id:id,i:i,r:r,pool:GUESTS.filter(function(g){return g.Status!=="Declined"&&r[2](g)})})})});
@@ -915,7 +920,9 @@ function pickAll(){
     PICKS[j.id][j.i]={label:j.r[0],need:j.r[1],total:j.pool.length,show:show}});
 }
 function dbox(title,chips,body){return '<div class="dhead"><h3>'+esc(title)+'</h3><div class="dmeta">'+chips.filter(Boolean).map(function(c){return "<span>"+esc(c)+"</span>"}).join("")+'</div></div><div class="dbody">'+body+"</div>"}
-function person(g){return '<li><span>'+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small></li>"}
+function relChips(v,lab){var a=String(v||"").split(/\s*·\s*/).filter(Boolean);if(!a.length)return "";
+  return '<div class="rel">'+(lab?'<i class="k">With LAU</i>':"")+a.map(function(x,i){return "<i"+(i===0&&/^No agreement/i.test(x)?' class="no"':"")+">"+esc(x)+"</i>"}).join("")+"</div>"}
+function person(g){return '<li><span>'+esc(String(g.Name||"").replace(/\s*\(contact to identify\)/i,""))+"</span><small>"+esc(g["Organization and role"]||"")+"</small>"+relChips(g["LAU relationship"])+"</li>"}
 function keyPeople(id){
   if(!SKEY[id])return "";
   if(!PICKS)pickAll();
@@ -1168,11 +1175,11 @@ async function render(){
       dupe:function(v){return G.some(function(o){return (o.Name||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
     title:"Guest list",lead:"",
-    search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
+    search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o["LAU relationship"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
     filters:[["Program use","Program use",true],["Category","Category"],["Status","Status"],["Relationship owner","Owner"],["Priority","Priority"]],
     head:["Name","Category","Status","Owner","Priority","Use in the program","Location"],
     row:function(o){return '<td><div class="n">'+esc(o.Name)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Program use"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
-    detail:function(o){return dl([["Why them, and the ask",esc(o["Why them, and the ask"]),1],["Can do for SUMMIT",esc(o["Role(s)"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
+    detail:function(o){return dl([["Relationship with LAU",relChips(o["LAU relationship"]),1],["Why them, and the ask",esc(o["Why them, and the ask"]),1],["Can do for SUMMIT",esc(o["Role(s)"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
   });
 
   /* pipeline */
