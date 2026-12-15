@@ -508,6 +508,16 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
   .el h4{font-size:17px}
   .el p{font-size:13.5px;margin:10px 0 10px}
 }
+.dkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.dk{background:#070B0D;color:#fff;border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;min-height:210px;background-image:radial-gradient(70% 80% at 100% 0,rgba(0,171,142,.35),transparent 70%),radial-gradient(60% 70% at 0 100%,rgba(0,103,81,.6),transparent 72%)}
+.dk span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#00C389}
+.dk h4{font-size:21px;line-height:1.15;margin:4px 0 0;color:#fff}
+.dk p{font-style:italic;color:var(--lime);margin:auto 0 16px;font-size:16px;font-weight:500}
+.dka{display:flex;gap:8px;flex-wrap:wrap}
+.dka a,.dka button{font:inherit;font-size:13px;font-weight:800;border-radius:99px;padding:9px 16px;cursor:pointer;text-decoration:none}
+.dka a{background:var(--lime);color:#070B0D;border:1.5px solid var(--lime)}
+.dka button{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.dka button:hover{border-color:#fff}
 .bsec>h2{margin-bottom:14px}
 .mspos{display:none}
 @media(max-width:700px){
@@ -647,6 +657,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 </section>
     <section id="s-guests"></section>
     <section id="s-pipeline"></section>
+  <section id="s-decks"></section>
   </main>
   <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York. Lebanese American University: LAU Engine, in collaboration with the Debbane Enterprise Hub, New York. Only the relationship owner contacts a guest. <a href="#" id="lock">Lock this page</a></p></div></footer>
 </div>
@@ -1050,7 +1061,7 @@ function renderProgram(G){
   $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
 }
 /* ---------- render ---------- */
-var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"]];
+var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"],["decks","Decks"]];
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 async function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
@@ -1089,6 +1100,11 @@ async function render(){
     detail:function(o){return dl([["Use in SUMMIT",esc(o["Use in SUMMIT"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Education",esc(o.Education)||'<span class="s">Not known yet</span>'],["Route in",esc(o["Route in"])],["Notes",esc(o.Notes),1]])}
   });
 
+  var DK=[["vc","Venture investors","See them first."],["angel","Angel investors","Back them early."],["finance","Banking and finance","Open the US door."],["sponsor","Partners and sponsors","Put your name on the room."],["founder","Founders who made the move","You made the move. Show them how."],["industry","Industry and corporate leaders","See it before your competitors."],["academic","Universities and innovation institutions","Two institutions. One room."],["network","Diaspora networks","Your members. Our founders."],["alumni","LAU alumni in New York","Your university is coming to New York."],["startups","Founders applying to the cohort","Your company, in New York."]];
+  $("#s-decks").innerHTML='<div class="headrow"><h2>Decks</h2></div><div class="dkgrid">'+DK.map(function(d){var u=location.origin+"/decks/"+d[0]+".html";
+    return '<div class="dk"><span>For</span><h4>'+d[1]+"</h4><p>"+d[2]+'</p><div class="dka"><a href="/decks/'+d[0]+'.html" target="_blank" rel="noopener">Open deck</a><button type="button" data-u="'+u+'">Copy link</button></div></div>'}).join("")+"</div>";
+  $("#s-decks").addEventListener("click",function(e){var b=e.target.closest("button[data-u]");if(!b)return;
+    (navigator.clipboard?navigator.clipboard.writeText(b.dataset.u):Promise.reject()).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},1800)},function(){prompt("Copy this link",b.dataset.u)})});
   window.__guestFilter=function(col,val){TG.filter(col,val);show("guests")};
   var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"program");
 }

@@ -15,3 +15,9 @@ The Guest list and Global Bridge pipeline tabs have an add form. An entry is sen
 (checked against a one-way hash; the passcode is not stored anywhere in this repository or in the database).
 Entries wait in the private `summit.entries` table and show on the site marked "New". The daily refresh writes
 them into the master workbook with `tools/append_rows.py` (append only), marks them merged, and rebuilds the lists.
+
+## Outreach decks
+
+`public/decks/<audience>.html` are public, full-screen pitch decks (no passcode), one per audience, listed on the Decks tab.
+They are generated: edit the text in `tools/build_decks.py` (layout in `tools/deck_template.html`), run
+`python3 tools/build_decks.py`, and commit `public/decks/`. They contain no guest or pipeline data.

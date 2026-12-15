@@ -1,0 +1,62 @@
+[
+ {
+  "key": "vc",
+  "label": "For venture investors",
+  "tag": "Venture investors",
+  "line": "See them first."
+ },
+ {
+  "key": "angel",
+  "label": "For angel investors",
+  "tag": "Angel investors",
+  "line": "Back them early."
+ },
+ {
+  "key": "finance",
+  "label": "For banks, finance and professional firms",
+  "tag": "Banking and finance",
+  "line": "Open the US door."
+ },
+ {
+  "key": "sponsor",
+  "label": "For partners and sponsors",
+  "tag": "Partners and sponsors",
+  "line": "Put your name on the room."
+ },
+ {
+  "key": "founder",
+  "label": "For founders who made the move",
+  "tag": "Founders",
+  "line": "You made the move. Show them how."
+ },
+ {
+  "key": "industry",
+  "label": "For industry and corporate leaders",
+  "tag": "Industry",
+  "line": "See it before your competitors."
+ },
+ {
+  "key": "academic",
+  "label": "For universities and innovation institutions",
+  "tag": "Universities",
+  "line": "Two institutions. One room."
+ },
+ {
+  "key": "network",
+  "label": "For diaspora networks and ecosystem organizations",
+  "tag": "Networks",
+  "line": "Your members. Our founders."
+ },
+ {
+  "key": "alumni",
+  "label": "For LAU alumni in New York",
+  "tag": "LAU alumni",
+  "line": "Your university is coming to New York."
+ },
+ {
+  "key": "startups",
+  "label": "For founders who want a place in the cohort",
+  "tag": "Apply",
+  "line": "Your company, in New York."
+ }
+]
