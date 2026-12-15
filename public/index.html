@@ -258,13 +258,22 @@ button.ev{cursor:pointer;transition:box-shadow .12s}
 button.ev:hover{box-shadow:0 0 0 2px var(--teal)}
 button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
 .ev .need{display:block;margin-top:2px;font-size:11px;font-weight:600;opacity:.75}
-.detail{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--leaf);border-radius:16px;padding:20px 22px;display:none}
+.detail{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:none;box-shadow:0 6px 24px rgba(19,50,43,.07)}
 .detail.on{display:block}
-.detail h3{font-size:20px;color:var(--green)}
-.detail .when{color:var(--mute);font-weight:600;margin:2px 0 12px}
+.dhead{background:var(--green);color:#fff;padding:18px 24px 16px}
+.dhead h3{font-size:21px;color:#fff;line-height:1.25}
+.dmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dmeta span{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 11px}
+.dmeta span:first-child{background:var(--lime);color:var(--deep)}
+.dbody{padding:20px 24px 22px}
+.dfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0}
+.dfacts>div{padding:2px 22px 2px 0;font-size:14px;line-height:1.5}
+.dfacts>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.dfacts b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:4px}
+.dlead{margin:0;max-width:760px;font-size:14.5px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 26px}
-.kp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.kp>b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:8px}
+.kp{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.kp>b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:12px}
 .kp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .kp li{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#FAFCFB}
 .kp li span{display:block;font-weight:800;color:var(--deep)}
@@ -280,15 +289,20 @@ button.ev.sel{box-shadow:0 0 0 2.5px var(--leaf)}
 .mtype li{border:0;border-top:1px solid var(--line);border-radius:0;padding:5px 0;background:none}
 .mtype li span{font-size:13px}
 .mtype>small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
-.roles{display:grid;gap:0}
-.rolerow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px 16px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
-.rolerow:first-child{border-top:0;padding-top:0}
-.rl span{display:block;font-weight:800;color:var(--deep);font-size:14px}
-.rl small{color:var(--mute);font-size:12px}
-.rolerow.gap .rl span{color:var(--ink)}
-.rolerow ul{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
-.rolerow li.none{border-style:dashed;background:none}
-@media(max-width:700px){.rolerow{grid-template-columns:1fr}}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rolecard{background:#F7FAF8;border-radius:12px;padding:14px 16px 12px}
+.rolecard.gap{background:none;border:1.5px dashed var(--line)}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.rl span{font-weight:800;color:var(--deep);font-size:14.5px;line-height:1.25}
+.rl i{font-style:normal;font-size:11px;font-weight:800;color:var(--forest);background:#fff;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.kp .rolecard ul,.kp ul.plain{display:block}
+.kp .rolecard li,.kp ul.plain li{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:7px 0}
+.kp .rolecard li span,.kp ul.plain li span{font-size:14px}
+.kp .rolecard li small,.kp ul.plain li small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp .rolecard li.none{border-top:0;padding:0}
+.rolecard>small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
+.kp ul.plain{columns:2;column-gap:28px}.kp ul.plain li{break-inside:avoid}
+@media(max-width:700px){.kp ul.plain{columns:1}.dfacts>div,.dfacts>div+div{padding:8px 0;border-left:0}.dfacts>div+div{border-top:1px solid var(--line)}.dhead{padding:14px 16px}.dbody{padding:16px}}
 .kp p{margin:8px 0 0;font-size:13px;color:var(--mute)}
 .dgrid b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
 @media(max-width:900px){
@@ -527,8 +541,8 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
   .mcard .when{font-size:14px}
   .mtop span{font-size:10.5px}
   .dgrid{grid-template-columns:1fr;gap:10px}
-  .detail{padding:16px 14px;border-radius:12px}
-  .detail h3{font-size:18px}
+  .detail{border-radius:12px}
+  .dhead h3{font-size:18px}
   .kp ul,.rolerow ul{grid-template-columns:1fr}
   .qstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .qstats div{padding:10px}.qstats b{font-size:20px}.qstats span{font-size:11px;line-height:1.25;display:block}
@@ -834,11 +848,13 @@ function pickAll(){
     show.forEach(function(g){used[g.Name]=(used[g.Name]||0)+1});
     PICKS[j.id][j.i]={label:j.r[0],need:j.r[1],total:j.pool.length,show:show}});
 }
+function dbox(title,chips,body){return '<div class="dhead"><h3>'+esc(title)+'</h3><div class="dmeta">'+chips.filter(Boolean).map(function(c){return "<span>"+esc(c)+"</span>"}).join("")+'</div></div><div class="dbody">'+body+"</div>"}
+function person(g){return '<li><span>'+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small></li>"}
 function keyPeople(id){
   if(!SKEY[id])return "";
   if(!PICKS)pickAll();
-  return '<div class="kp"><b>Who this session needs, and who fits</b><div class="roles">'+PICKS[id].map(function(r){
-    return '<div class="rolerow'+(r.show.length?"":" gap")+'"><div class="rl"><span>'+esc(r.label)+"</span><small>Need "+r.need+" · "+r.total+" on the list</small></div><ul>"+(r.show.length?r.show.map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+"</small></li>"}).join(""):'<li class="none"><small>No one on the list yet</small></li>')+"</ul></div>"}).join("")+"</div></div>";
+  return '<div class="kp"><b>Who is needed</b><div class="roles">'+PICKS[id].map(function(r){
+    return '<div class="rolecard'+(r.show.length?"":" gap")+'"><div class="rl"><span>'+esc(r.label)+"</span><i>Need "+r.need+"</i></div><ul>"+(r.show.length?r.show.map(person).join(""):'<li class="none"><small>No one on the list yet</small></li>')+"</ul>"+(r.total>r.show.length?"<small>"+(r.total-r.show.length)+" more on the list</small>":"")+"</div>"}).join("")+"</div></div>";
 }
 var GUESTS=[];
 /* founder meetings: the kinds of one-to-one meeting, and who on the guest list fits each */
@@ -855,16 +871,16 @@ function showMeet(b,scroll){
   function rank(g){return (PR[g.Priority]==null?3:PR[g.Priority])*10+(NY.test(g.Location||"")?0:3)}
   var note=label==="Second meetings"?"Follow-up meetings with the people who showed interest in the first two weeks, held at their office.":(label==="Final meetings"?"Last follow-ups before the close-out. Every open conversation gets an owner and a date.":"One-to-one meetings between a founder and one person, 30 to 45 minutes, booked before travel. Six per founder, 48 in total, each with one stated goal.");
   el.className="detail on";
-  el.innerHTML="<h3>"+esc(label)+'</h3><div class="when">'+esc(b.dataset.d)+", morning</div><p>"+note+'</p><div class="kp"><b>Five kinds of meeting</b><div class="mt">'+MTYPES.map(function(m){
+  el.innerHTML=dbox(label,[b.dataset.d+", morning","Lead: Debbane Enterprise Hub team"],'<p class="dlead">'+note+'</p><div class="kp"><b>Five kinds of meeting</b><div class="mt">'+MTYPES.map(function(m){
     var L=GUESTS.filter(function(g){return g.Status!=="Declined"&&m.f(g)}).sort(function(x,y){return rank(x)-rank(y)});
-    return '<div class="mtype'+(L.length?"":" gap")+'"><h5>'+m.t+"<span>"+L.length+"</span></h5><p>"+m.why+"</p><p><b>Result:</b> "+m.out+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+"</ul>"+(L.length>4?"<small>"+(L.length-4)+" more in the guest list</small>":""):"<small>"+(m.none||"No one on the list yet.")+"</small>")+"</div>"}).join("")+"</div></div>";
+    return '<div class="mtype'+(L.length?"":" gap")+'"><h5>'+m.t+"<span>"+L.length+"</span></h5><p>"+m.why+"</p><p><b>Result:</b> "+m.out+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+"</ul>"+(L.length>4?"<small>"+(L.length-4)+" more in the guest list</small>":""):"<small>"+(m.none||"No one on the list yet.")+"</small>")+"</div>"}).join("")+"</div></div>");
   if(scroll)el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function showS(id,scroll){
   var x=S[id];if(!x)return;
   [].forEach.call(document.querySelectorAll("button.ev"),function(b){b.classList.toggle("sel",b.dataset.s===id)});
   var el=$("#detail");el.className="detail on";
-  el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+esc(x.when)+'</div><div class="dgrid"><div><b>Why it is here</b>'+esc(x.why)+"</div><div><b>How it runs</b>"+esc(x.how)+"</div><div><b>What it produces</b>"+esc(x.out)+"</div><div><b>Who to recruit</b>"+esc(x.need)+"</div><div><b>Lead</b>"+esc(x.lead)+"</div></div>"+keyPeople(id);
+  el.innerHTML=dbox(x.t,[x.when,"Lead: "+x.lead],'<div class="dfacts"><div><b>Purpose</b>'+esc(x.why)+"</div><div><b>Format</b>"+esc(x.how)+"</div><div><b>Result</b>"+esc(x.out)+"</div></div>"+keyPeople(id));
   if(scroll)el.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function renderProgram(G){
@@ -982,9 +998,10 @@ function renderProgram(G){
     if(!x){el.className="detail";el.innerHTML="";return}
     el.className="detail on";
     var kp="";
-    if(x.role&&!x.noTag&&x.c.length)kp='<div class="kp"><b>Candidates on the guest list · '+x.c.length+"</b><ul>"+x.c.slice(0,8).map(function(g){return "<li><span>"+esc(g.Name)+"</span><small>"+esc(g["Organization and role"]||"")+"</small><small>"+esc(g.Location||"")+" · Owner: "+esc(g["Relationship owner"]||"Unassigned")+" · "+esc(g.Status||"")+"</small></li>"}).join("")+"</ul>"+(x.c.length>8?"<p>"+(x.c.length-8)+" more in the guest list.</p>":"")+"</div>";
+    if(x.role&&!x.noTag&&x.c.length)kp='<div class="kp"><b>Candidates on the guest list · '+x.c.length+"</b>"+'<ul class="plain">'+x.c.slice(0,8).map(person).join("")+"</ul>"+(x.c.length>8?"<p>"+(x.c.length-8)+" more in the guest list.</p>":"")+"</div>";
     else if(x.role||x.noTag)kp='<div class="kp"><b>Candidates on the guest list</b><p>No one yet.</p></div>';
-    el.innerHTML="<h3>"+esc(x.t)+'</h3><div class="when">'+x.got+" of "+x.need+" confirmed · confirm by "+fd(x.dueD)+'</div><div class="dgrid">'+(x.s?"<div><b>For</b>"+esc(S[x.s].t)+", "+esc(S[x.s].when)+"</div><div><b>Why</b>"+esc(S[x.s].why)+"</div>":"")+"<div><b>Lead</b>"+esc(x.lead)+"</div>"+(x.note?"<div><b>Note</b>"+esc(x.note)+"</div>":"")+"</div>"+kp;
+    var facts=(x.s?"<div><b>For</b>"+esc(S[x.s].t)+", "+esc(S[x.s].when)+"</div><div><b>Purpose</b>"+esc(S[x.s].why)+"</div>":"")+(x.note?"<div><b>Note</b>"+esc(x.note)+"</div>":"");
+    el.innerHTML=dbox(x.t,[x.got+" of "+x.need+" confirmed","Confirm by "+fd(x.dueD),"Lead: "+x.lead],(facts?'<div class="dfacts">'+facts+"</div>":"")+kp);
   };
   drawTeam=function(V,isToday){
     var rows=TEAM.map(function(t,ti){
