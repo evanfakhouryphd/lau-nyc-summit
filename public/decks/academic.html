@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--pad:clamp(22px,6vw,96px);--gap:clamp(12px,1.4vw,20px);--bg:#070B0D;--ink:#F3F7F5;--mute:#9DB0AA;--line:rgba(255,255,255,.12);--green:#006751;--teal:#00AB8E;--mint:#00C389;--leaf:#78BE20;--lime:#C5E86C;--deep:#13322B}
+:root{--gold:#D6BE74;--pad:clamp(22px,6vw,96px);--gap:clamp(12px,1.4vw,20px);--bg:#070B0D;--ink:#F3F7F5;--mute:#9DB0AA;--line:rgba(255,255,255,.12);--green:#006751;--teal:#00AB8E;--mint:#00C389;--leaf:#78BE20;--lime:#C5E86C;--deep:#13322B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Raleway,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -94,20 +94,31 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
 .card .when{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--bg);background:var(--lime);border-radius:99px;padding:4px 11px;white-space:nowrap}
 .note{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-top:16px}
 .note b{color:var(--lime);font-weight:800}
-/* pipeline */
-.pipe{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:clamp(26px,5vh,56px);position:relative}
-.pipe:before{content:"";position:absolute;left:0;right:0;top:17px;height:2px;background:linear-gradient(90deg,var(--teal),var(--lime))}
-.pipe>div{position:relative;padding:0 clamp(8px,1vw,18px) 0 0}
-.pipe i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--bg);border:2px solid var(--teal);font-style:normal;font-size:12px;font-weight:900;color:var(--mint);position:relative}
-.pipe b{display:block;margin-top:14px;min-height:2.3em;font-size:clamp(14.5px,1.35vw,22px);font-weight:800;line-height:1.15}
-.pipe span{display:block;margin-top:8px;font-size:clamp(12.5px,.98vw,15.5px);line-height:1.4;color:#C8D6D2}
-.pipe .here i{background:var(--lime);border-color:var(--lime);color:var(--bg);box-shadow:0 0 0 8px rgba(197,232,108,.18)}
-.pipe .here b{color:var(--lime)}
-.cx{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-top:clamp(18px,3.4vh,36px);align-items:center;row-gap:10px}
-.cx div{margin-right:clamp(8px,1vw,18px);border:1px solid rgba(197,232,108,.55);border-radius:99px;padding:8px 10px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--lime);background:rgba(197,232,108,.08)}
-.cx p{grid-column:7/9;font-size:clamp(12.5px,1vw,15px);line-height:1.35;color:#C8D6D2;font-weight:600}
-.cx p b{color:#fff}
-/* two-column timeline */
+/* pipeline: a rising staircase, each stage one step higher */
+.stair{--sh:clamp(11px,2.3vh,26px);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(6px,.7vw,12px);align-items:end;margin-top:clamp(14px,2.6vh,30px)}
+.st{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.st i{font-style:normal;font-size:clamp(22px,2.3vw,40px);font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(0,195,137,.75);font-variant-numeric:tabular-nums}
+.st b{display:block;margin-top:6px;font-size:clamp(14px,1.3vw,22px);font-weight:800;line-height:1.14}
+.st span{display:block;margin-top:5px;font-size:clamp(12px,.92vw,15px);line-height:1.35;color:#C8D6D2;padding-right:4px}
+.st u{display:flex;align-items:flex-start;justify-content:center;text-decoration:none;margin-top:10px;height:calc(var(--k)*var(--sh));border-radius:10px 10px 0 0;border-top:3px solid var(--mint);background:linear-gradient(180deg,rgba(0,171,142,calc(.14 + var(--k)*.06)),rgba(0,103,81,.08));transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*110ms + 250ms);font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--gold);padding-top:7px;overflow:hidden;white-space:nowrap}
+.in .st u{transform:none}
+.st.gt u{border-top-color:var(--gold);background:linear-gradient(180deg,rgba(214,190,116,calc(.10 + var(--k)*.035)),rgba(0,103,81,.08))}
+.st.here i{color:var(--lime);-webkit-text-stroke:0}
+.st.here b{color:var(--lime)}
+.st.here u{border-top-color:var(--lime);background:linear-gradient(180deg,var(--lime),rgba(120,190,32,.25));color:var(--bg);box-shadow:0 0 44px rgba(197,232,108,.35)}
+.gtx{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,2.6vw,44px);border:1px solid rgba(214,190,116,.6);border-radius:0 0 20px 20px;border-top:0;background:linear-gradient(90deg,rgba(214,190,116,.16),rgba(214,190,116,.04));padding:clamp(12px,1.8vh,20px) clamp(16px,1.8vw,30px)}
+.gtx small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:4px}
+.gtx strong{display:block;font-size:clamp(20px,2.2vw,36px);font-weight:900;letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
+.gtx strong em{font-style:normal;color:var(--gold)}
+.gtx ol{list-style:none;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.gtx li{font-size:clamp(11.5px,.95vw,14px);font-weight:900;letter-spacing:.2em;color:var(--bg);background:var(--gold);border-radius:99px;padding:7px 16px}
+.gtx li{position:relative}.gtx li+li{margin-left:26px}.gtx li+li:before{content:"→";position:absolute;left:-29px;top:50%;transform:translateY(-52%);color:var(--gold);letter-spacing:0;font-size:16px}
+.gtx p{font-size:clamp(12.5px,1vw,15.5px);line-height:1.4;color:#E6EDE9;font-weight:600;text-align:right}
+.gtx p b{display:block;color:#fff;font-weight:800}
+.loop{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:clamp(12px,.95vw,14.5px);color:var(--mute);font-weight:600}
+.loop svg{width:18px;height:18px;fill:none;stroke:var(--lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.loop b{color:var(--lime);font-weight:800}
+/* two-column lists */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,72px);margin-top:clamp(22px,4vh,46px);max-width:1500px}
 .two h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--mint);margin-bottom:12px}
 .two .dates{margin-top:0;max-width:none}
@@ -148,16 +159,15 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
   .card{padding:16px 18px;border-radius:18px}.card h3{font-size:19px;margin-top:6px}.card p{font-size:14px;margin-top:6px}
   .card.wk li{padding:4px 0;font-size:13px}.card.wk h3{font-size:18px;margin-top:6px}.card ul{margin-top:8px}
   .chead{min-height:0}
-  .pipe{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:20px}.pipe:before{display:none}
-  .pipe>div{display:grid;grid-template-columns:32px 1fr;column-gap:10px;padding:0;align-content:start}.pipe i{width:30px;height:30px;font-size:11px;grid-row:span 2}
-  .pipe b{margin-top:0;font-size:15px;min-height:0}.pipe span{margin-top:3px;font-size:12.5px}
-  .cx{grid-template-columns:repeat(3,1fr);margin-top:18px}.cx div{grid-column:auto!important;margin-right:6px;font-size:10.5px;padding:6px 4px}.cx p{grid-column:1/-1}
+  .stair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:start;margin-top:18px}
+  .st{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-content:start}.st i{font-size:20px;grid-row:span 2}.st b{margin-top:0;font-size:15px}.st span{margin-top:3px;font-size:12.5px}.st u{display:none}
+  .gtx{grid-template-columns:1fr;gap:10px;border-top:1px solid rgba(214,190,116,.6);border-radius:16px;margin-top:16px}.gtx ol{justify-content:flex-start}.gtx p{text-align:left}.gtx strong{white-space:normal}
   .two{grid-template-columns:1fr;gap:18px;margin-top:18px}
   .dates div{grid-template-columns:96px 1fr;gap:12px}
   .ghost{bottom:70px;opacity:.7}
   .clock div{min-width:0;flex:1 1 0;padding:12px 10px 10px}
 }
-@media(min-width:861px) and (max-width:1100px){.cards[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe b{font-size:14px}.pipe span{font-size:12px}}
+@media(min-width:861px) and (max-width:1100px){.cards[style*="--n:4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-height:1000px) and (min-width:861px){
   .slide{padding-top:76px;padding-bottom:78px}
   h1{font-size:clamp(44px,7.4vw,104px)}h2{font-size:clamp(30px,4.5vw,62px)}
@@ -174,7 +184,8 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
 @media(max-height:800px) and (min-width:861px){
   .slide{padding-top:70px;padding-bottom:72px}
   .card{padding:16px 18px}.card.wk li{padding:4px 0;font-size:13px}.card.wk h3{font-size:19px;margin-top:8px}
-  .cards{margin-top:14px}.pipe{margin-top:22px}.two{margin-top:16px}
+  .cards{margin-top:14px}.two{margin-top:16px}
+  .st span{display:none}.stair{--sh:17px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}#deck{scroll-behavior:auto}}
 </style>
@@ -195,8 +206,7 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:var(--lime);letter-spacing:-
 <main id="deck">
 <section class="slide"><div class="eyebrow" data-r><i></i>LAU SUMMIT · New York · June 8 to 22, 2027 · By invitation</div><h1 data-r style="--i:1">Two institutions. <em>One room.</em></h1><p class="sub wide" data-r style="--i:2">LAU's startup cohort is in New York for two weeks in June 2027. Your innovation office and ours should meet.</p><div class="clocklabel" data-r style="--i:3">First morning in New York</div><div class="clock" id="clock" data-r style="--i:3"><div><b>0</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div></div></section>
 <section class="slide"><div class="eyebrow" data-r><i></i>LAU Engine · Where these companies come from</div><h2 data-r style="--i:1">From the classroom to New York, <em>and back.</em></h2><p class="sub wide" data-r style="--i:2">LAU Engine is the university's entrepreneurship platform: one pipeline across seven schools and three campuses.</p><div class="points"><div data-r style="--i:3"><small>01</small><b>Ideas into action</b><p>Camps, courses and hackathons give every student, in every school, a first build.</p></div><div data-r style="--i:4"><small>02</small><b>Talent into ventures</b><p>Incubators and accelerators turn teams into funded startups.</p></div><div data-r style="--i:5"><small>03</small><b>Partnerships into impact</b><p>Industry, universities and alumni bring real problems, mentors and capital.</p></div></div><div class="stats sm" data-r style="--i:6"><div><b data-count="7">0</b><span>schools on one track</span></div><div><b data-count="3">0</b><span>campuses, one in New York</span></div><div><b data-count="1000">0<sup>+</sup></b><span>founder applications a year, target</span></div><div><b data-count="50">0</b><span>startups supported a year, target</span></div></div></section>
-<section class="slide"><div class="eyebrow" data-r><i></i>LAU Engine · The pipeline</div><h2 data-r style="--i:1">Full Circle. Eight stages, <em>one track.</em></h2><div class="pipe" data-r style="--i:2"><div class=""><i>01</i><b>Summer camps</b><span>High-school students build a first idea in one week.</span></div><div class=""><i>02</i><b>In the schools</b><span>Entrepreneurship courses across the seven schools.</span></div><div class=""><i>03</i><b>Pre-incubators</b><span>Six weeks on fundamentals and mindset.</span></div><div class=""><i>04</i><b>Hackathons</b><span>Teams form and build against real problems.</span></div><div class=""><i>05</i><b>Sector incubators</b><span>Food tech, health tech, fintech and vertical AI.</span></div><div class=""><i>06</i><b>LAUNCH accelerator</b><span>16 weeks. 15 startups in the first cohort.</span></div><div class=""><i>07</i><b>Global Bridge</b><span>Online, for Lebanese founders worldwide.</span></div><div class="here"><i>08</i><b>SUMMIT New York</b><span>Two weeks in New York each June. This invitation.</span></div></div><div class="cx" data-r style="--i:3"><div style="grid-column:2/4">LEARN</div><div style="grid-column:4/6">MAKE</div><div style="grid-column:6/7">LAUNCH</div><p><b>Georgia Tech CREATE-X®</b>, built in. Signed in November 2026.</p></div></section>
-<section class="slide"><div class="eyebrow" data-r><i></i>LAU Engine · Progress and plans</div><h2 data-r style="--i:1">What is in place, <em>and what comes next.</em></h2><div class="two"><div><h4 data-r style="--i:2">In place · 2026</h4><div class="dates"><div class="" data-r style="--i:2"><b>May</b><span>LAU Hacks<small>University-wide hackathon</small></span></div><div class="" data-r style="--i:3"><b>June to Sept</b><span>LAUNCH, LAU's first accelerator<small>16 weeks, 15 startups</small></span></div><div class="" data-r style="--i:4"><b>July</b><span>New investment framework<small>Founders keep their intellectual property</small></span></div><div class="" data-r style="--i:5"><b>November</b><span>Georgia Tech CREATE-X signed<small>A three-year partnership</small></span></div><div class="" data-r style="--i:6"><b>December</b><span>Invest Day<small>The LAUNCH cohort pitches to investors</small></span></div></div></div><div><h4 data-r style="--i:2">Next · 2027</h4><div class="dates"><div class="" data-r style="--i:4"><b>February</b><span>LAU Innovation Cup<small>Open competition</small></span></div><div class="" data-r style="--i:5"><b>Feb to May</b><span>Two incubators on CREATE-X<small>AI for Real Economy and Fintech</small></span></div><div class="me" data-r style="--i:6"><b>June</b><span>SUMMIT New York<small>Two weeks, by invitation</small></span></div><div class="" data-r style="--i:7"><b>Summer</b><span>LAUNCH accelerator<small>On the CREATE-X playbook</small></span></div><div class="" data-r style="--i:8"><b>September</b><span>Startup Lab in all LAU schools<small>The CREATE-X LEARN course</small></span></div></div></div></div></section>
+<section class="slide"><div class="eyebrow" data-r><i></i>LAU Engine · The Full Circle pipeline</div><h2 data-r style="--i:1">Eight steps up. <em>The last one is New York.</em></h2><div class="stair"><div class="st" style="--k:1"><i data-r style="--i:2">01</i><b data-r style="--i:2">Summer camps</b><span data-r style="--i:2">High-school students build a first idea in a week.</span><u></u></div><div class="st gt" style="--k:2"><i data-r style="--i:3">02</i><b data-r style="--i:3">In the schools</b><span data-r style="--i:3">Entrepreneurship courses across seven schools.</span><u>LEARN</u></div><div class="st gt" style="--k:3"><i data-r style="--i:4">03</i><b data-r style="--i:4">Pre-incubators</b><span data-r style="--i:4">Six weeks on fundamentals and mindset.</span><u>LEARN</u></div><div class="st gt" style="--k:4"><i data-r style="--i:5">04</i><b data-r style="--i:5">Hackathons</b><span data-r style="--i:5">Teams form and build against real problems.</span><u>MAKE</u></div><div class="st gt" style="--k:5"><i data-r style="--i:6">05</i><b data-r style="--i:6">Sector incubators</b><span data-r style="--i:6">Food tech, health tech, fintech, vertical AI.</span><u>MAKE</u></div><div class="st gt" style="--k:6"><i data-r style="--i:7">06</i><b data-r style="--i:7">LAUNCH accelerator</b><span data-r style="--i:7">16 weeks. 15 startups in the first cohort.</span><u>LAUNCH</u></div><div class="st" style="--k:7"><i data-r style="--i:8">07</i><b data-r style="--i:8">Global Bridge</b><span data-r style="--i:8">Online, for Lebanese founders worldwide.</span><u></u></div><div class="st here" style="--k:8"><i data-r style="--i:9">08</i><b data-r style="--i:9">SUMMIT New York</b><span data-r style="--i:9">Two weeks each June. This invitation.</span><u>NEW YORK</u></div></div><div class="gtx" data-r style="--i:9"><div><small>Built on the playbook of</small><strong>Georgia Tech <em>CREATE-X®</em></strong></div><ol><li>LEARN</li><li>MAKE</li><li>LAUNCH</li></ol><p><b>Three-year partnership</b>Signed November 2026. Five stages run on it.</p></div><div class="loop" data-r style="--i:10"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span><b>Full Circle:</b> founders who make it to New York come back to the pipeline as mentors.</span></div></section>
 <section class="slide"><div class="eyebrow" data-r><i></i>What SUMMIT is</div><h2 data-r style="--i:1">Eight companies. Two weeks. <em>One city.</em></h2><p class="sub wide" data-r style="--i:2">Each June, LAU takes eight of its strongest startups to New York. Every founder lands with meetings booked and one commercial goal.</p><div class="stats" data-r style="--i:3"><div><b data-count="8">0</b><span>startups, selected</span></div><div><b data-count="2">0</b><span>working weeks in New York</span></div><div><b data-count="48">0</b><span>meetings booked before travel</span></div><div><b data-count="9">0</b><span>months of follow-through</span></div></div></section>
 <section class="slide"><div class="eyebrow" data-r><i></i>Universities · Why you</div><h2 data-r style="--i:1">Why open <em>your doors.</em></h2><div class="points"><div data-r style="--i:2"><small>01</small><b>A partner on the ground</b><p>LAU is chartered by the New York State Board of Regents and has a campus in Manhattan.</p></div><div data-r style="--i:3"><small>02</small><b>Founders who need your labs</b><p>Technical teams looking for research partners, facilities and specialist knowledge.</p></div><div data-r style="--i:4"><small>03</small><b>The start of joint work</b><p>Shared programs, founder exchange and research that reaches the market.</p></div></div></section>
 <section class="slide"><div class="eyebrow" data-r><i></i>Universities · What you get</div><h2 data-r style="--i:1">What the visit <em>opens.</em></h2><div class="cards" style="--n:4"><div class="card" data-r style="--i:3"><div class="chead"><span class="n">01</span></div><h3>Eight companies on your campus</h3><p>A two-hour visit on June 11: a tour, then a working meeting with your innovation office.</p></div><div class="card" data-r style="--i:4"><div class="chead"><span class="n">02</span></div><h3>LAU Engine's leadership</h3><p>A direct conversation on programs we can build together.</p></div><div class="card" data-r style="--i:5"><div class="chead"><span class="n">03</span></div><h3>Seats at the showcase and Velocity</h3><p>June 10 and June 22, with LAU's President and its New York community.</p></div><div class="card" data-r style="--i:6"><div class="chead"><span class="n">04</span></div><h3>A route to joint programs</h3><p>Hackathons, incubators and exchanges between your founders and ours.</p></div></div></section>

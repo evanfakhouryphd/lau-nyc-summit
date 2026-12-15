@@ -59,24 +59,18 @@ def build(d):
              '<div data-r style="--i:5"><small>03</small><b>Partnerships into impact</b><p>Industry, universities and alumni bring real problems, mentors and capital.</p></div></div>'
              '<div class="stats sm" data-r style="--i:6"><div><b data-count="7">0</b><span>schools on one track</span></div><div><b data-count="3">0</b><span>campuses, one in New York</span></div>'
              '<div><b data-count="1000">0<sup>+</sup></b><span>founder applications a year, target</span></div><div><b data-count="50">0</b><span>startups supported a year, target</span></div></div>')
-    PIPE = [("Summer camps", "High-school students build a first idea in one week."), ("In the schools", "Entrepreneurship courses across the seven schools."),
-            ("Pre-incubators", "Six weeks on fundamentals and mindset."), ("Hackathons", "Teams form and build against real problems."),
-            ("Sector incubators", "Food tech, health tech, fintech and vertical AI."), ("LAUNCH accelerator", "16 weeks. 15 startups in the first cohort."),
-            ("Global Bridge", "Online, for Lebanese founders worldwide."), ("SUMMIT New York", "Two weeks in New York each June. This invitation.")]
-    S.append(eyebrow("LAU Engine", "The pipeline") + '<h2 data-r style="--i:1">Full Circle. Eight stages, <em>one track.</em></h2>'
-             '<div class="pipe" data-r style="--i:2">' + "".join(f'<div class="{"here" if i == 7 else ""}"><i>0{i+1}</i><b>{h}</b><span>{p}</span></div>' for i, (h, p) in enumerate(PIPE)) + "</div>"
-             '<div class="cx" data-r style="--i:3"><div style="grid-column:2/4">LEARN</div><div style="grid-column:4/6">MAKE</div><div style="grid-column:6/7">LAUNCH</div>'
-             '<p><b>Georgia Tech CREATE-X®</b>, built in. Signed in November 2026.</p></div>')
-    def rows(items, i0):
-        return '<div class="dates">' + "".join(f'<div class="{"me" if hl else ""}" data-r style="--i:{i0+i}"><b>{a}</b><span>{b}<small>{c}</small></span></div>' for i, (a, b, c, hl) in enumerate(items)) + "</div>"
-    DONE = [("May", "LAU Hacks", "University-wide hackathon", 0), ("June to Sept", "LAUNCH, LAU\'s first accelerator", "16 weeks, 15 startups", 0),
-            ("July", "New investment framework", "Founders keep their intellectual property", 0), ("November", "Georgia Tech CREATE-X signed", "A three-year partnership", 0),
-            ("December", "Invest Day", "The LAUNCH cohort pitches to investors", 0)]
-    NEXT = [("February", "LAU Innovation Cup", "Open competition", 0), ("Feb to May", "Two incubators on CREATE-X", "AI for Real Economy and Fintech", 0),
-            ("June", "SUMMIT New York", "Two weeks, by invitation", 1), ("Summer", "LAUNCH accelerator", "On the CREATE-X playbook", 0),
-            ("September", "Startup Lab in all LAU schools", "The CREATE-X LEARN course", 0)]
-    S.append(eyebrow("LAU Engine", "Progress and plans") + '<h2 data-r style="--i:1">What is in place, <em>and what comes next.</em></h2>'
-             '<div class="two"><div><h4 data-r style="--i:2">In place · 2026</h4>' + rows(DONE, 2) + '</div><div><h4 data-r style="--i:2">Next · 2027</h4>' + rows(NEXT, 4) + "</div></div>")
+    PIPE = [("Summer camps", "High-school students build a first idea in a week.", ""), ("In the schools", "Entrepreneurship courses across seven schools.", "LEARN"),
+            ("Pre-incubators", "Six weeks on fundamentals and mindset.", "LEARN"), ("Hackathons", "Teams form and build against real problems.", "MAKE"),
+            ("Sector incubators", "Food tech, health tech, fintech, vertical AI.", "MAKE"), ("LAUNCH accelerator", "16 weeks. 15 startups in the first cohort.", "LAUNCH"),
+            ("Global Bridge", "Online, for Lebanese founders worldwide.", ""), ("SUMMIT New York", "Two weeks each June. This invitation.", "NEW YORK")]
+    S.append(eyebrow("LAU Engine", "The Full Circle pipeline") + '<h2 data-r style="--i:1">Eight steps up. <em>The last one is New York.</em></h2>'
+             '<div class="stair">' + "".join(
+                 f'<div class="st{" gt" if g and i < 7 else ""}{" here" if i == 7 else ""}" style="--k:{i+1}"><i data-r style="--i:{i+2}">0{i+1}</i><b data-r style="--i:{i+2}">{h}</b><span data-r style="--i:{i+2}">{p}</span><u>{g}</u></div>'
+                 for i, (h, p, g) in enumerate(PIPE)) + "</div>"
+             '<div class="gtx" data-r style="--i:9"><div><small>Built on the playbook of</small><strong>Georgia Tech <em>CREATE-X®</em></strong></div>'
+             '<ol><li>LEARN</li><li>MAKE</li><li>LAUNCH</li></ol>'
+             '<p><b>Three-year partnership</b>Signed November 2026. Five stages run on it.</p></div>'
+             '<div class="loop" data-r style="--i:10"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span><b>Full Circle:</b> founders who make it to New York come back to the pipeline as mentors.</span></div>')
     # 2 what it is
     S.append(eyebrow("What SUMMIT is") + '<h2 data-r style="--i:1">Eight companies. Two weeks. <em>One city.</em></h2>'
              '<p class="sub wide" data-r style="--i:2">Each June, LAU takes eight of its strongest startups to New York. Every founder lands with meetings booked and one commercial goal.</p>'
