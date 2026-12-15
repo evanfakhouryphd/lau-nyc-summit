@@ -15,16 +15,14 @@ def t(s):
 def eyebrow(*parts):
     return '<div class="eyebrow" data-r><i></i>' + " · ".join(html.escape(p) for p in parts) + "</div>"
 
-def track(cards, label="Swipe"):
-    return ('<div class="hwrap" data-r style="--i:2"><div class="track">' + "".join(cards) + "</div>"
-            '<div class="hnav"><button class="hp" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>'
-            '<button class="hn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>'
-            '<div class="hbar"><i></i></div><span>' + label + "</span></div></div>")
+def track(cards, label=""):
+    return (f'<div class="cards" style="--n:{len(cards)}">' + "".join(cards) + "</div>"
+            + (f'<div class="note" data-r style="--i:6">{label}</div>' if label else ""))
 
 def card(n, h, p="", when="", items=None, hl=False, cls=""):
     body = f"<p>{t(p)}</p>" if p else ""
     if items: body += "<ul>" + "".join(f"<li>{t(x)}</li>" for x in items) + "</ul>"
-    return (f'<div class="card{" hl" if hl else ""}{cls}"><div class="chead"><span class="n">{html.escape(n)}</span>'
+    return (f'<div class="card{" hl" if hl else ""}{cls}" data-r style="--i:{2 + int(n[-1]) if n[-1].isdigit() else 2}"><div class="chead"><span class="n">{html.escape(n)}</span>'
             + (f'<span class="when">{html.escape(when)}</span>' if when else "")
             + f"</div><h3>{t(h)}</h3>{body}</div>")
 
@@ -52,6 +50,33 @@ def build(d):
              f'<p class="sub wide" data-r style="--i:2">{t(d["sub"])}</p>'
              '<div class="clocklabel" data-r style="--i:3">First morning in New York</div>'
              '<div class="clock" id="clock" data-r style="--i:3"><div><b>0</b><span>Days</span></div><div><b>00</b><span>Hours</span></div><div><b>00</b><span>Minutes</span></div><div><b>00</b><span>Seconds</span></div></div>')
+    # LAU Engine: vision, pipeline, progress
+    S.append(eyebrow("LAU Engine", "Where these companies come from") + '<h2 data-r style="--i:1">From the classroom to New York, <em>and back.</em></h2>'
+             '<p class="sub wide" data-r style="--i:2">LAU Engine is the university\'s entrepreneurship platform: one pipeline across seven schools and three campuses.</p>'
+             '<div class="points">'
+             '<div data-r style="--i:3"><small>01</small><b>Ideas into action</b><p>Camps, courses and hackathons give every student, in every school, a first build.</p></div>'
+             '<div data-r style="--i:4"><small>02</small><b>Talent into ventures</b><p>Incubators and accelerators turn teams into funded startups.</p></div>'
+             '<div data-r style="--i:5"><small>03</small><b>Partnerships into impact</b><p>Industry, universities and alumni bring real problems, mentors and capital.</p></div></div>'
+             '<div class="stats sm" data-r style="--i:6"><div><b data-count="7">0</b><span>schools on one track</span></div><div><b data-count="3">0</b><span>campuses, one in New York</span></div>'
+             '<div><b data-count="1000">0<sup>+</sup></b><span>founder applications a year, target</span></div><div><b data-count="50">0</b><span>startups supported a year, target</span></div></div>')
+    PIPE = [("Summer camps", "High-school students build a first idea in one week."), ("In the schools", "Entrepreneurship courses across the seven schools."),
+            ("Pre-incubators", "Six weeks on fundamentals and mindset."), ("Hackathons", "Teams form and build against real problems."),
+            ("Sector incubators", "Food tech, health tech, fintech and vertical AI."), ("LAUNCH accelerator", "16 weeks. 15 startups in the first cohort."),
+            ("Global Bridge", "Online, for Lebanese founders worldwide."), ("SUMMIT New York", "Two weeks in New York each June. This invitation.")]
+    S.append(eyebrow("LAU Engine", "The pipeline") + '<h2 data-r style="--i:1">Full Circle. Eight stages, <em>one track.</em></h2>'
+             '<div class="pipe" data-r style="--i:2">' + "".join(f'<div class="{"here" if i == 7 else ""}"><i>0{i+1}</i><b>{h}</b><span>{p}</span></div>' for i, (h, p) in enumerate(PIPE)) + "</div>"
+             '<div class="cx" data-r style="--i:3"><div style="grid-column:2/4">LEARN</div><div style="grid-column:4/6">MAKE</div><div style="grid-column:6/7">LAUNCH</div>'
+             '<p><b>Georgia Tech CREATE-X®</b>, built in. Signed in November 2026.</p></div>')
+    def rows(items, i0):
+        return '<div class="dates">' + "".join(f'<div class="{"me" if hl else ""}" data-r style="--i:{i0+i}"><b>{a}</b><span>{b}<small>{c}</small></span></div>' for i, (a, b, c, hl) in enumerate(items)) + "</div>"
+    DONE = [("May", "LAU Hacks", "University-wide hackathon", 0), ("June to Sept", "LAUNCH, LAU\'s first accelerator", "16 weeks, 15 startups", 0),
+            ("July", "New investment framework", "Founders keep their intellectual property", 0), ("November", "Georgia Tech CREATE-X signed", "A three-year partnership", 0),
+            ("December", "Invest Day", "The LAUNCH cohort pitches to investors", 0)]
+    NEXT = [("February", "LAU Innovation Cup", "Open competition", 0), ("Feb to May", "Two incubators on CREATE-X", "AI for Real Economy and Fintech", 0),
+            ("June", "SUMMIT New York", "Two weeks, by invitation", 1), ("Summer", "LAUNCH accelerator", "On the CREATE-X playbook", 0),
+            ("September", "Startup Lab in all LAU schools", "The CREATE-X LEARN course", 0)]
+    S.append(eyebrow("LAU Engine", "Progress and plans") + '<h2 data-r style="--i:1">What is in place, <em>and what comes next.</em></h2>'
+             '<div class="two"><div><h4 data-r style="--i:2">In place · 2026</h4>' + rows(DONE, 2) + '</div><div><h4 data-r style="--i:2">Next · 2027</h4>' + rows(NEXT, 4) + "</div></div>")
     # 2 what it is
     S.append(eyebrow("What SUMMIT is") + '<h2 data-r style="--i:1">Eight companies. Two weeks. <em>One city.</em></h2>'
              '<p class="sub wide" data-r style="--i:2">Each June, LAU takes eight of its strongest startups to New York. Every founder lands with meetings booked and one commercial goal.</p>'
@@ -66,7 +91,7 @@ def build(d):
     # the room: who else is there
     S.append(eyebrow("The room", "By invitation only") + '<h2 data-r style="--i:1">And then there is <em>the room.</em></h2>'
              f'<p class="sub wide" data-r style="--i:2">{t(d.get("room_sub", ROOM_SUB))}</p>'
-             + track([card(f"0{i+1}", h, p) for i, (h, p) in enumerate(d["room"])], "Who you meet"))
+             + track([card(f"0{i+1}", h, p) for i, (h, p) in enumerate(d["room"])]))
     # 5 the standard
     S.append(eyebrow("The standard") + '<h2 data-r style="--i:1">Built to end in <em>signed deals.</em></h2>'
              '<p class="sub wide" data-r style="--i:2">Each company sets one goal before it flies. LAU reports progress at three months and at nine.</p>'
@@ -78,7 +103,7 @@ def build(d):
     # items above are pre-marked: bypass escaping for the <b> tags
     wk = [w.replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>") for w in wk]
     S.append(eyebrow("The two weeks") + '<h2 data-r style="--i:1">Every day has <em>a purpose.</em></h2>'
-             f'<p class="sub wide" data-r style="--i:2">{t(d["weeks_note"])}</p>' + track(wk, "Your moments are highlighted"))
+             f'<p class="sub wide" data-r style="--i:2">{t(d["weeks_note"])}</p>' + track(wk, "<b>Highlighted</b> · where you come in"))
     # 7 where you come in
     S.append(eyebrow(d["tag"], d.get("ask_eyebrow", "Where you come in")) + f'<h2 data-r style="--i:1">{t(d["ask_title"])}</h2>'
              + track([card(f"0{i+1}", h, p, when=w) for i, (h, w, p) in enumerate(d["ask"])]))
@@ -88,11 +113,11 @@ def build(d):
              '<div data-r style="--i:3"><small>Source 2</small><b>Global Bridge</b><p>An online program for Lebanese founders worldwide who are already in market and ready to raise.</p></div>'
              '<div data-r style="--i:4"><small>Source 3</small><b>Alumni founders</b><p>Companies built by LAU graduates that are ready for the US market.</p></div></div>'
              '<p class="fine" data-r style="--i:5">Founders keep full ownership of their intellectual property.</p>')
-    # 9 the institution
-    S.append(eyebrow("Who is behind it") + '<h2 data-r style="--i:1">A university with <em>a New York address.</em></h2>'
-             '<div class="stats" data-r style="--i:2"><div><b data-count="3">0</b><span>campuses: Beirut, Byblos, New York</span></div><div><b data-count="7">0</b><span>schools on one entrepreneurship pipeline</span></div>'
-             '<div><b data-count="1">0</b><span>charter, from the New York State Board of Regents</span></div><div><b data-count="8">0</b><span>programs, from first idea to New York</span></div></div>'
-             '<p class="sub wide" data-r style="--i:3">SUMMIT is run by LAU Engine in collaboration with the Debbane Enterprise Hub at LAU New York, in Midtown Manhattan.</p>')
+    # the institution
+    S.append(eyebrow("Who is behind it") + '<h2 data-r style="--i:1">A university with <em>a New York address.</em></h2><div class="points">'
+             '<div data-r style="--i:2"><small>01</small><b>Chartered in New York</b><p>LAU holds its charter from the New York State Board of Regents.</p></div>'
+             '<div data-r style="--i:3"><small>02</small><b>A Midtown Manhattan campus</b><p>The Debbane Enterprise Hub at LAU New York hosts the two weeks.</p></div>'
+             '<div data-r style="--i:4"><small>03</small><b>Run by LAU Engine</b><p>The team that built the pipeline runs SUMMIT in New York, in person.</p></div></div>')
     # 10 velocity
     S.append(eyebrow("June 22", "The closing night") + '<h2 data-r style="--i:1">LAU <em>Velocity.</em></h2>'
              '<p class="sub wide" data-r style="--i:2">An invitation-only evening in New York with the President of LAU. Founders, investors, executives, alumni and partners in the same room, once a year.</p>'
