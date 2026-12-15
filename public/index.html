@@ -200,16 +200,38 @@ dialog.add p.sub{color:var(--mute);font-size:13.5px;margin:0 0 16px}
 button.qh{background:none;border:0;font:inherit;cursor:pointer;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line)}
 button.qh:after{content:"Open";margin-left:auto;font-size:11px;letter-spacing:.08em;color:var(--green);border:1.5px solid var(--green);border-radius:99px;padding:2px 10px}
 button.qh.open:after{content:"Close"}
-.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.ncard{background:#fff;border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;padding:16px;display:flex;flex-direction:column}
-.ncard.gap{border-top-color:var(--ink)}
-.ncard h4{font-size:17px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ncard h4 span{font-size:22px;font-weight:900;color:var(--deep)}
-.ncard p{font-size:13px;color:var(--mute);margin:2px 0 10px}
-.ncard ul{list-style:none;margin:0 0 12px;padding:0;font-size:13.5px}
-.ncard li{padding:5px 0;border-top:1px solid var(--line)}
-.ncard li b{color:var(--deep)}.ncard li small{display:block;color:var(--mute);font-size:12px}
-.ncard .chip{margin-top:auto;align-self:flex-start}
+.cb{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(19,50,43,.07)}
+.cbn{display:flex;flex-direction:column;background:var(--bg);border-right:1px solid var(--line);padding:10px;gap:2px}
+.cbn button{font:inherit;text-align:left;background:none;border:0;border-radius:12px;padding:12px 14px 13px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;color:var(--ink);transition:background .2s}
+.cbn button b{font-size:15.5px;color:var(--deep);font-weight:700}
+.cbn button em{font-style:normal;font-size:24px;font-weight:900;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1}
+.cbn button .bar{grid-column:1/-1;height:6px;border-radius:99px;background:#DCE7E3;margin-top:8px;overflow:hidden}
+.cbn button .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--teal));transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.cbn button small{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9A5B00;margin-top:6px}
+.cbn button:hover{background:#E9F0ED}
+.cbn button.on{background:#fff;box-shadow:0 2px 10px rgba(19,50,43,.08),inset 4px 0 0 var(--green)}
+.cbn button.on b,.cbn button.on em{color:var(--green)}
+.cbr{padding:24px 28px 22px;display:flex;flex-direction:column;min-width:0}
+.cbr>*{animation:pxin .45s cubic-bezier(.2,.7,.2,1) both}
+.cbr h3{font-size:26px;color:var(--deep);line-height:1.15;letter-spacing:-.01em}
+.cbr .for{font-size:14.5px;color:var(--ink);margin-top:6px;max-width:70ch}
+.cbst{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.cbst span:before,.cbp .av:after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.cbst b{color:var(--deep)}
+.cbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 22px;margin-top:16px}
+.cbp{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.cbp .av{position:relative;width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--forest);font-size:12.5px;font-weight:800;display:grid;place-items:center;letter-spacing:.02em}
+.cbp .av:after{position:absolute;right:-2px;bottom:-1px;margin:0;width:11px;height:11px;border:2px solid #fff}
+.cbp b{display:block;font-size:14.5px;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbp small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbf{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.cbf button{font:inherit;font-size:13.5px;font-weight:800;color:#fff;background:var(--green);border:0;border-radius:99px;padding:10px 18px;cursor:pointer;transition:background .2s,transform .2s}
+.cbf button:hover{background:var(--forest);transform:translateX(3px)}
+.cbf span{font-size:12.5px;color:var(--mute)}
+.cbempty{margin-top:18px;padding:18px;border:1.5px dashed var(--line);border-radius:14px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.cb{grid-template-columns:1fr}.cbn{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cbn button{padding:10px 12px}.cbn button b{font-size:13.5px}.cbn button em{font-size:20px}}
+@media(max-width:700px){.cbr{padding:18px 16px 16px}.cbr h3{font-size:21px}.cbg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cbr>*{animation:none}}
 @media(max-width:700px){.chip.more{margin-left:0}}
 @media print{.bsec{display:block}}
 .bsec>h2{font-size:26px;color:var(--green)}
@@ -670,7 +692,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 
 <div class="bsec" id="b-help">
   <h2>Contributors by program need</h2>
-  <div class="needs" id="helpbox"></div>
+  <div id="helpbox"></div>
 </div>
 
 
@@ -1107,10 +1129,24 @@ function renderProgram(G){
   /* who can help with what */
   var NEEDS=[["Founder speaker","Founder speakers in tech","Founder lunch, firesides, the Tech Week panel and Global Bridge sessions."],["Investment readiness","Investors: venture and angel","Pitch calibration, investor office hours and the investor dinner."],["Banking and finance","Banking and Wall Street","The US setup briefing, a startup bank and how financial firms buy."],["Legal and IP","Legal and IP","The US setup briefing: entities, contracts, IP and raising in the US."],["Selling in the US","Selling to US companies","Operator roundtable and mentoring on first US customers."],["Headline guest","Headline guests","LAU Velocity on June 22 and the showcase."]];
   var PR={A:0,B:1,C:2},ST={Confirmed:0,Interested:1,Approached:2,"To approach":3,"To research":4};
-  $("#helpbox").innerHTML=NEEDS.map(function(n){
-    var L=G.filter(function(g){return (g["Program use"]||"").split(/\s*,\s*/).indexOf(n[0])>=0}).sort(function(a,b){return (PR[a.Priority]==null?3:PR[a.Priority])-(PR[b.Priority]==null?3:PR[b.Priority])||(ST[a.Status]==null?5:ST[a.Status])-(ST[b.Status]==null?5:ST[b.Status])});
-    return '<div class="ncard'+(L.length?"":" gap")+'"><h4>'+n[1]+"<span>"+L.length+"</span></h4><p>"+n[2]+"</p>"+(L.length?"<ul>"+L.slice(0,4).map(function(g){return "<li><b>"+esc(g.Name)+"</b><small>"+esc(g["Organization and role"]||"")+"</small></li>"}).join("")+'</ul><button type="button" class="chip" data-use="'+esc(n[0])+'">View all '+L.length+"</button>":"<ul><li><b>No one on the guest list yet</b></li></ul>")+"</div>"}).join("");
-  $("#helpbox").addEventListener("click",function(e){var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
+  var STC={Confirmed:"#006751",Interested:"#00AB8E",Approached:"#78BE20","To approach":"#C9D3CF","To research":"#E3E8E6"},STO=["Confirmed","Interested","Approached","To approach","To research"];
+  var NL=NEEDS.map(function(n){
+    return G.filter(function(g){return g.Status!=="Declined"&&(g["Program use"]||"").split(/\s*,\s*/).indexOf(n[0])>=0}).sort(function(a,b){return (ST[a.Status]==null?5:ST[a.Status])-(ST[b.Status]==null?5:ST[b.Status])||(PR[a.Priority]==null?3:PR[a.Priority])-(PR[b.Priority]==null?3:PR[b.Priority])})});
+  var nmax=Math.max.apply(null,NL.map(function(L){return L.length}).concat([1])),hb=$("#helpbox"),CAP=12;
+  function ini(n){var w=String(n||"").replace(/\(.*?\)/g,"").split(/\s+/).filter(function(x){return /^[A-Za-z\u00C0-\u024F]/.test(x)&&!/^(and|of|the|de|el|al)$/i.test(x)});return ((w[0]||"?").charAt(0)+(w.length>1?w[1].charAt(0):"")).toUpperCase()}
+  hb.innerHTML='<div class="cb"><div class="cbn" role="tablist" aria-label="Program needs">'+NEEDS.map(function(n,k){var c=NL[k].length;
+    return '<button type="button" role="tab" data-k="'+k+'"><b>'+n[1]+"</b><em>"+c+'</em><span class="bar"><i data-w="'+Math.round(c/nmax*100)+'"></i></span>'+(c<3?"<small>"+(c?"Thin: more names needed":"No one yet")+"</small>":"")+"</button>"}).join("")+'</div><div class="cbr" id="cbr" role="tabpanel" aria-live="polite"></div></div>';
+  function cbDraw(k){var n=NEEDS[k],L=NL[k],cnt={};L.forEach(function(g){var st=STC[g.Status]?g.Status:"To research";cnt[st]=(cnt[st]||0)+1});
+    [].forEach.call(hb.querySelectorAll(".cbn button"),function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});
+    $("#cbr").innerHTML="<h3>"+n[1]+'</h3><p class="for">Used for: '+n[2].charAt(0).toLowerCase()+n[2].slice(1)+"</p>"+(L.length?
+      '<div class="cbst">'+STO.filter(function(x){return cnt[x]}).map(function(x){return '<span style="--c:'+STC[x]+'"><b>'+cnt[x]+"</b> "+x.toLowerCase()+"</span>"}).join("")+'</div><div class="cbg">'+
+      L.slice(0,CAP).map(function(g){return '<div class="cbp"><span class="av" style="--c:'+(STC[g.Status]||STC["To research"])+'" title="'+esc(g.Status||"")+'">'+esc(ini(g.Name))+"</span><div><b>"+esc(g.Name)+"</b><small>"+esc(g["Organization and role"]||"")+"</small></div></div>"}).join("")+
+      '</div><div class="cbf"><button type="button" data-use="'+esc(n[0])+'">'+(L.length>1?"Open all "+L.length+" in the guest list":"Open in the guest list")+"</button>"+(L.length>CAP?"<span>Showing the first "+CAP+", furthest along first.</span>":"")+"</div>"
+      :'<div class="cbempty">No one on the guest list is tagged for this yet. Add a person from the Guest list tab and set their program use.</div>')}
+  hb.addEventListener("click",function(e){var t=e.target.closest(".cbn button");if(t){cbDraw(+t.dataset.k);return}
+    var b=e.target.closest("button[data-use]");if(b&&window.__guestFilter)window.__guestFilter("Program use",b.dataset.use)});
+  cbDraw(0);
+  setTimeout(function(){[].forEach.call(hb.querySelectorAll(".bar i"),function(i){i.style.width=i.dataset.w+"%"})},60);
 }
 /* ---------- render ---------- */
 var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Bridge"],["decks","Deck"]];
