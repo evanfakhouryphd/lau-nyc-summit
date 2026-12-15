@@ -3,6 +3,40 @@
   "framework": null,
   "buildCommand": null,
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Cache-Control", "value": "no-cache" } ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/decks/vc.html",
+      "destination": "/decks/investors.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/angel.html",
+      "destination": "/decks/investors.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/finance.html",
+      "destination": "/decks/industry.html",
+      "permanent": false
+    },
+    {
+      "source": "/decks/startups.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

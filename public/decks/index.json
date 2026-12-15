@@ -1,21 +1,9 @@
 [
  {
-  "key": "vc",
-  "label": "For venture investors",
-  "tag": "Venture investors",
+  "key": "investors",
+  "label": "For investors: venture funds and angels",
+  "tag": "Investors",
   "line": "See them first."
- },
- {
-  "key": "angel",
-  "label": "For angel investors",
-  "tag": "Angel investors",
-  "line": "Back them early."
- },
- {
-  "key": "finance",
-  "label": "For banks, finance and professional firms",
-  "tag": "Banking and finance",
-  "line": "Open the US door."
  },
  {
   "key": "sponsor",
@@ -31,8 +19,8 @@
  },
  {
   "key": "industry",
-  "label": "For industry and corporate leaders",
-  "tag": "Industry",
+  "label": "For industry, corporate and finance leaders",
+  "tag": "Industry and finance",
   "line": "See it before your competitors."
  },
  {
@@ -52,11 +40,5 @@
   "label": "For LAU alumni in New York",
   "tag": "LAU alumni",
   "line": "Your university is coming to New York."
- },
- {
-  "key": "startups",
-  "label": "For founders who want a place in the cohort",
-  "tag": "Apply",
-  "line": "Your company, in New York."
  }
 ]
