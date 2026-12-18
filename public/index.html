@@ -152,6 +152,8 @@ footer p{margin:0;flex:1 1 320px}
 }
 .headrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px}
 .headrow h2{margin:0;font-size:32px;color:var(--green)}
+.lede{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:0 0 16px;font-size:15px;line-height:1.55;color:var(--ink);max-width:980px}
+.lede b{color:var(--deep)}
 .addbtn{background:var(--green);color:#fff;border:0;border-radius:10px;height:44px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}
 .addbtn:hover{background:var(--forest)}
 @media(max-width:700px){.tools input{flex:1 1 100%}.tools select{flex:1 1 calc(50% - 4px);min-width:0}.tools button{flex:1 1 calc(50% - 4px)}.addbtn{width:100%}.headrow h2{font-size:26px}}
@@ -1220,7 +1222,7 @@ async function render(){
     add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"New entries are added to the Excel workbook the next morning.",
       dupe:function(v){return P.some(function(o){return (o.Company||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Company","text","req"],["Founder(s)","text"],["Email","email"],["Website","text"],["What it does","text","","",1],["LAU alumnus","select"],["Fit","select"],["Status","select","","To research"],["Notes","area"]]},
-    title:"Global Bridge pipeline",lead:"",
+    title:"Global Bridge pipeline",lead:"<b>Global Bridge</b> is LAU Engine's new online program for Lebanese founders abroad whose companies are already running and now need investment, partners or a way into the US market. It is on this site because it feeds SUMMIT: the strongest companies on this list can be invited to New York in June, alongside those from the LAUNCH accelerator.",
     search:function(o){return [o.Company,o["Founder(s)"],o["What it does"],o["Based in"],o.Education,o.Notes,o["Stage and funding"],o.Email].join(" ")},
     filters:[["LAU alumnus","LAU alumnus"],["Fit","Fit"],["Status","Status"]],
     head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
@@ -1239,7 +1241,7 @@ async function render(){
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
 function table(sel,list,c){
   var el=$(sel);
-  el.innerHTML='<div class="headrow"><h2>'+c.title+"</h2>"+(c.add?'<button type="button" class="addbtn">+ '+c.add.btn+"</button>":"")+'</div><div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
+  el.innerHTML='<div class="headrow"><h2>'+c.title+"</h2>"+(c.add?'<button type="button" class="addbtn">+ '+c.add.btn+"</button>":"")+"</div>"+(c.lead?'<p class="lede">'+c.lead+"</p>":"")+'<div class="tools"><input type="search" placeholder="Search" aria-label="Search">'+
     c.filters.map(function(f,i){return '<select data-i="'+i+'" aria-label="'+esc(f[0])+'">'+opts(f[1]+": all",uniq(list,f[0],f[2]))+"</select>"}).join("")+
     '<button type="button">Clear</button></div><div class="count"></div><div class="tbl"><table class="d"><thead><tr>'+c.head.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody></tbody></table></div>";
   var q=$("input",el),sels=[].slice.call(el.querySelectorAll("select")),tb=$("tbody",el),openI=-1;
