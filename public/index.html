@@ -173,6 +173,7 @@ dialog.add p.sub{color:var(--mute);font-size:13.5px;margin:0 0 16px}
 .fgrid input,.fgrid select,.fgrid textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit;font-size:15px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink)}
 .fgrid textarea{min-height:76px;resize:vertical}
 .fgrid input:focus,.fgrid select:focus,.fgrid textarea:focus{outline:0;border-color:var(--green)}
+.rowedit{height:38px;padding:0 16px;border:1.5px solid var(--green);border-radius:10px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .fbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
 .fbar .ferr{margin-right:auto;color:var(--ink);font-weight:700;font-size:13.5px}
 .fbar button{padding:11px 18px;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;border:1.5px solid var(--green);background:#fff;color:var(--green)}
@@ -752,9 +753,10 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
     <section id="s-pipeline"></section>
   <section id="s-decks"></section>
   </main>
-  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York. Lebanese American University: LAU Engine, in collaboration with the Debbane Enterprise Hub, New York. Only the relationship owner contacts a guest. <a href="#" id="lock">Lock this page</a></p></div></footer>
+  <footer><div class="wrap"><img class="logo" src="lau-logo-green.png" alt="LAU, Lebanese American University"><p>LAU SUMMIT New York. Lebanese American University: LAU Engine, in collaboration with the Debbane Enterprise Hub, New York. Only the relationship owner contacts a guest. <a href="#" id="lock">Lock this page</a> <a href="#" id="adm">Admin</a></p></div></footer>
 </div>
 
+<script src="edit.js"></script>
 <script>
 (function(){
 "use strict";
@@ -789,6 +791,7 @@ async function open(pass,silent){
 }
 $("#gf").addEventListener("submit",function(e){e.preventDefault();open($("#pw").value.trim())});
 $("#lock").addEventListener("click",function(e){e.preventDefault();store("summit-hub-pass",null);location.reload()});
+$("#adm").addEventListener("click",function(e){e.preventDefault();if(window.SX)SX.login()});
 var saved=store("summit-hub-pass");if(saved)open(saved,true);
 
 /* ---------- helpers ---------- */
@@ -1198,10 +1201,15 @@ var TABS=[["program","Program"],["guests","Guest list"],["pipeline","Global Brid
 function show(id){TABS.forEach(function(t){$("#s-"+t[0]).classList.toggle("on",t[0]===id);$("#t-"+t[0]).setAttribute("aria-selected",t[0]===id)});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo(0,0)}
 async function render(){
   var G=objs(DATA.guests),P=objs(DATA.pipeline);
+  G.forEach(function(o){o._k=[o.Name||"",o["Organization and role"]||""]});P.forEach(function(o){o._k=[o.Company||"",o["Founder(s)"]||""]});
+  var CP=Promise.race([api("summit_content",{}),new Promise(function(r){setTimeout(function(){r(null)},4000)})]).catch(function(){return null});
   try{var L=await Promise.race([api("summit_pending",{}),new Promise(function(r){setTimeout(function(){r([])},4000)})]);
     (L||[]).forEach(function(e){var pl=e.list==="pipeline",nm=String(e.data[pl?"Company":"Name"]||"").toLowerCase(),st="Added on the site by "+e.added_by;
       if((pl?P:G).some(function(o){return !o._new&&String(o[pl?"Company":"Name"]||"").toLowerCase()===nm&&String(o[pl?"Notes":"Source of name"]||"").indexOf(st)>=0}))return;
       (pl?P:G).unshift(fromEntry(e))})}catch(e){}
+  var CONTENT=await CP;
+  ((CONTENT&&CONTENT.edits)||[]).forEach(function(e){var L2=e.list==="pipeline"?P:G;
+    for(var i=0;i<L2.length;i++){var o=L2[i];if(o._k&&o._k[0]===e.k1&&o._k[1]===(e.k2||"")){for(var k in e.data)o[k]=e.data[k];o._ed=1;break}}});
   $("#upd").textContent="Lists updated "+fdate(DATA.updated);
   $("#nav").innerHTML=TABS.map(function(t){return '<button role="tab" id="t-'+t[0]+'" data-t="'+t[0]+'">'+t[1]+"</button>"}).join("");
   $("#nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.t)});
@@ -1209,10 +1217,10 @@ async function render(){
 
   /* guests */
   var TG=table("#s-guests",G,{
-    add:{list:"guests",btn:"Add a person",title:"Add a person to the guest list",sub:"New entries are added to the Excel workbook the next morning.",
+    add:{list:"guests",btn:"Add a person",title:"Add a person to the guest list",sub:"New entries are added to the Excel workbook within the hour.",
       dupe:function(v){return G.some(function(o){return (o.Name||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
-    title:"Guest list",lead:"",
+    title:"Guest list",lead:"",list:"guests",cols:DATA.guests.cols,
     search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o["LAU relationship"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
     filters:[["Program use","Use",true],["Category","Category"],["Status","Status"],["Relationship owner","Owner"],["Priority","Priority"]],
     head:["Name","Category","Status","Owner","Priority","Use in the program","Location"],
@@ -1222,10 +1230,10 @@ async function render(){
 
   /* pipeline */
   var TP=table("#s-pipeline",P,{
-    add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"New entries are added to the Excel workbook the next morning.",
+    add:{list:"pipeline",btn:"Add a startup",title:"Add a startup to the Global Bridge pipeline",sub:"New entries are added to the Excel workbook within the hour.",
       dupe:function(v){return P.some(function(o){return (o.Company||"").toLowerCase()===v.toLowerCase()})},
       fields:[["Company","text","req"],["Founder(s)","text"],["Email","email"],["Website","text"],["What it does","text","","",1],["LAU alumnus","select"],["Fit","select"],["Status","select","","To research"],["Notes","area"]]},
-    title:"Global Bridge pipeline",lead:"<b>Global Bridge</b> is LAU Engine's new online program for Lebanese founders abroad whose companies are already running and now need investment, partners or a way into the US market. It is on this site because it feeds SUMMIT: the strongest companies on this list can be invited to New York in June, alongside those from the LAUNCH accelerator.",
+    list:"pipeline",cols:DATA.pipeline.cols,title:"Global Bridge pipeline",lead:"<b>Global Bridge</b> is LAU Engine's new online program for Lebanese founders abroad whose companies are already running and now need investment, partners or a way into the US market. It is on this site because it feeds SUMMIT: the strongest companies on this list can be invited to New York in June, alongside those from the LAUNCH accelerator.",
     search:function(o){return [o.Company,o["Founder(s)"],o["What it does"],o["Based in"],o.Education,o.Notes,o["Stage and funding"],o.Email].join(" ")},
     filters:[["LAU alumnus","LAU alumnus"],["Fit","Fit"],["Status","Status"]],
     head:["Company","What it does","Stage and funding","Based in","LAU","Fit","Status"],
@@ -1240,6 +1248,7 @@ async function render(){
     (navigator.clipboard?navigator.clipboard.writeText(b.dataset.u):Promise.reject()).then(function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},1800)},function(){prompt("Copy this link",b.dataset.u)})});
   window.__guestFilter=function(col,val){TG.filter(col,val);show("guests")};
   var h=(location.hash||"").slice(1);show(TABS.some(function(t){return t[0]===h})?h:"program");
+  if(window.SX)SX.init({scope:"site",pass:PASS,content:CONTENT||null});
 }
 function dl(items){return '<div class="dl">'+items.filter(function(i){return i[1]}).map(function(i){return '<div'+(i[2]?' class="w"':"")+"><b>"+i[0]+"</b>"+i[1]+"</div>"}).join("")+"</div>"}
 function table(sel,list,c){
@@ -1263,7 +1272,7 @@ function table(sel,list,c){
     list.forEach(function(o,i){
       if(!pass(o,term,-1))return;
       n++;out+='<tr class="r'+(i===openI?" open":"")+(o._new?" isnew":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
-      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". Not yet in the Excel workbook.</p>":"")+c.detail(o)+"</td></tr>";
+      if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". Not yet in the Excel workbook.</p>":"")+(o._ed?'<p class="s" style="margin:0 0 10px"><b>Edited on the site.</b> The change goes into the Excel workbook within the hour.</p>':"")+c.detail(o)+(window.SX&&SX.isAdmin()&&c.cols&&(o._k||o._id)?'<p style="margin:12px 0 0"><button type="button" class="rowedit" data-e="'+i+'">Edit this row</button></p>':"")+"</td></tr>";
     });
     sels.forEach(function(x){x.classList.toggle("set",!!x.value)});
     facets(term);var act=active();
@@ -1273,8 +1282,9 @@ function table(sel,list,c){
   q.addEventListener("input",draw);sels.forEach(function(s){s.addEventListener("change",draw)});
   $("button",$(".tools",el)).addEventListener("click",function(){q.value="";sels.forEach(function(s){s.value=""});draw()});
   el.addEventListener("click",function(e){var b=e.target.closest("button[data-clr]");if(!b)return;if(b.dataset.clr==="all"){q.value="";sels.forEach(function(s){s.value=""})}else sels[+b.dataset.clr].value="";draw()});
-  function tog(e){if(e.target.closest("a"))return;var r=e.target.closest("tr.r");if(!r)return;var i=+r.dataset.i;openI=openI===i?-1:i;draw()}
+  function tog(e){var eb=e.target.closest("button.rowedit");if(eb){var ro=list[+eb.dataset.e];editRow(c,ro,function(){draw()});return}if(e.target.closest("a,button"))return;var r=e.target.closest("tr.r");if(!r)return;var i=+r.dataset.i;openI=openI===i?-1:i;draw()}
   tb.addEventListener("click",tog);tb.addEventListener("keydown",function(e){if(e.key==="Enter")tog(e)});
+  document.addEventListener("sx-admin",draw);
   if(c.add)$(".addbtn",el).addEventListener("click",function(){addForm(c.add,function(o){list.unshift(o);if(openI>=0)openI++;draw()})});
   draw();
   return {add:function(o){list.unshift(o);if(openI>=0)openI++;draw()},filter:function(col,val){q.value="";sels.forEach(function(x,k){x.value=c.filters[k][0]===col?val:""});openI=-1;draw()}};
@@ -1288,11 +1298,41 @@ async function api(fn,body){
   if(!r.ok)throw new Error(j&&j.message?j.message:"The entry could not be saved. Try again in a minute.");
   return j;
 }
-function fromEntry(e){var o={};for(var k in e.data)o[k]=e.data[k];o._new={by:e.added_by,at:e.created_at||""};return o}
+function fromEntry(e){var o={};for(var k in e.data)o[k]=e.data[k];o._new={by:e.added_by,at:e.created_at||""};o._id=e.id;return o}
 function toast(t){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},7000)}
 var CH={guests:{Category:["Investor","Founder","Executive","Corporate","University","Ecosystem organization","Diaspora network","Media"],Status:["To research","To approach","Approached","Interested","Confirmed","Declined"],"Relationship owner":["Evan","Michael","Barbar","Advancement","Alumni","Other","President's cabinet","Julius"]},
         pipeline:{"LAU alumnus":["LAU","Not LAU","Not known"],Fit:["Strong","Possible","Confirm stage","Not a fit"],Status:["To research","To approach","Invited","Applied","Accepted","Declined"]}};
 function choices(list,col){var c=DATA.choices&&DATA.choices[list]&&DATA.choices[list][col];return c&&c.length?c:CH[list][col]}
+function editRow(c,o,done){
+  var LONG={"Notes":1,"Why them, and the ask":1,"Use in SUMMIT":1,"What it does":1,"Education":1,"Next step":1,"Link to LAU":1,"Role(s)":1,"Stage and funding":1,"Route in":1,"Source of name":1,"Role at SUMMIT":1,"LAU relationship":1,"Organization and role":1};
+  var HINT={"Program use":"Separate with commas, as in the workbook","LAU relationship":"Agreement \u00b7 Area \u00b7 School","Email":"Separate several with a semicolon"};
+  var d=document.createElement("dialog");d.className="add";
+  d.innerHTML='<form method="dialog" novalidate><h3>Edit '+esc(o[c.cols[0]]||"this row")+'</h3><p class="sub">Saved changes show on the site at once and go into the Excel workbook within the hour.</p><div class="fgrid">'+c.cols.map(function(k,i){
+    var id="ef-"+i,v=o[k]==null?"":String(o[k]),ch=DATA.choices&&DATA.choices[c.list]&&DATA.choices[c.list][k]||CH[c.list][k],ctl;
+    if(ch&&ch.length){var all=ch.indexOf(v)<0&&v?[v].concat(ch):ch;ctl='<select id="'+id+'" data-k="'+esc(k)+'"><option value="">None</option>'+all.map(function(x){return '<option value="'+esc(x)+'"'+(x===v?" selected":"")+">"+esc(x)+"</option>"}).join("")+"</select>"}
+    else if(LONG[k]||v.length>70)ctl='<textarea id="'+id+'" data-k="'+esc(k)+'" maxlength="3500">'+esc(v)+"</textarea>";
+    else ctl='<input id="'+id+'" data-k="'+esc(k)+'" type="text" maxlength="600" value="'+esc(v)+'" autocomplete="off">';
+    return '<label class="'+(LONG[k]||v.length>70?"w":"")+'" for="'+id+'">'+esc(k)+(HINT[k]?' <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--mute)">('+HINT[k]+")</span>":"")+ctl+"</label>"}).join("")+
+    '</div><div class="fbar"><span class="ferr" role="alert"></span><button type="button" class="cancel">Cancel</button><button type="submit">Save changes</button></div></form>';
+  document.body.appendChild(d);
+  var err=$(".ferr",d),sub=$("button[type=submit]",d);
+  function close(){d.close();d.remove()}
+  d.addEventListener("input",function(){err.textContent=""});
+  $(".cancel",d).addEventListener("click",close);d.addEventListener("cancel",function(e){e.preventDefault();close()});
+  $("form",d).addEventListener("submit",async function(e){
+    e.preventDefault();var data={},n=0;
+    [].forEach.call(d.querySelectorAll("[data-k]"),function(x){var k=x.dataset.k,v=x.value.trim(),was=o[k]==null?"":String(o[k]).trim();if(v!==was){data[k]=v;n++}});
+    if(!n){close();return}
+    if(c.cols[0] in data&&!data[c.cols[0]]){err.textContent=c.cols[0]+" cannot be empty.";return}
+    sub.disabled=true;err.textContent="";
+    try{
+      if(o._new&&o._id)await SX.rpc("summit_entry_edit",{p_id:o._id,p_data:data});
+      else await SX.rpc("summit_row_edit",{p_list:c.list,p_k1:o._k[0],p_k2:o._k[1],p_data:data});
+      for(var k in data)o[k]=data[k];if(!o._new)o._ed=1;close();done();toast("Saved. Live for everyone now. It goes into the Excel workbook within the hour.")}
+    catch(x){err.textContent=x.message;sub.disabled=false}
+  });
+  d.showModal();
+}
 function addForm(a,done){
   var d=document.createElement("dialog");d.className="add";
   d.innerHTML='<form method="dialog" novalidate><h3>'+a.title+'</h3><p class="sub">'+a.sub+'</p><div class="fgrid">'+a.fields.map(function(f){
@@ -1315,7 +1355,7 @@ function addForm(a,done){
     if(by.value.trim().length<2){err.textContent="Enter your name so the team knows who added this.";return}
     if(a.dupe(data[first])&&!d.dataset.ok){d.dataset.ok=1;err.textContent="\u201C"+data[first]+"\u201D is already on the list. Select Add again to add it anyway.";return}
     sub.disabled=true;err.textContent="";
-    try{var r=await api("summit_add",{p_list:a.list,p_by:by.value.trim(),p_data:data});store("summit-hub-name",by.value.trim());done(fromEntry(r));close();toast("Added. It will be in the Excel workbook tomorrow morning.")}
+    try{var r=await api("summit_add",{p_list:a.list,p_by:by.value.trim(),p_data:data});store("summit-hub-name",by.value.trim());done(fromEntry(r));close();toast("Added. It will be in the Excel workbook within the hour.")}
     catch(x){err.textContent=x.message;sub.disabled=false}
   });
   d.showModal();$("[data-k]",d).focus();
