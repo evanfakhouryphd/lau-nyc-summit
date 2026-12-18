@@ -490,42 +490,31 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
 .tlbar b{color:var(--deep);font-size:16px}.tlbar em{font-style:normal;font-weight:800;color:#9A3B00}
 .tlbar span{flex:1;min-width:160px;height:8px;border-radius:99px;background:#DCE7E3;overflow:hidden}
 .tlbar span i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s}
-.tlhero{background:#fff;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:16px;padding:20px 24px 22px;box-shadow:0 8px 24px rgba(19,50,43,.06)}
-.tlhero small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--teal)}
-.tlhero h3{font-size:24px;color:var(--deep);line-height:1.2;margin:4px 0 4px}
-.tlhero>p{font-size:15px;font-weight:700;color:var(--ink);margin:0}
-.tlhero>p.late{color:#9A3B00}
-.tlwhat{margin-top:14px}
-.tlwhat b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mute);margin-bottom:6px}
-.tlwhat ul{margin:0;padding:0;list-style:none}
-.tlwhat li{position:relative;padding:4px 0 4px 22px;font-size:15px;line-height:1.45;color:var(--ink)}
-.tlwhat li:before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:2px;border:1.5px solid var(--teal)}
-.tlmark,.tlask button{font:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--green);border:0;border-radius:99px;padding:10px 20px;margin-top:16px;cursor:pointer}
-.tlmark:hover,.tlask button:hover{background:var(--forest)}.tlmark:disabled{opacity:.5}
 .tlask{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
 .tlask label{display:block;font-size:13.5px;font-weight:700;color:var(--deep);margin-bottom:8px}
 .tlask div{display:flex;gap:8px;flex-wrap:wrap}.tlask input{font:inherit;flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 .tlask button{margin-top:0}.tlask button.lite{background:none;color:var(--ink);border:1px solid var(--line)}
 .tlerr{color:#9A3B00;font-weight:700;font-size:14px;margin:10px 0 0}
-.tl h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mute);margin:26px 0 8px}
-.tl ol{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.tl ol>li{display:grid;grid-template-columns:52px minmax(0,1fr);border-top:1px solid var(--line)}
-.tl ol>li:first-child{border-top:0}
-.tl ol>li.next{background:#F4FAF0}
-.tlck{width:24px;height:24px;margin:13px 0 0 16px;border-radius:7px;border:2px solid #9DB5AD;background:#fff;cursor:pointer;position:relative;padding:0;transition:background .2s,border-color .2s}
-.tlck:hover{border-color:var(--green)}
-.tlck[aria-pressed=true]{background:var(--green);border-color:var(--green)}
-.tlck[aria-pressed=true]:after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.tlrow{font:inherit;text-align:left;background:none;border:0;cursor:pointer;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:13px 16px 13px 4px;color:var(--ink)}
-.tlrow .dt{font-size:13.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
-.tlrow .tt{font-size:15.5px;font-weight:700;color:var(--deep)}
-.tlrow .st{font-size:12.5px;font-weight:700;color:var(--mute);white-space:nowrap}
-.tl li.soon .st{color:var(--forest)}.tl li.late .st{color:#9A3B00}
-.tl li.done .tt{color:var(--mute);text-decoration:line-through;text-decoration-color:#B9C8C3}.tl li.done .st{color:var(--green)}
-.tlrow:hover .tt{color:var(--green)}
-.tl ol>li>.tlwhat{grid-column:2;margin:0;padding:0 16px 14px 4px}
-@media(max-width:700px){.tlhero{padding:16px 16px 18px}.tlhero h3{font-size:20px}.tl ol>li{grid-template-columns:44px minmax(0,1fr)}.tlck{margin-left:12px}
-  .tlrow{grid-template-columns:1fr auto;padding-right:12px}.tlrow .dt{grid-row:1}.tlrow .st{grid-row:1}.tlrow .tt{grid-column:1/-1}}
+.tlintro{font-size:15.5px;line-height:1.55;color:var(--ink);max-width:760px;margin:0 0 16px}
+.tlbar span{display:flex}.tlbar span u{display:block;height:100%;background:var(--lime);text-decoration:none}
+.tlask button{font:inherit;font-size:14px;font-weight:800;color:#fff;background:var(--green);border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+.ph{background:#fff;border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+.phh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:18px 22px 16px;background:linear-gradient(180deg,#F6FAF8,#fff);border-bottom:1px solid var(--line)}
+.phh>i{font-style:normal;font-weight:800;font-size:15px;color:#fff;background:var(--green);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-top:2px}
+.ph.alldone>header>i{background:var(--leaf)}
+.ph h3{font-size:20px;color:var(--deep);line-height:1.2;margin:0 0 3px}.phh p{font-size:14.5px;line-height:1.5;color:var(--mute);margin:0;max-width:640px}
+.phw{text-align:right;display:grid;gap:2px}.phw b{font-size:14px;color:var(--deep);white-space:nowrap}.phw span{font-size:12.5px;font-weight:700;color:var(--teal)}.phw em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute)}
+.ph ul{list-style:none;margin:0;padding:0}
+.ph li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:13px 22px;border-top:1px solid var(--line)}.ph li:first-child{border-top:0}
+.pht b{display:block;font-size:15.5px;color:var(--deep);line-height:1.35}.pht span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:1px}.pht small{display:block;font-size:12px;color:var(--teal);font-weight:700;margin-top:2px}
+.ph li.s2 .pht b{color:var(--green)}
+.seg{display:inline-flex;border:1.5px solid #CBD5D1;border-radius:99px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-size:12.5px;font-weight:700;color:var(--mute);background:none;border:0;border-left:1.5px solid #CBD5D1;padding:7px 12px;cursor:pointer;white-space:nowrap}.seg button:first-child{border-left:0}
+.seg button:hover{color:var(--deep);background:var(--tint)}.seg button:disabled{opacity:.5}
+.seg button[aria-pressed=true]{color:var(--deep);background:#E9EEEC}
+.ph li.s1 .seg button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.ph li.s2 .seg button[aria-pressed=true]{background:var(--green);color:#fff}
+@media(max-width:700px){.phh{grid-template-columns:auto minmax(0,1fr);padding:14px 14px 12px}.phw{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;gap:4px 12px}.ph li{grid-template-columns:1fr;padding:12px 14px}.seg{width:100%}.seg button{flex:1;padding:8px 4px}}
 .mcard{margin-top:26px;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:14px;padding:18px 20px;background:#FAFCFB}
 .mcard.k-gate{border-left-color:var(--teal)}.mcard.k-trip{border-left-color:var(--leaf)}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -706,7 +695,7 @@ button.chip.on,button.chip[aria-pressed="true"]{background:var(--green);border-c
           <h1>SUMMIT <span>New York</span></h1>
           <p class="sub">June 8 to 22, 2027. LAU Engine, in collaboration with the Debbane Enterprise Hub, New York.</p>
         </div>
-        <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>setup steps done</span></div><div><b id="c-slots">0</b><span>guests confirmed</span></div></div>
+        <div class="chips3"><div><b id="c-days">0</b><span>days to arrival</span></div><div><b id="c-step">0/9</b><span>steps done</span></div><div><b id="c-slots">0</b><span>guests confirmed</span></div></div>
       </div>
     </div>
   </header>
@@ -807,22 +796,33 @@ function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals
 function uniq(list,key,split){return tally(list,key,split).map(function(x){return x[0]}).sort()}
 
 /* ---------- data: edit here ---------- */
+var PHASES=[
+ {t:"Set the frame",when:"January",d:"The dates, the daily schedule and the places everything else depends on."},
+ {t:"The cohort",when:"January to May",who:"Run by LAU Engine in Beirut",d:"Choosing and preparing the startups is LAU Engine's part. It is shown here so everyone can see where the cohort stands."},
+ {t:"Partners and hosts",when:"February and March",d:"The organizations that put their name or their room behind a session."},
+ {t:"Guests and meetings",when:"March to May",d:"The people in the room, and the one-to-one meetings for each founder. Each relationship owner approaches people in their own way."},
+ {t:"In New York",when:"June 8 to 22",d:"The two weeks themselves."}
+];
 var MILES=[
- {id:"dates",d:"2027-01-07",k:"step",lead:"Evan",t:"Agree the dates and the daily schedule",items:["June 8 to 22 confirmed with the VP","LAU Engine and the Debbane Enterprise Hub agree the day-by-day schedule shown on the Program page","This site shared with everyone working on SUMMIT"]},
- {id:"sector",d:"2027-01-14",k:"step",lead:"Evan",t:"Decide whether the cohort has a sector focus",items:["Either open to all sectors, or limited to one or two","The decision is told to the Debbane Enterprise Hub, Advancement and Alumni, so they look for the right guests"]},
- {id:"select",d:"2027-01-29",k:"gate",lead:"Evan, LAU Engine team",t:"Pick the first four or five companies and file their US visas",items:["Four or five companies chosen, each with one goal for New York: a pilot, a customer or an investor","US visa applications filed for every traveler. Visas take longer than anything else on this list"]},
- {id:"rooms",d:"2027-01-29",k:"step",lead:"Debbane Enterprise Hub",t:"Reserve the venue, the rooms and the hotel",items:["A venue held for LAU Velocity on June 22","Rooms at LAU New York reserved for June 8 to 22","Hotel quotes received for the whole group"]},
- {id:"partners",d:"2027-02-12",k:"step",lead:"Evan, Debbane Enterprise Hub Director",t:"Get three partners confirmed in writing",items:["An intellectual property law firm for the US setup clinic on June 8: Amster, Rothstein & Ebenstein, through Charles Achkar","A bank with a startup desk, for the same clinic","A co-host for the LAU showcase during New York Tech Week on June 10"]},
- {id:"targets",d:"2027-02-26",k:"gate",lead:"Debbane Enterprise Hub team",t:"List who each founder should meet in New York",items:["20 named people or companies per founder, from the Guest list and new research","First requests for an introduction sent"]},
- {id:"hosts",d:"2027-02-26",k:"step",lead:"Debbane Enterprise Hub team, Advancement",t:"Find a host for each of the three sessions held outside LAU",items:["Buyer afternoon, June 14: a company that hosts the cohort and brings its buyers","Scaled startup visit, June 17: a startup that opens its office","Investor dinner, June 21: a host and a table"]},
- {id:"guests",d:"2027-04-09",k:"step",lead:"Each relationship owner",t:"Confirm the guests for every group session",items:["Three panelists for the pitch calibration on June 8","One guest for the founder lunch on June 9","Investors for the office hours on June 15","Operators for the roundtable on June 16","One New York host per founder","The To confirm page lists every seat and how many are filled"]},
- {id:"techweek",d:"2027-04-09",k:"gate",lead:"Evan",t:"Submit the LAU showcase to New York Tech Week",items:["The June 10 event submitted together with the co-host","This date is an estimate. Check it again when Tech Week opens submissions"]},
- {id:"go",d:"2027-04-15",k:"step",lead:"Debbane Enterprise Hub team, Evan",t:"Decide who flies",items:["A founder travels only with six meetings booked and a visa in hand or expected","The final eight confirmed and the reserves told","Flights booked"]},
- {id:"ready",d:"2027-05-28",k:"gate",lead:"Evan",t:"Founders ready to travel",items:["Three online preparation sessions done","One online pitch rehearsal done","Each founder has a deck in US format and a one-page brief"]},
- {id:"arrive",d:"2027-06-07",k:"trip",lead:"LAU Engine team",t:"Arrival in New York",items:["Everyone checked in at the same hotel. The program starts on Tuesday June 8"]},
- {id:"showcase",d:"2027-06-10",k:"trip",lead:"Evan",t:"LAU showcase during New York Tech Week",items:["The eight companies present to an invited audience","Each founder leaves with five people to follow up"]},
- {id:"close",d:"2027-06-22",k:"trip",lead:"Evan",t:"Close-out with each founder",items:["Every open lead has an owner and a date","A 90-day plan signed by each founder"]},
- {id:"velocity",d:"2027-06-22",k:"trip",lead:"Evan, Advancement",t:"LAU Velocity",items:["The closing evening, with the President of LAU"]}
+ {id:"dates",ph:0,d:"2027-01-15",k:"step",lead:"Evan",t:"Dates and daily schedule agreed",n:"June 8 to 22, with the day-by-day schedule on the Program page"},
+ {id:"rooms",ph:0,d:"2027-01-31",k:"step",lead:"Debbane Enterprise Hub",t:"Venue, rooms and hotel held",n:"A venue for LAU Velocity on June 22, rooms at LAU New York, and one hotel for the group"},
+ {id:"select",ph:1,d:"2027-01-31",k:"gate",lead:"Evan, LAU Engine team",t:"First companies selected",n:"Four or five to start, each with one goal for New York"},
+ {id:"visas",ph:1,d:"2027-02-15",k:"gate",lead:"Evan, LAU Engine team",t:"US visas filed",n:"The slowest item on this page, so it starts first"},
+ {id:"go",ph:1,d:"2027-04-15",k:"gate",lead:"Evan",t:"Final cohort confirmed and flights booked",n:"Eight companies"},
+ {id:"ready",ph:1,d:"2027-05-28",k:"gate",lead:"Evan",t:"Founders prepared",n:"Online preparation sessions, a pitch rehearsal, a deck in US format and a one-page brief"},
+ {id:"lawfirm",ph:2,d:"2027-03-15",k:"step",lead:"Evan",t:"Law firm for the US setup clinic",n:"Intellectual property and company setup, June 8"},
+ {id:"bank",ph:2,d:"2027-03-15",k:"step",lead:"Debbane Enterprise Hub Director",t:"Bank with a startup desk",n:"For the same clinic"},
+ {id:"cohost",ph:2,d:"2027-03-15",k:"step",lead:"Evan, Debbane Enterprise Hub Director",t:"Co-host for the Tech Week showcase",n:"June 10"},
+ {id:"hosts",ph:2,d:"2027-03-31",k:"step",lead:"Debbane Enterprise Hub team, Advancement",t:"Hosts for the three sessions held outside LAU",n:"Buyer afternoon on June 14, scaled startup visit on June 17, investor dinner on June 21"},
+ {id:"targets",ph:3,d:"2027-03-31",k:"step",lead:"Debbane Enterprise Hub team",t:"A list of who each founder should meet",n:"Drawn from the Guest list and new research, once the companies are known"},
+ {id:"invites",ph:3,d:"2027-04-30",k:"step",lead:"Each relationship owner",t:"Invitations and introductions going out",n:"Through whoever holds the relationship"},
+ {id:"guests",ph:3,d:"2027-05-15",k:"step",lead:"Each relationship owner",t:"Guests for the group sessions confirmed",n:"Panelists, speakers, investors and operators. The To confirm page shows every seat"},
+ {id:"techweek",ph:3,d:"2027-04-15",k:"step",lead:"Evan",t:"Showcase submitted to New York Tech Week",n:"When Tech Week opens submissions, usually in spring"},
+ {id:"arrive",ph:4,d:"2027-06-08",k:"trip",lead:"LAU Engine team",t:"Arrival and first day",n:"Arrival on June 7. Pitch calibration and the US setup clinic on June 8"},
+ {id:"showcase",ph:4,d:"2027-06-10",k:"trip",lead:"Evan",t:"LAU showcase during New York Tech Week",n:"June 10"},
+ {id:"meetings",ph:4,d:"2027-06-21",k:"trip",lead:"Debbane Enterprise Hub team",t:"Founder meetings, company visits and investor days",n:"June 9 to 21"},
+ {id:"close",ph:4,d:"2027-06-22",k:"trip",lead:"Evan",t:"Close-out with each founder",n:"Open leads and a 90-day plan"},
+ {id:"velocity",ph:4,d:"2027-06-22",k:"trip",lead:"Evan, Advancement",t:"LAU Velocity",n:"The closing evening on June 22, with the President of LAU"}
 ];
 var S={
  calib:{t:"Pitch calibration",when:"Tue June 8, morning",why:"A pitch that works in Beirut often misses in New York. Fix it before anyone important hears it.",how:"Panel of three. 3-minute pitch, 7 minutes of questions, recorded, written feedback.",out:"Revised pitch within 48 hours",need:"3 calibration panelists: operators or investors who hear pitches for a living",lead:"Julius, Assistant Director, Debbane Enterprise Hub"},
@@ -1001,35 +1001,33 @@ function renderProgram(G){
   var fillLead="",fillEmpty=false,openSlot=null,openWho=null,drawFill,drawTeam,mlAll=false,grp={},msSel=-1;
   function off(d){return Math.round((d-START)/DAY)}
   function fd(d){return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
-  var DONE={},tlOpen={},tlAsk=null,tlBusy=null,tlErr="";
+  var DONE={},tlAsk=null,tlBusy=null,tlErr="";
   function mDone(m){return !!(DONE[m.id]&&DONE[m.id].done)}
-  function tlWhen(m){var d=D(m.d),n=Math.round((d-T0)/DAY);
-    if(mDone(m)){var x=DONE[m.id];return ["done","Done"+(x.at?" "+fd(new Date(x.at)):"")+(x.by?", "+x.by:"")]}
-    return n<0?["late","Overdue by "+(-n)+(n===-1?" day":" days")]:n===0?["soon","Due today"]:[n<=21?"soon":"","In "+n+(n===1?" day":" days")]}
-  function tlItems(m){return "<ul>"+m.items.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+  function mState(m){return mDone(m)?2:(DONE[m.id+"_w"]&&DONE[m.id+"_w"].done)?1:0}
+  var STN=["Not started","Under way","Done"];
   function drawTL(){
     MILES.forEach(function(m){m.s=mDone(m)?"done":""});
-    var nd=MILES.filter(mDone).length,next=MILES.filter(function(m){return !mDone(m)})[0],late=MILES.filter(function(m){return !mDone(m)&&D(m.d)<T0-DAY/2}).length;
+    var nd=MILES.filter(mDone).length,nw=MILES.filter(function(m){return mState(m)===1}).length;
     $("#c-step").textContent=nd+"/"+MILES.length;
-    var h='<div class="tlbar"><div><b>'+nd+" of "+MILES.length+"</b> steps done"+(late?' · <em>'+late+" overdue</em>":"")+" · "+Math.max(0,Math.ceil((ARRIVE-T0)/DAY))+' days to arrival in New York</div><span><i style="width:'+(nd/MILES.length*100)+'%"></i></span></div>';
-    if(next){var w=tlWhen(next),dn=D(next.d);
-      h+='<div class="tlhero"><small>Next step</small><h3>'+esc(next.t)+'</h3><p class="'+w[0]+'">By '+dn.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · "+w[1].toLowerCase()+'</p><div class="tlwhat"><b>It is done when</b>'+tlItems(next)+'</div><button type="button" class="tlmark" data-tlc="'+next.id+'"'+(tlBusy===next.id?" disabled":"")+">Mark as done</button></div>"}
-    else h+='<div class="tlhero"><small>All steps done</small><h3>The program is complete</h3><p>What remains is the follow-up with each founder at month 3 and month 9.</p></div>';
+    var h='<p class="tlintro">What has to be in place for June, in the order it usually comes together. The months are a guide, not deadlines. Anyone on the team can update a status.</p>'+
+      '<div class="tlbar"><div><b>'+nd+" of "+MILES.length+"</b> done"+(nw?" · "+nw+" under way":"")+" · "+Math.max(0,Math.ceil((ARRIVE-T0)/DAY))+' days to arrival in New York</div><span><i style="width:'+(nd/MILES.length*100)+'%"></i><u style="width:'+(nw/MILES.length*100)+'%"></u></span></div>';
     if(tlAsk)h+='<div class="tlask"><label for="tl-name">Your name, so the team sees who updated this</label><div><input id="tl-name" type="text" maxlength="60" autocomplete="name"><button type="button" id="tl-save">Save</button><button type="button" id="tl-cancel" class="lite">Cancel</button></div></div>';
     if(tlErr)h+='<p class="tlerr">'+esc(tlErr)+"</p>";
     $("#tlnext").innerHTML=h;
-    var mo="",out="";
-    MILES.forEach(function(m){var d=D(m.d),label=d.toLocaleDateString("en-GB",{month:"long",year:"numeric"})+(m.k==="trip"?" · in New York":"");
-      if(label!==mo){out+=(mo?"</ol>":"")+"<h4>"+label+"</h4><ol>";mo=label}
-      var w=tlWhen(m),dn=mDone(m),op=!!tlOpen[m.id];
-      out+='<li class="'+(dn?"done ":"")+(next&&m===next?"next ":"")+w[0]+'"><button type="button" class="tlck" data-tlc="'+m.id+'" aria-pressed="'+dn+'" aria-label="'+(dn?"Mark as not done: ":"Mark as done: ")+esc(m.t)+'"'+(tlBusy===m.id?" disabled":"")+'></button><button type="button" class="tlrow" data-tlo="'+m.id+'" aria-expanded="'+op+'"><span class="dt">'+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</span><span class="tt">'+esc(m.t)+'</span><span class="st">'+esc(w[1])+"</span></button>"+(op?'<div class="tlwhat"><b>It is done when</b>'+tlItems(m)+"</div>":"")+"</li>"});
-    $("#tl").innerHTML=out+"</ol>";
+    $("#tl").innerHTML=PHASES.map(function(p,pi){
+      var it=MILES.filter(function(m){return m.ph===pi}),dn=it.filter(mDone).length;
+      return '<div class="ph'+(dn===it.length?" alldone":"")+'"><div class="phh"><i>'+(pi+1)+'</i><div><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p></div><div class="phw"><b>'+esc(p.when)+"</b>"+(p.who?"<span>"+esc(p.who)+"</span>":"")+"<em>"+dn+" of "+it.length+" done</em></div></div><ul>"+
+        it.map(function(m){var st=mState(m),x=DONE[st===2?m.id:m.id+"_w"];
+          return '<li class="s'+st+'"><div class="pht"><b>'+esc(m.t)+"</b><span>"+esc(m.n)+(st&&x&&x.by?' <small>Updated by '+esc(x.by)+(x.at?", "+fd(new Date(x.at)):"")+"</small>":"")+'</span></div><div class="seg" role="group" aria-label="Status: '+esc(m.t)+'">'+
+            STN.map(function(nm,k){return '<button type="button" data-tls="'+m.id+"|"+k+'" aria-pressed="'+(k===st)+'"'+(tlBusy===m.id?" disabled":"")+">"+nm+"</button>"}).join("")+"</div></li>"}).join("")+"</ul></div>"}).join("");
     if(tlAsk&&$("#tl-name"))$("#tl-name").focus();
   }
-  async function tlToggle(k){var nm=store("summit-hub-name");if(!nm){tlAsk=k;drawTL();return}
-    var m=MILES.filter(function(x){return x.id===k})[0];if(!m||tlBusy)return;var to=!mDone(m),old=DONE[k];
-    tlBusy=k;tlErr="";DONE[k]={done:to,by:nm,at:new Date().toISOString()};redraw();
-    try{await api("summit_step_set",{p_key:k,p_done:to,p_by:nm})}catch(e){DONE[k]=old;tlErr="That change was not saved. Check the connection and try again."}
+  async function tlToggle(key){var nm=store("summit-hub-name");if(!nm){tlAsk=key;drawTL();return}
+    var a=String(key).split("|"),k=a[0],to=+a[1],m=MILES.filter(function(x){return x.id===k})[0];if(!m||tlBusy||mState(m)===to)return;
+    var o1=DONE[k],o2=DONE[k+"_w"],at=new Date().toISOString();
+    tlBusy=k;tlErr="";DONE[k]={done:to===2,by:nm,at:at};DONE[k+"_w"]={done:to===1,by:nm,at:at};redraw();
+    try{await api("summit_step_set",{p_key:k,p_done:to===2,p_by:nm});await api("summit_step_set",{p_key:k+"_w",p_done:to===1,p_by:nm})}
+    catch(e){DONE[k]=o1;DONE[k+"_w"]=o2;tlErr="That change was not saved. Check the connection and try again."}
     tlBusy=null;redraw()}
   Promise.race([api("summit_steps",{}),new Promise(function(r){setTimeout(function(){r(null)},6000)})]).then(function(L){if(!L)return;L.forEach(function(x){DONE[x.key]=x});redraw()}).catch(function(){});
   var setup=MILES;
@@ -1156,8 +1154,7 @@ function renderProgram(G){
   function redraw(){draw(new Date(START.getTime()+ +scrub.value*DAY))}
   $("#s-program").addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
-    if(b.dataset.tlo!==undefined){tlOpen[b.dataset.tlo]=!tlOpen[b.dataset.tlo];drawTL();return}
-    if(b.dataset.tlc!==undefined){tlToggle(b.dataset.tlc);return}
+    if(b.dataset.tls!==undefined){tlToggle(b.dataset.tls);return}
     if(b.id==="tl-save"){var nm=$("#tl-name").value.trim();if(!nm){$("#tl-name").focus();return}store("summit-hub-name",nm);var k=tlAsk;tlAsk=null;tlToggle(k);return}
     if(b.id==="tl-cancel"){tlAsk=null;drawTL();return}
     if(b.dataset.g!==undefined){grp[b.dataset.g]=!gOpen(b.dataset.g);redraw();return}
