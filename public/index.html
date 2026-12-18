@@ -83,13 +83,16 @@ section>h2{font-size:32px;color:var(--green)}
 .links small{color:var(--mute);font-weight:500}
 /* filters */
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
-.tools input{flex:1.4 1 180px;min-width:0;height:44px;padding:0 14px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit}
-.tools select{flex:1 1 0;min-width:128px;height:44px;padding:0 34px 0 12px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--ink);max-width:100%}
+.tools input{flex:1 1 100%;min-width:0;height:44px;padding:0 14px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit}
+.tools select{flex:0 1 auto;width:auto;min-width:0;height:44px;padding:0 34px 0 12px;border:1.5px solid #CBD5D1;border-radius:10px;background:#fff;font:inherit;font-weight:600;color:var(--ink);max-width:100%}
 .tools select.set{border-color:var(--green);color:var(--green);background:var(--tint)}
 .tools input:focus,.tools select:focus{outline:0;border-color:var(--green)}
 .tools button{height:44px;padding:0 16px;border:1.5px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
 .tools button:hover{background:var(--green);color:#fff}
-.count{color:var(--mute);font-size:13px;margin-bottom:10px;font-weight:600}
+.count{color:var(--mute);font-size:13px;margin-bottom:10px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;min-height:28px}
+.count button{border:0;background:var(--tint);color:var(--green);font:inherit;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+.count button:hover{background:var(--green);color:#fff}
+.nomatch{padding:24px!important;color:var(--mute)}.nomatch b{color:var(--ink)}.nomatch button{margin-left:10px;height:36px;padding:0 14px;border:1.5px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
 /* table */
 .tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 table.d{width:100%;border-collapse:collapse}
@@ -797,7 +800,7 @@ function pill(v){return v?'<span class="pill '+(PC[v]||"")+'">'+esc(v)+"</span>"
 function fdate(s){if(!s)return "";var d=new Date(s+"T12:00:00");return isNaN(d)?s:d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}
 function tally(list,key,split){var m={};list.forEach(function(o){var v=o[key];(split?(v||"").split(/\s*,\s*/):[v||"Unassigned"]).forEach(function(x){if(x)m[x]=(m[x]||0)+1})});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
 function bars(t){var mx=Math.max.apply(null,t.map(function(x){return x[1]}).concat([1]));return t.map(function(x){return '<div class="bar"><span>'+esc(x[0])+'</span><i style="width:'+Math.round(x[1]/mx*100)+'%"></i><em>'+x[1]+"</em></div>"}).join("")}
-function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals.map(function(v){return '<option>'+esc(v)+"</option>"}).join("")}
+function opts(label,vals){return '<option value="">'+esc(label)+"</option>"+vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+"</option>"}).join("")}
 function uniq(list,key,split){return tally(list,key,split).map(function(x){return x[0]}).sort()}
 
 /* ---------- data: edit here ---------- */
@@ -1211,7 +1214,7 @@ async function render(){
       fields:[["Name","text","req"],["Organization and role","text"],["Category","select"],["Status","select","","To research"],["Relationship owner","select"],["Email","email"],["Notes","area"]]},
     title:"Guest list",lead:"",
     search:function(o){return [o.Name,o["Organization and role"],o.Location,o["Role at SUMMIT"],o["Role(s)"],o.Notes,o["Link to LAU"],o["LAU relationship"],o.Email,o["Program use"],o["Why them, and the ask"]].join(" ")},
-    filters:[["Program use","Program use",true],["Category","Category"],["Status","Status"],["Relationship owner","Owner"],["Priority","Priority"]],
+    filters:[["Program use","Use",true],["Category","Category"],["Status","Status"],["Relationship owner","Owner"],["Priority","Priority"]],
     head:["Name","Category","Status","Owner","Priority","Use in the program","Location"],
     row:function(o){return '<td><div class="n">'+esc(o.Name)+(o._new?'<span class="newtag">New</span>':"")+'</div><div class="s">'+esc(o["Organization and role"])+"</div></td><td>"+pill(o.Category)+"</td><td>"+pill(o.Status)+"</td><td>"+(o["Relationship owner"]?esc(o["Relationship owner"]):'<span class="s">Unassigned</span>')+"</td><td>"+pill(o.Priority)+'</td><td><div class="chips">'+(o["Program use"]||"").split(/\s*,\s*/).filter(Boolean).map(function(r){return '<span class="chip">'+esc(r)+"</span>"}).join("")+"</div></td><td>"+esc(o.Location)+"</td>"},
     detail:function(o){return dl([["Relationship with LAU",relChips(o["LAU relationship"]),1],["Why them, and the ask",esc(o["Why them, and the ask"]),1],["Can do for SUMMIT",esc(o["Role(s)"]),1],["Email",mails(o.Email)],["Website",o.Website?linkify(o.Website):""],["Link to LAU",esc(o["Link to LAU"])],["Role at SUMMIT",esc(o["Role at SUMMIT"]),1],["Next step",esc(o["Next step"])+(o["Next step date"]?' <span class="s">by '+fdate(o["Next step date"])+"</span>":"")],["Source of name",esc(o["Source of name"])],["Notes",esc(o.Notes),1]])}
@@ -1245,20 +1248,31 @@ function table(sel,list,c){
     c.filters.map(function(f,i){return '<select data-i="'+i+'" aria-label="'+esc(f[0])+'">'+opts(f[1]+": all",uniq(list,f[0],f[2]))+"</select>"}).join("")+
     '<button type="button">Clear</button></div><div class="count"></div><div class="tbl"><table class="d"><thead><tr>'+c.head.map(function(h){return "<th>"+h+"</th>"}).join("")+"</tr></thead><tbody></tbody></table></div>";
   var q=$("input",el),sels=[].slice.call(el.querySelectorAll("select")),tb=$("tbody",el),openI=-1;
+  function vals(o,k){var f=c.filters[k],cur=o[f[0]]||"Unassigned";return f[2]?cur.split(/\s*,\s*/):[cur]}
+  function pass(o,term,skip){
+    if(term&&c.search(o).toLowerCase().indexOf(term)<0)return false;
+    for(var k=0;k<sels.length;k++){var v=sels[k].value;if(!v||k===skip)continue;if(vals(o,k).indexOf(v)<0)return false}
+    return true}
+  function facets(term){
+    sels.forEach(function(s,k){
+      var m={};list.forEach(function(o){if(pass(o,term,k))vals(o,k).forEach(function(x){if(x)m[x]=(m[x]||0)+1})});
+      [].slice.call(s.options).forEach(function(op){if(!op.value)return;var n=m[op.value]||0;op.textContent=op.value+" ("+n+")";op.disabled=!n&&s.value!==op.value})})}
+  function active(){var a=[];sels.forEach(function(s,k){if(s.value)a.push([k,c.filters[k][1]+": "+s.value])});return a}
   function draw(){
     var term=q.value.trim().toLowerCase(),n=0,out="";
     list.forEach(function(o,i){
-      if(term&&c.search(o).toLowerCase().indexOf(term)<0)return;
-      for(var k=0;k<sels.length;k++){var v=sels[k].value,f=c.filters[k];if(!v)continue;var cur=o[f[0]]||"Unassigned";if(f[2]?cur.split(/\s*,\s*/).indexOf(v)<0:cur!==v)return}
+      if(!pass(o,term,-1))return;
       n++;out+='<tr class="r'+(i===openI?" open":"")+(o._new?" isnew":"")+'" data-i="'+i+'" tabindex="0">'+c.row(o)+"</tr>";
       if(i===openI)out+='<tr class="x"><td colspan="'+c.head.length+'">'+(o._new?'<p class="s" style="margin:0 0 10px"><b>Added on the site by '+esc(o._new.by)+"</b>"+(o._new.at?" on "+fdate(o._new.at.slice(0,10)):"")+". Not yet in the Excel workbook.</p>":"")+c.detail(o)+"</td></tr>";
     });
     sels.forEach(function(x){x.classList.toggle("set",!!x.value)});
-    tb.innerHTML=out||'<tr><td colspan="'+c.head.length+'" class="s" style="padding:24px">Nothing matches these filters.</td></tr>';
-    $(".count",el).textContent=n+" of "+list.length+" shown";
+    facets(term);var act=active();
+    tb.innerHTML=out||'<tr><td colspan="'+c.head.length+'" class="nomatch">No one matches <b>'+esc(act.map(function(a){return a[1]}).concat(term?['search "'+q.value.trim()+'"']:[]).join(" + "))+'</b> together.<button type="button" data-clr="all">Clear filters</button></td></tr>';
+    $(".count",el).innerHTML="<span>"+n+" of "+list.length+" shown</span>"+act.map(function(a){return '<button type="button" data-clr="'+a[0]+'" title="Remove this filter">'+esc(a[1])+" \u00d7</button>"}).join("");
   }
   q.addEventListener("input",draw);sels.forEach(function(s){s.addEventListener("change",draw)});
   $("button",$(".tools",el)).addEventListener("click",function(){q.value="";sels.forEach(function(s){s.value=""});draw()});
+  el.addEventListener("click",function(e){var b=e.target.closest("button[data-clr]");if(!b)return;if(b.dataset.clr==="all"){q.value="";sels.forEach(function(s){s.value=""})}else sels[+b.dataset.clr].value="";draw()});
   function tog(e){if(e.target.closest("a"))return;var r=e.target.closest("tr.r");if(!r)return;var i=+r.dataset.i;openI=openI===i?-1:i;draw()}
   tb.addEventListener("click",tog);tb.addEventListener("keydown",function(e){if(e.key==="Enter")tog(e)});
   if(c.add)$(".addbtn",el).addEventListener("click",function(){addForm(c.add,function(o){list.unshift(o);if(openI>=0)openI++;draw()})});
